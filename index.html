@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>334 Services | AI and data tools your team actually uses</title>
+<meta name="description" content="Forward deployed engineering, AI assistants, forecasting, Power BI reporting, business apps and websites. By Soufiane Lachguer. Remote, hybrid across Europe for long projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23172a39'/%3E%3Cpath d='M15 12l-8 8 8 8M25 12l8 8-8 8' fill='none' stroke='%23fc563c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--navy:#172a39;--paper:#e9e4e0;--coral:#fc563c;--slate:#6e7575;--soft:#f7f5f3;--mute:#4c585d;--line:rgba(23,42,57,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;overflow-x:clip}
+body{background:var(--paper);color:var(--navy);font:400 1.0625rem/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:70rem;margin-inline:auto;padding-inline:1.5rem}
+h1,h2,h3,.disp{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.025em}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.75rem}
+section{padding-top:7rem}
+.lead{color:var(--mute);max-width:38rem;font-size:1.15rem}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(233,228,224,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;height:4rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-size:1.15rem;white-space:nowrap}
+.brand svg{width:2.1rem;height:2.1rem;transition:rotate .3s}
+.brand:hover svg{rotate:-8deg}
+.top nav{display:flex;gap:1.5rem;font-weight:500;font-size:.98rem}
+.top nav a{text-decoration:none;background:linear-gradient(var(--coral),var(--coral)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.top nav a:hover{background-size:100% 2px}
+
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:.5rem;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;font-size:1rem;font-family:inherit;transition:background-color .2s,color .2s,translate .2s}
+.btn:hover{background:var(--coral);border-color:var(--coral);color:var(--navy);translate:0 -2px}
+.ghost{background:transparent;color:var(--navy)}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:4rem;align-items:center;padding-top:5rem}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.4rem);margin-bottom:1.25rem}
+.hero h1 span{box-shadow:inset 0 -.28em 0 var(--coral)}
+.photo{position:relative;aspect-ratio:4/5;max-width:22rem;width:100%;justify-self:end;border-radius:1.25rem;background:var(--navy);color:var(--paper);display:grid;place-items:center;overflow:hidden}
+.photo b{font:800 5rem Archivo,sans-serif}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.3;transform-origin:50% 48%}
+.photo figcaption{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:1rem 1.25rem;background:rgba(23,42,57,.88);font-size:.95rem}
+
+.deck{margin-top:2rem}
+.pills{position:sticky;top:4rem;z-index:20;display:flex;flex-wrap:wrap;gap:.4rem;padding:.75rem 0;background:var(--paper)}
+.pills button{font:600 .88rem "Instrument Sans",system-ui,sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--navy);border-radius:2rem;padding:.35rem .9rem;cursor:pointer;transition:background-color .2s,color .2s}
+.pills button[aria-current=true]{background:var(--navy);color:#fff}
+.slab{position:sticky;top:calc(9rem + var(--i)*8px);min-height:min(27rem,100vh - 11rem);display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:1.25rem;padding:2.25rem;margin-bottom:12vh;box-shadow:0 -10px 30px rgba(23,42,57,.14);transform-origin:50% 0}
+.slab h3{font-size:clamp(1.5rem,2.6vw,2.2rem);margin-bottom:.75rem}
+.name{font-weight:600;color:var(--mute);margin-bottom:.5rem}
+.slab ul{margin:1.25rem 0 1.5rem}
+.slab li{padding-left:1.4rem;position:relative}
+.slab li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;border-radius:2px;background:var(--coral)}
+
+/* maquettes d'interface */
+.ui{background:#fff;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;box-shadow:0 18px 35px rgba(23,42,57,.18);font-size:.85rem;line-height:1.4;transition:translate .35s}
+.slab:hover .ui{translate:0 -6px}
+.bar{display:flex;justify-content:space-between;background:var(--navy);color:#fff;padding:.6rem .9rem;font-weight:600}
+.body{padding:1rem;display:grid;gap:.6rem;min-height:13rem;align-content:start}
+.row{display:flex;justify-content:space-between;gap:.75rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}
+.tag{font-weight:600;border-radius:1rem;padding:0 .6rem;background:var(--paper);white-space:nowrap}
+.hi{background:var(--coral)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.kpis div{border:1px solid var(--line);border-radius:.5rem;padding:.5rem}
+.kpis b{display:block;font-size:1.25rem}
+.cols{display:flex;align-items:flex-end;gap:.4rem;height:6rem}
+.cols i{flex:1;background:var(--navy);border-radius:.2rem .2rem 0 0;height:var(--h)}
+.cols i:nth-last-child(-n+2){background:var(--coral)}
+.msg{background:var(--paper);border-radius:.6rem;padding:.5rem .75rem;max-width:88%}
+.me{justify-self:end;background:var(--navy);color:#fff}
+.note{font-size:.8rem;color:var(--mute);padding:.5rem .9rem;border-top:1px solid var(--line)}
+
+.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+.figures li{border-top:3px solid var(--coral);padding-top:.75rem;color:var(--mute)}
+.figures b{display:block;font:800 3.5rem/1.1 Archivo,sans-serif;color:var(--navy)}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2.5rem}
+.case{display:flex;flex-direction:column;gap:.75rem;background:var(--soft);border:1px solid var(--line);border-radius:1rem;padding:1.75rem;transition:translate .25s,box-shadow .25s}
+.case:hover{translate:0 -6px;box-shadow:0 18px 35px rgba(23,42,57,.18)}
+.case h3{font-size:1.35rem}
+.where{font-weight:600;font-size:.92rem;color:var(--mute)}
+.need{font-weight:600}
+.did li{padding-left:1.3rem;position:relative;font-size:.98rem}
+.did li::before{content:"";position:absolute;left:0;top:.62em;width:.5rem;height:.5rem;border-radius:2px;background:var(--coral)}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.5rem}
+.tools li{font-size:.85rem;font-weight:600;background:var(--paper);border-radius:1rem;padding:.1rem .7rem}
+.case.big{grid-column:1/-1;background:var(--navy);color:#fff;padding:2.5rem}
+.case.big h3{font-size:clamp(1.6rem,3vw,2.4rem);max-width:22ch}
+.case.big .where{color:#c3cacd}
+.case.big .tools li{color:var(--navy)}
+.case.big .did{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem}
+.case .btn{font-size:.95rem;padding:.55rem 1.1rem}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:2rem}
+.about li{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.about li b{display:inline-block;min-width:6.5rem}
+
+footer{margin-top:7rem;background:var(--navy);color:var(--paper);padding:5rem 0 3rem}
+footer .two{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.form{display:grid;gap:.4rem}
+.form label{font-weight:600}
+.form input,.form textarea{width:100%;font:inherit;border:2px solid transparent;border-radius:.5rem;padding:.7rem .9rem;background:var(--soft);color:var(--navy)}
+.form [aria-invalid=true]{border-color:var(--coral)}
+.err{color:var(--coral);font-weight:600;font-size:.9rem;min-height:1.4rem}
+footer .btn{background:var(--coral);border-color:var(--coral);color:var(--navy)}
+footer .btn:hover{background:#fff;border-color:#fff}
+footer .ghost{background:transparent;border-color:var(--paper);color:var(--paper)}
+footer .ghost:hover{color:var(--navy)}
+footer small{display:block;margin-top:4rem;color:#b9c1c6}
+
+.reveal{opacity:0;transform:translateY(1.5rem)}
+.reveal.on{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s ease-out}
+
+@media (max-width:60rem){.hero,.about,footer .two{grid-template-columns:1fr;gap:2.5rem}.photo{justify-self:start;max-width:18rem}.case.big .did{grid-template-columns:1fr}.top nav a.opt{display:none}}
+@media (max-width:48rem),(max-height:40rem){.pills{position:static}.slab{position:static;grid-template-columns:minmax(0,1fr);gap:1.5rem;min-height:0;padding:1.5rem;margin-bottom:1.25rem;transform:none!important}}
+@media (max-width:30rem){.cases,.figures{grid-template-columns:1fr}.top .wrap{padding-inline:1rem}.top nav{gap:.75rem;font-size:.92rem}.top nav a[href="#work"]{display:none}.brand{font-size:1rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand disp" href="#home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#172a39"/><path d="M15 12l-8 8 8 8M25 12l8 8-8 8" fill="none" stroke="#fc563c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      334 Services
+    </a>
+    <nav aria-label="Sections"><a href="#services">Services</a><a href="#work">Work</a><a class="opt" href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main id="home">
+<div class="wrap hero">
+  <div>
+    <h1>AI and data tools your team <span>actually uses</span></h1>
+    <p class="lead">I embed with your company, find the task that costs you the most time and ship a solution into daily work. Forward deployed engineering, from first call to handover.</p>
+    <div class="cta"><a class="btn" href="#contact">Book a first call</a><a class="btn ghost" href="#services">See the services</a></div>
+  </div>
+  <figure class="photo">
+    <b aria-hidden="true">SL</b>
+    <!-- Pose ta photo à côté de ce fichier sous le nom photo.jpg -->
+    <img src="photo.jpg" alt="Soufiane Lachguer" onerror="this.remove()">
+    <figcaption><strong>Soufiane LACHGUER</strong><br>Data &amp; AI Engineer / Forward Deployed Engineer</figcaption>
+  </figure>
+</div>
+
+<section id="services" class="wrap">
+  <h2>What does your business need?</h2>
+  <p class="lead">Start with one problem. Scroll to flip through the answers.</p>
+  <div class="deck">
+    <div class="pills" role="group" aria-label="Jump to a service">
+      <button type="button">Embedded engineer</button><button type="button">Assistants</button><button type="button">Forecasting</button><button type="button">Reporting</button><button type="button">Apps</button><button type="button">Visibility</button><button type="button">Data</button>
+    </div>
+
+    <article class="slab" style="--i:0">
+      <div><p class="name">Forward deployed engineering</p><h3>Put AI to work inside your team</h3><p>For companies with a promising idea that never reaches daily use.</p><ul><li>Scoping with the people who do the work</li><li>Prototype on your real cases</li><li>Deployment, training and handover</li></ul><a class="btn" href="#contact">Discuss this need</a></div>
+      <div class="ui" aria-hidden="true"><div class="bar"><span>Deployment board</span><span>Sprint 2</span></div><div class="body"><div class="row"><span>Interview the support team</span><span class="tag">Done</span></div><div class="row"><span>Prototype on 50 real requests</span><span class="tag">Done</span></div><div class="row"><span>Connect to the helpdesk</span><span class="tag hi">In progress</span></div><div class="row"><span>Access rules and cost tracking</span><span class="tag">Next</span></div><div class="row"><span>Team training and handover</span><span class="tag">Next</span></div></div><div class="note">Illustrative mock-up, fictional data</div></div>
+    </article>
+
+    <article class="slab" style="--i:1">
+      <div><p class="name">AI assistants and agents</p><h3>Stop answering the same questions</h3><p>Your documents answer first, your people handle what matters.</p><ul><li>Answers with cited sources</li><li>Requests classified and routed</li><li>A human stays in control</li></ul><a class="btn" href="demo.html">Try the demo</a></div>
+      <div class="ui" aria-hidden="true"><div class="bar"><span>Assistant</span><span>Internal docs</span></div><div class="body"><p class="msg me">Can I return an opened item?</p><p class="msg">Yes, within 30 days with the receipt, if unused.<br><b>Source: Returns policy, section 2</b></p><p class="msg me">And without a receipt?</p><p class="msg">I don't find that in the documents. Sending it to a colleague.</p></div><div class="note">Illustrative mock-up, fictional data</div></div>
+    </article>
+
+    <article class="slab" style="--i:2">
+      <div><p class="name">Forecasting</p><h3>Know next month before it starts</h3><p>Plan stock, staff and budget on evidence rather than gut feeling.</p><ul><li>Demand, activity and risk forecasts</li><li>The error margin stated clearly</li><li>Updated as new data arrives</li></ul><a class="btn" href="#contact">Discuss this need</a></div>
+      <div class="ui" aria-hidden="true"><div class="bar"><span>Weekly demand</span><span>Forecast</span></div><div class="body"><div class="cols"><i style="--h:42%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:60%"></i><i style="--h:74%"></i><i style="--h:70%"></i><i style="--h:82%"></i><i style="--h:88%"></i><i style="--h:96%"></i></div><div class="row"><span>Next week</span><b>1,240 units, give or take 90</b></div><div class="row"><span>Week after</span><b>1,310 units, give or take 140</b></div></div><div class="note">Illustrative mock-up, fictional data</div></div>
+    </article>
+
+    <article class="slab" style="--i:3">
+      <div><p class="name">Power BI reporting</p><h3>Reports that build themselves</h3><p>Stop rebuilding the same spreadsheet every Monday.</p><ul><li>One shared definition of each KPI</li><li>Automatic refresh</li><li>Readable in a minute by a manager</li></ul><a class="btn" href="#contact">Discuss this need</a></div>
+      <div class="ui" aria-hidden="true"><div class="bar"><span>Sales overview</span><span>Refreshed 07:00</span></div><div class="body"><div class="kpis"><div>Revenue<b>€84k</b></div><div>Orders<b>1,120</b></div><div>Returns<b>3.1%</b></div></div><div class="cols"><i style="--h:52%"></i><i style="--h:64%"></i><i style="--h:58%"></i><i style="--h:71%"></i><i style="--h:69%"></i><i style="--h:80%"></i><i style="--h:77%"></i><i style="--h:92%"></i></div></div><div class="note">Illustrative mock-up, fictional data</div></div>
+    </article>
+
+    <article class="slab" style="--i:4">
+      <div><p class="name">Business apps and automation</p><h3>Replace the spreadsheet chaos</h3><p>A real app for the process everyone works around.</p><ul><li>Power Apps and Power Automate</li><li>Streamlit and web apps</li><li>Connected to the tools you already use</li></ul><a class="btn" href="#contact">Discuss this need</a></div>
+      <div class="ui" aria-hidden="true"><div class="bar"><span>Purchase requests</span><span>+ New</span></div><div class="body"><div class="row"><span>Laptop, Marketing</span><span class="tag">Approved</span></div><div class="row"><span>Software licence, Finance</span><span class="tag hi">To approve</span></div><div class="row"><span>Office chairs, HR</span><span class="tag">Ordered</span></div><div class="row"><span>Monitor, Support</span><span class="tag">Approved</span></div></div><div class="note">Illustrative mock-up, fictional data</div></div>
+    </article>
+
+    <article class="slab" style="--i:5">
+      <div><p class="name">Websites and SEO</p><h3>Get found by your customers</h3><p>A fast site that answers what people actually search for.</p><ul><li>Design that works on phones</li><li>Technical and content SEO</li><li>Ready for AI search answers</li></ul><a class="btn" href="#contact">Discuss this need</a></div>
+      <div class="ui" aria-hidden="true"><div class="bar"><span>Search</span><span>bakery near me</span></div><div class="body"><p><b>yourbakery.fr</b><br>Fresh bread and pastries, open Tuesday to Sunday. Order online before 6 pm.</p><div class="row"><span>Page loads fast on mobile</span><span class="tag">OK</span></div><div class="row"><span>Clear titles and descriptions</span><span class="tag">OK</span></div><div class="row"><span>Opening hours readable by search engines</span><span class="tag hi">To fix</span></div></div><div class="note">Illustrative mock-up, no ranking is guaranteed</div></div>
+    </article>
+
+    <article class="slab" style="--i:6">
+      <div><p class="name">Data engineering and IT</p><h3>Data you can trust</h3><p>Clean, connected data before any dashboard or AI.</p><ul><li>Pipelines and databases in SQL and Python</li><li>Quality checks and anomaly detection</li><li>Computer vision and IT support on request</li></ul><a class="btn" href="#contact">Discuss this need</a></div>
+      <div class="ui" aria-hidden="true"><div class="bar"><span>Nightly pipeline</span><span>02:00</span></div><div class="body"><div class="row"><span>Import sales files</span><span class="tag">12,480 rows</span></div><div class="row"><span>Remove duplicates</span><span class="tag">36 removed</span></div><div class="row"><span>Check missing values</span><span class="tag hi">2 alerts</span></div><div class="row"><span>Load the warehouse</span><span class="tag">OK</span></div></div><div class="note">Illustrative mock-up, fictional data</div></div>
+    </article>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <h2>Work delivered</h2>
+  <p class="lead">From national rail operations to AI agents: data that had to be right, tools people had to use.</p>
+  <ul class="figures">
+    <li><b data-n="10">10</b>years of rail operating data matched with weather records</li>
+    <li><b data-n="2">2</b>SNCF Voyageurs divisions: regional and Paris suburban trains</li>
+    <li><b data-n="3">3</b>model families compared for forecasting: forests, LSTM, ARIMA</li>
+  </ul>
+  <div class="cases">
+    <article class="case big"><p class="where">SNCF Voyageurs, TER, 2024-2025</p><h3>Decision-support assistant for a regional rail line</h3><p class="need">Operations teams needed to anticipate and understand what happens on the Marseille-Nice line.</p><ul class="did"><li>Contributed to an assistant combining an LLM with retrieval over internal sources</li><li>Built Python, SQL and Scala processing to match ten years of operating data with Météo-France records</li><li>Checked data consistency and investigated anomalies</li><li>Turned team needs into Power BI indicators and automated follow-up with Power Apps and Power Automate</li></ul><ul class="tools"><li>LLM/RAG</li><li>Python</li><li>SQL</li><li>Scala</li><li>LightGBM</li><li>Power BI</li><li>Power Apps</li></ul></article>
+    <article class="case"><p class="where">SNCF Voyageurs, Transilien, 2024</p><h3>Anomaly detection in driver schedules</h3><p class="need">Find inconsistencies in the working days of RER drivers.</p><ul class="did"><li>Extracted service-day data in SQL</li><li>Wrote Python consistency checks</li><li>Built monitoring indicators with business teams</li></ul><ul class="tools"><li>SQL</li><li>Python</li><li>Power BI</li></ul></article>
+    <article class="case"><p class="where">Freelance, 2026</p><h3>AI agents for business requests</h3><p class="need">Handle incoming requests without losing control of quality or cost.</p><ul class="did"><li>n8n workflows that classify, extract and route requests</li><li>RAG assistant that cites its sources, with human validation</li><li>Accuracy and cost per query tracked</li></ul><ul class="tools"><li>n8n</li><li>LLM</li><li>RAG</li></ul></article>
+    <article class="case"><p class="where">Freelance, 2025-2026</p><h3>Predictive analytics</h3><p class="need">Forecast from time series and know how far to trust the result.</p><ul class="did"><li>Data preparation and feature engineering in Python</li><li>Random Forest, LSTM and ARIMA compared on MAE and RMSE</li><li>Methods and limits documented</li></ul><ul class="tools"><li>Python</li><li>Random Forest</li><li>LSTM</li><li>ARIMA</li></ul></article>
+    <article class="case"><p class="where">Demo, try it now</p><h3>The front desk that never sleeps</h3><p class="need">A shop assistant that answers from its fact sheets and hands over when unsure.</p><ul class="did"><li>Source shown with every answer</li><li>Runs in your browser with keyword search, on fictional data</li></ul><p><a class="btn" href="demo.html">Open the demo</a></p></article>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <h2>Who you work with</h2>
+  <div class="about">
+    <ul>
+      <li><b>2025-2026</b>Freelance, predictive analytics and AI agents</li>
+      <li><b>2024-2025</b>Data Analyst / Engineer, SNCF Voyageurs</li>
+      <li><b>2024-2025</b>Master's in Data Analysis and Innovation, Université Gustave Eiffel</li>
+      <li><b>2023-2024</b>Engineering degree in Data Science and AI, ESIEE Paris</li>
+      <li><b>2021-2023</b>Arts et Métiers ENSAM</li>
+    </ul>
+    <ul>
+      <li><b>AI</b>LLM, RAG, agents, n8n, scikit-learn, LightGBM, LSTM</li>
+      <li><b>Data</b>Python, SQL, Scala, R, ETL, data quality</li>
+      <li><b>Delivery</b>Power BI, Power Apps, Power Automate, Streamlit, APIs</li>
+      <li><b>Languages</b>French, English, Arabic, basic Spanish</li>
+      <li><b>Where</b>Remote, and hybrid anywhere in Europe for long projects</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>Tell me what slows your team down</h2>
+        <p>A few lines are enough. We then agree on scope, duration and price.</p>
+        <p class="cta"><a href="mailto:lachguer.soufiane.info@gmail.com">lachguer.soufiane.info@gmail.com</a> <a href="https://www.linkedin.com/in/soufiane-lachguer-b02870223">LinkedIn</a></p>
+      </div>
+      <form class="form" novalidate>
+        <label for="nom">Your name</label><input id="nom" autocomplete="name" required><span class="err" id="e-nom" aria-live="polite"></span>
+        <label for="msg">Your need</label><textarea id="msg" rows="4" required></textarea><span class="err" id="e-msg" aria-live="polite"></span>
+        <div class="cta" style="margin-top:0"><button class="btn">Prepare the email</button><button type="button" class="btn ghost" id="copy">Copy my address</button></div>
+        <p id="etat" role="status"></p>
+      </form>
+    </div>
+    <small>334 Services, by Soufiane Lachguer.</small>
+  </div>
+</footer>
+
+<script>
+const MAIL = "lachguer.soufiane.info@gmail.com";
+const form = document.querySelector(".form"), etat = document.getElementById("etat");
+const help = {nom: "Please enter your name.", msg: "Describe your need in at least 20 characters."};
+const fields = [document.getElementById("nom"), document.getElementById("msg")];
+function check(el) {
+  const ok = el.value.trim().length >= (el.id === "msg" ? 20 : 1);
+  el.setAttribute("aria-invalid", !ok);
+  document.getElementById("e-" + el.id).textContent = ok ? "" : help[el.id];
+  return ok;
+}
+fields.forEach(el => {
+  el.addEventListener("blur", () => check(el));
+  el.addEventListener("input", () => el.getAttribute("aria-invalid") === "true" && check(el));
+});
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const bad = fields.filter(el => !check(el));
+  if (bad.length) return bad[0].focus();
+  etat.textContent = "Your mail app is opening. Just press send.";
+  location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Project: " + fields[0].value.trim())}&body=${encodeURIComponent(fields[1].value.trim())}`;
+});
+document.getElementById("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(MAIL); etat.textContent = "Address copied."; }
+  catch { etat.textContent = "Copy failed. The address is " + MAIL; }
+});
+
+const slabs = [...document.querySelectorAll(".slab")], chips = [...document.querySelectorAll(".pills button")];
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+// position naturelle d'une carte : une carte collée ne donne pas sa vraie place
+const slot = i => {
+  let y = slabs[0].parentNode.getBoundingClientRect().top + scrollY + document.querySelector(".pills").offsetHeight;
+  for (let k = 0; k < i; k++) y += slabs[k].offsetHeight + parseFloat(getComputedStyle(slabs[k]).marginBottom);
+  return y - (parseFloat(getComputedStyle(slabs[i]).top) || 80);
+};
+function flip() {
+  let active = 0;
+  slabs.forEach((el, i) => {
+    const next = slabs[i + 1];
+    const covered = next ? Math.min(1, Math.max(0, 1 - (next.getBoundingClientRect().top - el.getBoundingClientRect().top) / el.offsetHeight)) : 0;
+    el.style.transform = calm.matches ? "" : `scale(${1 - covered * 0.04})`;
+    if (el.getBoundingClientRect().top < innerHeight * 0.55) active = i;
+  });
+  chips.forEach((b, i) => b.setAttribute("aria-current", i === active));
+}
+chips.forEach((b, i) => b.addEventListener("click", () => scrollTo({top: slot(i), behavior: calm.matches ? "auto" : "smooth"})));
+addEventListener("scroll", flip, {passive: true});
+addEventListener("resize", flip);
+flip();
+
+if ("IntersectionObserver" in window) {
+  const seen = new IntersectionObserver(list => list.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("on");
+    seen.unobserve(e.target);
+    setTimeout(() => e.target.classList.remove("reveal", "on"), 700);
+  }));
+  if (!calm.matches) {
+    const count = new IntersectionObserver(list => list.forEach(e => {
+      if (!e.isIntersecting) return;
+      count.unobserve(e.target);
+      let v = 0; const n = +e.target.dataset.n;
+      const t = setInterval(() => { e.target.textContent = ++v; if (v >= n) clearInterval(t); }, 700 / n);
+    }));
+    document.querySelectorAll("[data-n]").forEach(el => count.observe(el));
+  }
+  document.querySelectorAll("main h2, .case, .about li").forEach(el => { el.classList.add("reveal"); seen.observe(el); });
+}
+</script>
+</body>
+</html>
