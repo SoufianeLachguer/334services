@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support assistant that cites its sources | 334 Services</title>
+<meta name="description" content="An assistant that answers your team's repeat questions from your own documents, with the source cited and a human who approves. Diagnostic from €900.">
+<link rel="canonical" href="https://soufianelachguer.github.io/334services/support.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Support assistant that cites its sources | 334 Services">
+<meta property="og:description" content="An assistant that answers your team's repeat questions from your own documents, with the source cited and a human who approves. Diagnostic from €900.">
+<meta property="og:url" content="https://soufianelachguer.github.io/334services/support.html">
+<meta property="og:image" content="https://soufianelachguer.github.io/334services/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23172a39'/%3E%3Cpath d='M15 12l-8 8 8 8M25 12l8 8-8 8' fill='none' stroke='%23fc563c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--navy:#172a39;--paper:#e9e4e0;--coral:#fc563c;--slate:#6e7575;--soft:#f7f5f3;--mute:#4c585d;--line:rgba(23,42,57,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;overflow-x:clip}
+body{background:var(--paper);color:var(--navy);font:400 1.0625rem/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:70rem;margin-inline:auto;padding-inline:1.5rem}
+h1,h2,h3,.disp{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.025em}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.75rem}
+section{padding-top:7rem}
+.lead{color:var(--mute);max-width:38rem;font-size:1.15rem}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(233,228,224,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;height:4rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-size:1.15rem;white-space:nowrap}
+.brand svg{width:2.1rem;height:2.1rem;transition:rotate .3s}
+.brand:hover svg{rotate:-8deg}
+.top nav{display:flex;gap:1.5rem;font-weight:500;font-size:.98rem}
+.top nav a{text-decoration:none;background:linear-gradient(var(--coral),var(--coral)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.top nav a:hover{background-size:100% 2px}
+
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:.5rem;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;font-size:1rem;font-family:inherit;transition:background-color .2s,color .2s,translate .2s}
+.btn:hover{background:var(--coral);border-color:var(--coral);color:var(--navy);translate:0 -2px}
+.ghost{background:transparent;color:var(--navy)}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:4rem;align-items:center;padding-top:5rem}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);margin-bottom:1.25rem}
+.hero h1 span{box-shadow:inset 0 -.28em 0 var(--coral)}
+.photo{position:relative;aspect-ratio:4/5;max-width:22rem;width:100%;justify-self:end;border-radius:1.25rem;background:var(--navy);color:var(--paper);display:grid;place-items:center;overflow:hidden}
+.photo b{font:800 5rem Archivo,sans-serif}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.3;transform-origin:50% 48%}
+.photo figcaption{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:1rem 1.25rem;background:rgba(23,42,57,.88);font-size:.95rem}
+
+.deck{margin-top:2rem}
+.pills{position:sticky;top:4rem;z-index:20;display:flex;flex-wrap:wrap;gap:.4rem;padding:.75rem 0;background:var(--paper)}
+.pills button{font:600 .88rem "Instrument Sans",system-ui,sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--navy);border-radius:2rem;padding:.35rem .9rem;cursor:pointer;transition:background-color .2s,color .2s}
+.pills button[aria-current=true]{background:var(--navy);color:#fff}
+.slab{position:sticky;top:calc(9rem + var(--i)*8px);min-height:min(27rem,100vh - 11rem);display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:1.25rem;padding:2.25rem;margin-bottom:12vh;box-shadow:0 -10px 30px rgba(23,42,57,.14);transform-origin:50% 0}
+.slab h3{font-size:clamp(1.5rem,2.6vw,2.2rem);margin-bottom:.75rem}
+.name{font-weight:600;color:var(--mute);margin-bottom:.5rem}
+.slab ul{margin:1.25rem 0 1.5rem}
+.slab li{padding-left:1.4rem;position:relative}
+.slab li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;border-radius:2px;background:var(--coral)}
+
+/* maquettes d'interface */
+.ui{background:#fff;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;box-shadow:0 18px 35px rgba(23,42,57,.18);font-size:.85rem;line-height:1.4;transition:translate .35s}
+.slab:hover .ui{translate:0 -6px}
+.bar{display:flex;justify-content:space-between;background:var(--navy);color:#fff;padding:.6rem .9rem;font-weight:600}
+.body{padding:1rem;display:grid;gap:.6rem;min-height:13rem;align-content:start}
+.row{display:flex;justify-content:space-between;gap:.75rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}
+.tag{font-weight:600;border-radius:1rem;padding:0 .6rem;background:var(--paper);white-space:nowrap}
+.hi{background:var(--coral)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.kpis div{border:1px solid var(--line);border-radius:.5rem;padding:.5rem}
+.kpis b{display:block;font-size:1.25rem}
+.cols{display:flex;align-items:flex-end;gap:.4rem;height:6rem}
+.cols i{flex:1;background:var(--navy);border-radius:.2rem .2rem 0 0;height:var(--h)}
+.cols i:nth-last-child(-n+2){background:var(--coral)}
+.msg{background:var(--paper);border-radius:.6rem;padding:.5rem .75rem;max-width:88%}
+.me{justify-self:end;background:var(--navy);color:#fff}
+.note{font-size:.8rem;color:var(--mute);padding:.5rem .9rem;border-top:1px solid var(--line)}
+
+.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+.figures li{border-top:3px solid var(--coral);padding-top:.75rem;color:var(--mute)}
+.figures b{display:block;font:800 3.5rem/1.1 Archivo,sans-serif;color:var(--navy)}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2.5rem}
+.case{display:flex;flex-direction:column;gap:.75rem;background:var(--soft);border:1px solid var(--line);border-radius:1rem;padding:1.75rem;transition:translate .25s,box-shadow .25s}
+.case:hover{translate:0 -6px;box-shadow:0 18px 35px rgba(23,42,57,.18)}
+.case h3{font-size:1.35rem}
+.where{font-weight:600;font-size:.92rem;color:var(--mute)}
+.need{font-weight:600}
+.did li{padding-left:1.3rem;position:relative;font-size:.98rem}
+.did li::before{content:"";position:absolute;left:0;top:.62em;width:.5rem;height:.5rem;border-radius:2px;background:var(--coral)}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.5rem}
+.tools li{font-size:.85rem;font-weight:600;background:var(--paper);border-radius:1rem;padding:.1rem .7rem}
+.case.big{grid-column:1/-1;background:var(--navy);color:#fff;padding:2.5rem}
+.case.big h3{font-size:clamp(1.6rem,3vw,2.4rem);max-width:22ch}
+.case.big .where{color:#c3cacd}
+.case.big .tools li{color:var(--navy)}
+.case.big .did{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem}
+.case .btn{font-size:.95rem;padding:.55rem 1.1rem}
+
+.cases.plans{grid-template-columns:repeat(3,1fr)}
+.price{font:800 2rem/1.1 Archivo,sans-serif}
+.go{margin-top:auto}
+.terms{margin-top:1.5rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:2rem}
+.about li{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.about li b{display:inline-block;min-width:6.5rem}
+
+footer{margin-top:7rem;background:var(--navy);color:var(--paper);padding:5rem 0 3rem}
+footer .two{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.form{display:grid;gap:.4rem}
+.form label{font-weight:600}
+.form input,.form textarea{width:100%;font:inherit;border:2px solid transparent;border-radius:.5rem;padding:.7rem .9rem;background:var(--soft);color:var(--navy)}
+.form [aria-invalid=true]{border-color:var(--coral)}
+.err{color:var(--coral);font-weight:600;font-size:.9rem;min-height:1.4rem}
+footer .btn{background:var(--coral);border-color:var(--coral);color:var(--navy)}
+footer .btn:hover{background:#fff;border-color:#fff}
+footer .ghost{background:transparent;border-color:var(--paper);color:var(--paper)}
+footer .ghost:hover{color:var(--navy)}
+footer small{display:block;margin-top:4rem;color:#b9c1c6}
+
+.reveal{opacity:0;transform:translateY(1.5rem)}
+.reveal.on{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s ease-out}
+
+@media (max-width:60rem){.hero,.about,footer .two{grid-template-columns:1fr;gap:2.5rem}.photo{justify-self:start;max-width:18rem}.case.big .did,.cases.plans{grid-template-columns:1fr}.top nav a.opt{display:none}}
+@media (max-width:48rem){.pills{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pills button{flex:none}.slab{grid-template-columns:minmax(0,1fr);gap:1rem;min-height:0;padding:1.25rem;margin-bottom:8vh}.slab h3{font-size:1.35rem}.slab ul{margin:.75rem 0 1rem}.slab li,.slab p{font-size:.95rem;line-height:1.5}.slab .btn{padding:.6rem 1rem}.ui{font-size:.78rem}.body{min-height:0;padding:.75rem;gap:.4rem}.cols{height:4rem}}
+@media (max-width:30rem){.cases,.figures{grid-template-columns:1fr}.top .wrap{padding-inline:1rem}.top nav{gap:.75rem;font-size:.92rem}.top nav a[href="#work"]{display:none}.brand{font-size:1rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand disp" href="./">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#172a39"/><path d="M15 12l-8 8 8 8M25 12l8 8-8 8" fill="none" stroke="#fc563c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      334 Services
+    </a>
+</div></header>
+<main class="wrap">
+<section>
+  <h1 style="font-size:clamp(2rem,4.5vw,3.4rem);max-width:20ch;margin-bottom:1rem">Your support team answers the same questions every day</h1>
+  <p class="lead">I deploy an assistant that answers from your documents, with the source cited and a human who approves.</p>
+</section>
+<section>
+  <h2>The problem</h2>
+  <p class="lead">The answers already exist in procedures, emails and shared folders. People search for them again for every request, and two colleagues can reply differently.</p>
+</section>
+<section>
+  <h2>See it work</h2>
+  <p class="lead">A short demo on a fictional shop: it cites its source and hands over to a person when it does not know. It uses keyword search, without a language model.</p>
+  <p class="cta"><a class="btn ghost" href="demo.html">Open the demo</a></p>
+</section>
+<section>
+  <h2>What I have already built</h2>
+  <div class="cases">
+    <article class="case"><p class="where">Freelance, 2026</p><h3>AI agents for business requests</h3><ul class="did"><li>n8n workflows that classify, extract and route requests</li><li>RAG assistant that cites its sources, with human validation</li><li>Accuracy and cost per query tracked</li></ul></article>
+    <article class="case"><p class="where">SNCF Voyageurs, TER, 2024-2025</p><h3>Decision-support assistant</h3><ul class="did"><li>Contributed to an assistant combining an LLM with retrieval over internal sources</li><li>Built data processing in Python, SQL and Scala</li></ul></article>
+  </div>
+</section>
+<section style="padding-bottom:6rem">
+  <h2>Start with a diagnostic</h2>
+  <p class="lead">1-2 days, from €900. We find the questions that cost your team the most time and give you a priced plan.</p>
+  <p class="cta"><a class="btn" href="mailto:334service@gmail.com?subject=Diagnostic%20request">Book a diagnostic</a></p>
+</section>
+</main>
+</body>
+</html>
