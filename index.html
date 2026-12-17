@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://soufianelachguer.github.io/334services/photo.jpg">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"334 Services","url":"https://soufianelachguer.github.io/334services/","image":"https://soufianelachguer.github.io/334services/photo.jpg","email":"lachguer.soufiane.info@gmail.com","areaServed":"Europe","founder":{"@type":"Person","name":"Soufiane Lachguer","jobTitle":"Data & AI Engineer / Forward Deployed Engineer","sameAs":["https://www.linkedin.com/in/soufiane-lachguer-b02870223"]},"knowsAbout":["Forward deployed engineering","AI assistants and agents","Forecasting","Power BI reporting","Business apps","Websites and SEO","Data engineering"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"334 Services","url":"https://soufianelachguer.github.io/334services/","image":"https://soufianelachguer.github.io/334services/photo.jpg","email":"lachguer.soufiane.info@gmail.com","areaServed":["Europe","Middle East","North America"],"founder":{"@type":"Person","name":"Soufiane Lachguer","jobTitle":"Data & AI Engineer / Forward Deployed Engineer","sameAs":["https://www.linkedin.com/in/soufiane-lachguer-b02870223"]},"knowsAbout":["Forward deployed engineering","AI assistants and agents","Forecasting","Power BI reporting","Business apps","Websites and SEO","Data engineering"],"serviceType":["AI assistants","Forecasting","Power BI reporting","Business apps","SEO","Data engineering"]}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23172a39'/%3E%3Cpath d='M15 12l-8 8 8 8M25 12l8 8-8 8' fill='none' stroke='%23fc563c' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,6 +104,10 @@ section{padding-top:7rem}
 .case.big .did{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem}
 .case .btn{font-size:.95rem;padding:.55rem 1.1rem}
 
+.cases.plans{grid-template-columns:repeat(3,1fr)}
+.price{font:800 2rem/1.1 Archivo,sans-serif}
+.go{margin-top:auto}
+.terms{margin-top:1.5rem}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:2rem}
 .about li{padding:.75rem 0;border-bottom:1px solid var(--line)}
 .about li b{display:inline-block;min-width:6.5rem}
@@ -124,8 +128,8 @@ footer small{display:block;margin-top:4rem;color:#b9c1c6}
 .reveal{opacity:0;transform:translateY(1.5rem)}
 .reveal.on{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s ease-out}
 
-@media (max-width:60rem){.hero,.about,footer .two{grid-template-columns:1fr;gap:2.5rem}.photo{justify-self:start;max-width:18rem}.case.big .did{grid-template-columns:1fr}.top nav a.opt{display:none}}
-@media (max-width:48rem),(max-height:40rem){.pills{position:static}.slab{position:static;grid-template-columns:minmax(0,1fr);gap:1.5rem;min-height:0;padding:1.5rem;margin-bottom:1.25rem;transform:none!important}}
+@media (max-width:60rem){.hero,.about,footer .two{grid-template-columns:1fr;gap:2.5rem}.photo{justify-self:start;max-width:18rem}.case.big .did,.cases.plans{grid-template-columns:1fr}.top nav a.opt{display:none}}
+@media (max-width:48rem){.pills{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pills button{flex:none}.slab{grid-template-columns:minmax(0,1fr);gap:1rem;min-height:0;padding:1.25rem;margin-bottom:8vh}.slab h3{font-size:1.35rem}.slab ul{margin:.75rem 0 1rem}.slab li,.slab p{font-size:.95rem;line-height:1.5}.slab .btn{padding:.6rem 1rem}.ui{font-size:.78rem}.body{min-height:0;padding:.75rem;gap:.4rem}.cols{height:4rem}}
 @media (max-width:30rem){.cases,.figures{grid-template-columns:1fr}.top .wrap{padding-inline:1rem}.top nav{gap:.75rem;font-size:.92rem}.top nav a[href="#work"]{display:none}.brand{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -137,7 +141,7 @@ footer small{display:block;margin-top:4rem;color:#b9c1c6}
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#172a39"/><path d="M15 12l-8 8 8 8M25 12l8 8-8 8" fill="none" stroke="#fc563c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       334 Services
     </a>
-    <nav aria-label="Sections"><a href="#services">Services</a><a href="#work">Work</a><a class="opt" href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a class="opt" href="#about">About</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -218,6 +222,16 @@ footer small{display:block;margin-top:4rem;color:#b9c1c6}
   </div>
 </section>
 
+<section id="pricing" class="wrap">
+  <h2>Pricing</h2>
+  <div class="cases plans">
+    <article class="case"><h3>Diagnostic (1-2 days)</h3><p class="price">from €900</p><p>We find the task that costs you the most time and give you a priced plan.</p><p class="go"><a class="btn" href="#contact" data-need="I am interested in: Diagnostic (1-2 days). ">Request a quote</a></p></article>
+    <article class="case"><h3>Prototype / sprint (2-4 weeks)</h3><p class="price">from €4,500</p><p>A working assistant, report or app on your real cases.</p><p class="go"><a class="btn" href="#contact" data-need="I am interested in: Prototype / sprint (2-4 weeks). ">Request a quote</a></p></article>
+    <article class="case"><h3>Embedded mission (long term)</h3><p class="price">from €500/day</p><p>I join your team, deploy, train and hand over.</p><p class="go"><a class="btn" href="#contact" data-need="I am interested in: Embedded mission (long term). ">Request a quote</a></p></article>
+  </div>
+  <p class="lead terms">Prices are starting points. Free quote within 48 hours, no commitment. Remote, with hybrid for long projects in Europe, the Middle East and North America.</p>
+</section>
+
 <section id="about" class="wrap">
   <h2>Who you work with</h2>
   <div class="about">
@@ -244,7 +258,7 @@ footer small{display:block;margin-top:4rem;color:#b9c1c6}
     <div class="two">
       <div>
         <h2>Tell me what slows your team down</h2>
-        <p>A few lines are enough. We then agree on scope, duration and price.</p>
+        <p>A few lines are enough. Free quote within 48 hours, no commitment.</p>
         <p class="cta"><a href="mailto:lachguer.soufiane.info@gmail.com">lachguer.soufiane.info@gmail.com</a> <a href="https://www.linkedin.com/in/soufiane-lachguer-b02870223">LinkedIn</a></p>
       </div>
       <form class="form" novalidate>
@@ -285,6 +299,13 @@ document.getElementById("copy").addEventListener("click", async () => {
   catch { etat.textContent = "Copy failed. The address is " + MAIL; }
 });
 
+// préremplit le besoin sans écraser un texte tapé par le visiteur
+let auto = "";
+document.querySelectorAll("[data-need]").forEach(a => a.addEventListener("click", () => {
+  const m = fields[1];
+  if (m.value === auto || !m.value.trim()) m.value = auto = a.dataset.need;
+}));
+
 const slabs = [...document.querySelectorAll(".slab")], chips = [...document.querySelectorAll(".pills button")];
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 // position naturelle d'une carte : une carte collée ne donne pas sa vraie place
@@ -293,6 +314,12 @@ const slot = i => {
   for (let k = 0; k < i; k++) y += slabs[k].offsetHeight + parseFloat(getComputedStyle(slabs[k]).marginBottom);
   return y - (parseFloat(getComputedStyle(slabs[i]).top) || 80);
 };
+// une carte plus haute que l'écran se colle plus haut, pour qu'on la lise en entier avant la suivante
+function fit() {
+  const bar = document.querySelector(".pills");
+  const base = 72 + (getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0);
+  slabs.forEach((el, i) => el.style.top = Math.min(base + i * 8, innerHeight - el.offsetHeight - 8) + "px");
+}
 function flip() {
   let active = 0;
   slabs.forEach((el, i) => {
@@ -305,7 +332,9 @@ function flip() {
 }
 chips.forEach((b, i) => b.addEventListener("click", () => scrollTo({top: slot(i), behavior: calm.matches ? "auto" : "smooth"})));
 addEventListener("scroll", flip, {passive: true});
-addEventListener("resize", flip);
+addEventListener("resize", () => { fit(); flip(); });
+addEventListener("load", fit);
+fit();
 flip();
 
 if ("IntersectionObserver" in window) {
