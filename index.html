@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>334 Services | Forecasting, early warning and what-if for your operations</title>
 <meta name="description" content="Forecasting and early-warning models on your own data, explained by AI, with a what-if simulator. Also AI assistants, Power BI and data engineering. By Soufiane Lachguer.">
+<link rel="alternate" hreflang="en" href="https://soufianelachguer.github.io/334services/"><link rel="alternate" hreflang="fr" href="https://soufianelachguer.github.io/334services/fr/"><link rel="alternate" hreflang="es" href="https://soufianelachguer.github.io/334services/es/"><link rel="alternate" hreflang="ar" href="https://soufianelachguer.github.io/334services/ar/">
 <link rel="canonical" href="https://soufianelachguer.github.io/334services/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="334 Services">
@@ -35,10 +36,10 @@ section{padding-top:7rem}
 
 .top{position:sticky;top:0;z-index:30;background:rgba(233,228,224,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;height:4rem}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-size:1.15rem;white-space:nowrap}
+.brand{direction:ltr;unicode-bidi:isolate;display:flex;align-items:center;gap:.6rem;text-decoration:none;font-size:1.15rem;white-space:nowrap}
 .brand svg{width:2.1rem;height:2.1rem;transition:rotate .3s}
 .brand:hover svg{rotate:-8deg}
-.top nav{display:flex;gap:1.5rem;font-weight:500;font-size:.98rem}
+.top nav{display:flex;margin-inline-start:auto;gap:1.5rem;font-weight:500;font-size:.98rem}
 .top nav a{text-decoration:none;background:linear-gradient(var(--coral),var(--coral)) 0 100%/0 2px no-repeat;transition:background-size .25s}
 .top nav a:hover{background-size:100% 2px}
 
@@ -63,8 +64,8 @@ section{padding-top:7rem}
 .slab h3{font-size:clamp(1.5rem,2.6vw,2.2rem);margin-bottom:.75rem}
 .name{font-weight:600;color:var(--mute);margin-bottom:.5rem}
 .slab ul{margin:1.25rem 0 1.5rem}
-.slab li{padding-left:1.4rem;position:relative}
-.slab li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;border-radius:2px;background:var(--coral)}
+.slab li{padding-inline-start:1.4rem;position:relative}
+.slab li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:.55rem;height:.55rem;border-radius:2px;background:var(--coral)}
 
 /* maquettes d'interface */
 .ui{background:#fff;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;box-shadow:0 18px 35px rgba(23,42,57,.18);font-size:.85rem;line-height:1.4;transition:translate .35s}
@@ -93,8 +94,8 @@ section{padding-top:7rem}
 .case h3{font-size:1.35rem}
 .where{font-weight:600;font-size:.92rem;color:var(--mute)}
 .need{font-weight:600}
-.did li{padding-left:1.3rem;position:relative;font-size:.98rem}
-.did li::before{content:"";position:absolute;left:0;top:.62em;width:.5rem;height:.5rem;border-radius:2px;background:var(--coral)}
+.did li{padding-inline-start:1.3rem;position:relative;font-size:.98rem}
+.did li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:.5rem;height:.5rem;border-radius:2px;background:var(--coral)}
 .tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.5rem}
 .tools li{font-size:.85rem;font-weight:600;background:var(--paper);border-radius:1rem;padding:.1rem .7rem}
 .case.big{grid-column:1/-1;background:var(--navy);color:#fff;padding:2.5rem}
@@ -108,6 +109,8 @@ section{padding-top:7rem}
 #also .cases{grid-template-columns:repeat(3,1fr)}
 .price{font:800 2rem/1.1 Archivo,sans-serif}
 .go{margin-top:auto}
+.go.cta{margin-top:auto;padding-top:.5rem}
+.need{font-style:italic}
 .terms{margin-top:1.5rem}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:2rem}
 .about li{padding:.75rem 0;border-bottom:1px solid var(--line)}
@@ -134,8 +137,16 @@ dialog h2{font-size:1.6rem}
 
 @media (max-width:60rem){.hero,.about,footer .two{grid-template-columns:1fr;gap:2.5rem}.photo{justify-self:start;max-width:18rem}.case.big .did,.cases.plans{grid-template-columns:1fr}.top nav a.opt{display:none}#also .cases{grid-template-columns:1fr 1fr}}
 @media (max-width:48rem){.pills{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pills button{flex:none}.slab{grid-template-columns:minmax(0,1fr);gap:1rem;min-height:0;padding:1.25rem;margin-bottom:8vh}.slab h3{font-size:1.35rem}.slab ul{margin:.75rem 0 1rem}.slab li,.slab p{font-size:.95rem;line-height:1.5}.slab .btn{padding:.6rem 1rem}.ui{font-size:.78rem}.body{min-height:0;padding:.75rem;gap:.4rem}.cols{height:4rem}}
-@media (max-width:30rem){.cases,.figures,#also .cases{grid-template-columns:1fr}.top .wrap{padding-inline:1rem}.top nav{gap:.75rem;font-size:.92rem}.top nav a[href="#work"]{display:none}.brand{font-size:1rem}}
+@media (max-width:30rem){.cases,.figures,#also .cases{grid-template-columns:1fr}.top .wrap{padding-inline:1rem}.top nav{gap:.75rem;font-size:.92rem}.top nav a[href="#work"],.top nav a[href="#services"],.top nav a[href="#pricing"]{display:none}.lang summary{padding:.3rem .45rem}.brand{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.reveal{opacity:1;transform:none}}
+.lang{position:relative;font-weight:600;font-size:.95rem}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.4rem;padding:.35rem .6rem;border:1px solid var(--line);border-radius:.5rem;background:var(--soft)}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;margin:-.2rem .1rem 0 .2rem}
+.lang img{border-radius:2px;box-shadow:0 0 0 1px rgba(23,42,57,.15)}
+.lang ul{position:absolute;inset-inline-end:0;top:calc(100% + .4rem);background:#fff;border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px rgba(23,42,57,.18);padding:.35rem;min-width:10rem;z-index:40;list-style:none}
+.lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
+.lang li a:hover{background:var(--paper)}
 </style>
 </head>
 <body>
@@ -145,7 +156,7 @@ dialog h2{font-size:1.6rem}
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#172a39"/><path d="M15 12l-8 8 8 8M25 12l8 8-8 8" fill="none" stroke="#fc563c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       334 Services
     </a>
-    <nav aria-label="Sections"><a href="#services">Modules</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a class="opt" href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#services">Modules</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a class="opt" href="#about">About</a><a href="#contact">Contact</a></nav><details class="lang"><summary aria-label="Language: English"><img src="flags/gb.svg" alt="" width="22" height="15"> EN</summary><ul><li><a href="index.html" hreflang="en" lang="en"><img src="flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="fr/" hreflang="fr" lang="fr"><img src="flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="es/" hreflang="es" lang="es"><img src="flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="ar/" hreflang="ar" lang="ar"><img src="flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details>
   </div>
 </header>
 
@@ -192,42 +203,42 @@ dialog h2{font-size:1.6rem}
   <h2>Also available</h2>
   <p class="lead">The same data and AI skills, for other needs. Often the first step before a forecast.</p>
   <div class="cases">
-    <article class="case"><h3>AI assistants and agents</h3><p>Assistants that answer from your documents with the source cited, and n8n workflows that sort and route requests.</p><p class="go"><a class="btn ghost" href="demo.html">Try the assistant demo</a></p></article>
-    <article class="case"><h3>Power BI reporting</h3><p>One shared definition of each KPI, refreshed automatically, readable in a minute by a manager.</p></article>
-    <article class="case"><h3>Data engineering</h3><p>Pipelines, databases and quality checks in SQL and Python: clean data before any model.</p></article>
-    <article class="case"><h3>Business apps and automation</h3><p>Power Apps, Power Automate and Streamlit apps for the process everyone works around.</p></article>
-    <article class="case"><h3>Embedded engineer</h3><p>I join your team for a few months, build on your real cases, then train your people and hand over.</p></article>
-    <article class="case"><h3>Websites and SEO</h3><p>Fast sites that answer what your customers search for, ready for AI search answers.</p></article>
+    <article class="case"><h3>AI assistants and agents</h3><p>Assistants that answer from your documents with the source cited, and n8n workflows that sort and route requests.</p><p class="go cta"><a class="btn" href="#contact" data-need="I am interested in: AI assistants and agents. ">Request this service</a><a class="btn ghost" href="demo.html">Try the demo</a></p></article>
+    <article class="case"><h3>Power BI reporting</h3><p>One shared definition of each KPI, refreshed automatically, readable in a minute by a manager.</p><p class="go cta"><a class="btn" href="#contact" data-need="I am interested in: Power BI reporting. ">Request this service</a></p></article>
+    <article class="case"><h3>Data engineering</h3><p>Pipelines, databases and quality checks in SQL and Python: clean data before any model.</p><p class="go cta"><a class="btn" href="#contact" data-need="I am interested in: Data engineering. ">Request this service</a></p></article>
+    <article class="case"><h3>Business apps and automation</h3><p>Power Apps, Power Automate and Streamlit apps for the process everyone works around.</p><p class="go cta"><a class="btn" href="#contact" data-need="I am interested in: Business apps and automation. ">Request this service</a></p></article>
+    <article class="case"><h3>Embedded engineer</h3><p>I join your team for a few months, build on your real cases, then train your people and hand over.</p><p class="go cta"><a class="btn" href="#contact" data-need="I am interested in: Embedded engineer. ">Request this service</a></p></article>
+    <article class="case"><h3>Websites and SEO</h3><p>Fast sites that answer what your customers search for, ready for AI search answers.</p><p class="go cta"><a class="btn" href="#contact" data-need="I am interested in: Websites and SEO. ">Request this service</a></p></article>
   </div>
 </section>
 
 <section id="work" class="wrap">
   <h2>Work delivered</h2>
-  <p class="lead">Forecasting and anomaly detection on real operations, where the numbers had to be right.</p>
+  <p class="lead">Real operations, real data, and tools people actually used the next morning.</p>
   <ul class="figures">
     <li><b data-n="10">10</b>years of rail operating data matched with weather records</li>
-    <li><b data-n="3">3</b>model families compared for forecasting: forests, LSTM, ARIMA</li>
-    <li><b data-n="2">2</b>SNCF Voyageurs divisions: regional and Paris suburban trains</li>
+    <li><b data-n="3">3</b>model families put head to head: forests, LSTM, ARIMA</li>
+    <li><b data-n="4">4</b>months building AI agents for clients as 334 Services</li>
   </ul>
   <div class="cases">
-    <article class="case big"><p class="where">SNCF Voyageurs, TER, 2024-2025</p><h3>Forecasting and decision support for a regional rail line</h3><p class="need">Operations teams needed to anticipate and understand what happens on the Marseille-Nice line.</p><ul class="did"><li>Built Python, SQL and Scala processing to match ten years of operating data with Météo-France records</li><li>Contributed to an assistant combining an LLM with retrieval over internal sources</li><li>Checked data consistency and investigated anomalies</li><li>Turned team needs into Power BI indicators and automated follow-up with Power Apps and Power Automate</li></ul><ul class="tools"><li>Python</li><li>SQL</li><li>Scala</li><li>LightGBM</li><li>LLM/RAG</li><li>Power BI</li></ul></article>
-    <article class="case"><p class="where">Freelance, 2025-2026</p><h3>Predictive analytics</h3><p class="need">Forecast from time series and know how far to trust the result.</p><ul class="did"><li>Data preparation and feature engineering in Python</li><li>Random Forest, LSTM and ARIMA compared on MAE and RMSE</li><li>Methods and limits documented</li></ul><ul class="tools"><li>Python</li><li>Random Forest</li><li>LSTM</li><li>ARIMA</li></ul></article>
-    <article class="case"><p class="where">SNCF Voyageurs, Transilien, 2024</p><h3>Anomaly detection in driver schedules</h3><p class="need">Find inconsistencies in the working days of RER drivers.</p><ul class="did"><li>Extracted service-day data in SQL</li><li>Wrote Python consistency checks</li><li>Built monitoring indicators with business teams</li></ul><ul class="tools"><li>SQL</li><li>Python</li><li>Power BI</li></ul></article>
-    <article class="case"><p class="where">Freelance, 2026</p><h3>AI agents for business requests</h3><p class="need">Handle incoming requests without losing control of quality or cost.</p><ul class="did"><li>n8n workflows that classify, extract and route requests</li><li>RAG assistant that cites its sources, with human validation</li><li>Accuracy and cost per query tracked</li></ul><ul class="tools"><li>n8n</li><li>LLM</li><li>RAG</li></ul></article>
-    <article class="case"><p class="where">Demo, try it now</p><h3>Forecast, warn, simulate</h3><p class="need">A forecasting model trained in your browser on simulated bakery orders.</p><ul class="did"><li>4-week forecast with its error margin, tested on 8 weeks it never saw</li><li>Each change broken down by driver: season, weekday, holidays, promotions</li><li>Unusual days flagged, and a what-if simulator</li></ul><p><a class="btn" href="forecast.html">Open the demo</a></p></article>
+    <article class="case big"><p class="where">SNCF Voyageurs, TER, 2024-2025</p><h3>Ten years of trains and weather, turned into decisions</h3><p class="need">"What will happen on the Marseille-Nice line tomorrow, and why?" Operations teams needed answers they could act on.</p><ul class="did"><li>Matched ten years of operating data with Météo-France records, in Python, SQL and Scala</li><li>Contributed to a forecasting assistant combining an LLM with retrieval over internal sources</li><li>Tracked down inconsistencies and anomalies before they reached a model</li><li>Turned team needs into Power BI indicators, with follow-up automated in Power Apps and Power Automate</li></ul><ul class="tools"><li>Python</li><li>SQL</li><li>Scala</li><li>LightGBM</li><li>LLM/RAG</li><li>Power BI</li></ul></article>
+    <article class="case"><p class="where">334 Services, Aug-Nov 2026</p><h3>AI agents that sort business requests on their own</h3><p class="need">Requests arrived in every format, and someone had to read, sort and forward each one by hand.</p><ul class="did"><li>n8n workflows with LLMs that classify, extract and route each request into structured data</li><li>An assistant on internal documentation that cites its sources, with a human who validates</li><li>Quality measured on accuracy and on cost per request</li></ul><ul class="tools"><li>n8n</li><li>LLM</li><li>RAG</li><li>Python</li></ul></article>
+    <article class="case"><p class="where">Freelance, 2025-2026</p><h3>Which forecast deserves your trust?</h3><p class="need">Three model families, one dataset, and a decision to make on evidence rather than fashion.</p><ul class="did"><li>Data preparation and feature engineering in Python</li><li>Random Forest, LSTM and ARIMA compared on the same data, on MAE and RMSE</li><li>Methods, results and limits documented, so the choice can be checked</li></ul><ul class="tools"><li>Python</li><li>Random Forest</li><li>LSTM</li><li>ARIMA</li></ul></article>
+    <article class="case"><p class="where">SNCF Voyageurs, Transilien, 2024</p><h3>Finding the errors hidden in RER driver schedules</h3><p class="need">Thousands of duty days, where a single inconsistency is almost impossible to spot by hand.</p><ul class="did"><li>Extracted duty-day data in SQL</li><li>Automatic consistency checks in Python to flag anomalies</li><li>Monitoring indicators built with the business teams</li></ul><ul class="tools"><li>SQL</li><li>Python</li><li>Power BI</li></ul></article>
+    <article class="case"><p class="where">Demo, try it now</p><h3>Forecast, warn, simulate</h3><p class="need">A forecasting model trained in your browser on simulated bakery orders.</p><ul class="did"><li>4-week forecast with its error margin, tested on 8 weeks it never saw</li><li>Each change broken down by driver: season, weekday, holidays, promotions</li><li>Unusual days flagged, and a what-if simulator</li></ul><p class="go"><a class="btn" href="forecast.html">Open the demo</a></p></article>
   </div>
 </section>
 
 <section id="pricing" class="wrap">
   <h2>Pricing</h2>
-  <p class="lead">An example to size the stakes: if forecast errors cost you €2,000 a week in waste, overtime or lost sales, cutting them by a third is worth about €35,000 a year. The diagnostic tells you your real figure.</p>
+  <p class="lead">Start small, keep control of your budget, and only go further when the numbers convince you. Every engagement has a fixed scope and a measured result.</p>
   <div class="cases plans">
-    <article class="case"><h3>Data diagnostic (1-2 days)</h3><p class="price">from €900</p><p>I check your data, measure the error of your current forecast and give you a priced plan.</p><p class="go"><a class="btn" href="#contact" data-need="I am interested in: Data diagnostic (1-2 days). ">Request a quote</a></p></article>
-    <article class="case"><h3>Pilot (3-5 weeks)</h3><p class="price">from €6,000</p><p>One forecast or warning model on your data, measured against your current method, with its explanations.</p><p class="go"><a class="btn" href="#contact" data-need="I am interested in: Pilot (3-5 weeks). ">Request a quote</a></p></article>
-    <article class="case"><h3>Embedded mission (long term)</h3><p class="price">from €600/day</p><p>I join your team, deploy the three modules, train and hand over.</p><p class="go"><a class="btn" href="#contact" data-need="I am interested in: Embedded mission (long term). ">Request a quote</a></p></article>
-    <article class="case"><h3>Run (monthly)</h3><p class="price">€300-800/month</p><p>Retraining, accuracy tracking and alert tuning as your data changes.</p><p class="go"><a class="btn" href="#contact" data-need="I am interested in: Run (monthly). ">Request a quote</a></p></article>
+    <article class="case"><h3>Data diagnostic</h3><p class="price">from €900</p><p>1 to 2 days. Your data checked, the error of your current forecast measured, and a priced plan. <strong>Fully credited against the pilot</strong> if you go ahead.</p><p class="go"><a class="btn" href="#contact" data-need="I am interested in: Data diagnostic. ">Request a quote</a></p></article>
+    <article class="case"><h3>Pilot</h3><p class="price">from €6,000</p><p>3 to 5 weeks, fixed price, <strong>paid in two stages</strong>. One forecast or warning model on your data, measured against your current method, with its explanations.</p><p class="go"><a class="btn" href="#contact" data-need="I am interested in: Pilot. ">Request a quote</a></p></article>
+    <article class="case"><h3>Embedded mission</h3><p class="price">from €600/day</p><p>I join your team to deploy the three modules, train and hand over. <strong>Full time or 1 to 4 days a week.</strong></p><p class="go"><a class="btn" href="#contact" data-need="I am interested in: Embedded mission. ">Request a quote</a></p></article>
+    <article class="case"><h3>Run</h3><p class="price">from €300/month</p><p>Retraining, accuracy tracking and alert tuning as your data changes. <strong>No minimum term.</strong></p><p class="go"><a class="btn" href="#contact" data-need="I am interested in: Run. ">Request a quote</a></p></article>
   </div>
-  <p class="lead terms">Prices are starting points. Free quote within 48 hours, no commitment. Remote, with hybrid for long projects in Europe, the Middle East and North America.</p>
+  <p class="lead terms">Every engagement includes the documented method, the accuracy measured on your data, and a handover to your team. Have a budget in mind? Tell me, and I will tell you honestly what it can buy. Free quote within 48 hours, remote, with hybrid for long projects in Europe, the Middle East and North America.</p>
 </section>
 
 <section id="about" class="wrap">

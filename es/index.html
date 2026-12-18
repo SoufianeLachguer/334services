@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>334 Services | Previsión, alerta temprana y simulación para sus operaciones</title>
+<meta name="description" content="Modelos de previsión y alerta temprana sobre sus propios datos, explicados por IA, con un simulador de escenarios. También asistentes de IA, Power BI e ingeniería de datos. Por Soufiane Lachguer.">
+<link rel="alternate" hreflang="en" href="https://soufianelachguer.github.io/334services/"><link rel="alternate" hreflang="fr" href="https://soufianelachguer.github.io/334services/fr/"><link rel="alternate" hreflang="es" href="https://soufianelachguer.github.io/334services/es/"><link rel="alternate" hreflang="ar" href="https://soufianelachguer.github.io/334services/ar/">
+<link rel="canonical" href="https://soufianelachguer.github.io/334services/es/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="334 Services">
+<meta property="og:title" content="334 Services | Sepa lo que viene en sus operaciones, y por qué">
+<meta property="og:description" content="Previsión, alerta temprana y simulación de escenarios sobre sus datos, explicadas por IA.">
+<meta property="og:url" content="https://soufianelachguer.github.io/334services/es/">
+<meta property="og:image" content="https://soufianelachguer.github.io/334services/photo.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"334 Services","url":"https://soufianelachguer.github.io/334services/","image":"https://soufianelachguer.github.io/334services/photo.jpg","email":"334service@gmail.com","areaServed":["Europe","Middle East","North America"],"founder":{"@type":"Person","name":"Soufiane Lachguer","jobTitle":"Data Scientist & AI Engineer","sameAs":["https://www.linkedin.com/in/soufiane-lachguer-b02870223"]},"knowsAbout":["Forecasting","Anomaly detection","Scenario simulation","AI assistants and agents","Power BI reporting","Business apps","Websites and SEO","Data engineering"],"serviceType":["Forecasting","Anomaly detection","What-if simulation","AI assistants","Power BI reporting","Business apps","SEO","Data engineering"]}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23172a39'/%3E%3Cpath d='M15 12l-8 8 8 8M25 12l8 8-8 8' fill='none' stroke='%23fc563c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--navy:#172a39;--paper:#e9e4e0;--coral:#fc563c;--slate:#6e7575;--soft:#f7f5f3;--mute:#4c585d;--line:rgba(23,42,57,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;overflow-x:clip}
+body{background:var(--paper);color:var(--navy);font:400 1.0625rem/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:70rem;margin-inline:auto;padding-inline:1.5rem}
+h1,h2,h3,.disp{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.025em}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.75rem}
+section{padding-top:7rem}
+.lead{color:var(--mute);max-width:38rem;font-size:1.15rem}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(233,228,224,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;height:4rem}
+.brand{direction:ltr;unicode-bidi:isolate;display:flex;align-items:center;gap:.6rem;text-decoration:none;font-size:1.15rem;white-space:nowrap}
+.brand svg{width:2.1rem;height:2.1rem;transition:rotate .3s}
+.brand:hover svg{rotate:-8deg}
+.top nav{display:flex;margin-inline-start:auto;gap:1.5rem;font-weight:500;font-size:.98rem}
+.top nav a{text-decoration:none;background:linear-gradient(var(--coral),var(--coral)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.top nav a:hover{background-size:100% 2px}
+
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:.5rem;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;font-size:1rem;font-family:inherit;transition:background-color .2s,color .2s,translate .2s}
+.btn:hover{background:var(--coral);border-color:var(--coral);color:var(--navy);translate:0 -2px}
+.ghost{background:transparent;color:var(--navy)}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:4rem;align-items:center;padding-top:5rem}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);margin-bottom:1.25rem}
+.hero h1 span{box-shadow:inset 0 -.28em 0 var(--coral)}
+.photo{position:relative;aspect-ratio:4/5;max-width:22rem;width:100%;justify-self:end;border-radius:1.25rem;background:var(--navy);color:var(--paper);display:grid;place-items:center;overflow:hidden}
+.photo b{font:800 5rem Archivo,sans-serif}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.3;transform-origin:50% 48%}
+.photo figcaption{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:1rem 1.25rem;background:rgba(23,42,57,.88);font-size:.95rem}
+
+.deck{margin-top:2rem}
+.pills{position:sticky;top:4rem;z-index:20;display:flex;flex-wrap:wrap;gap:.4rem;padding:.75rem 0;background:var(--paper)}
+.pills button{font:600 .88rem "Instrument Sans",system-ui,sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--navy);border-radius:2rem;padding:.35rem .9rem;cursor:pointer;transition:background-color .2s,color .2s}
+.pills button[aria-current=true]{background:var(--navy);color:#fff}
+.slab{position:sticky;top:calc(9rem + var(--i)*8px);min-height:min(27rem,100vh - 11rem);display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:1.25rem;padding:2.25rem;margin-bottom:12vh;box-shadow:0 -10px 30px rgba(23,42,57,.14);transform-origin:50% 0}
+.slab h3{font-size:clamp(1.5rem,2.6vw,2.2rem);margin-bottom:.75rem}
+.name{font-weight:600;color:var(--mute);margin-bottom:.5rem}
+.slab ul{margin:1.25rem 0 1.5rem}
+.slab li{padding-inline-start:1.4rem;position:relative}
+.slab li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:.55rem;height:.55rem;border-radius:2px;background:var(--coral)}
+
+/* maquettes d'interface */
+.ui{background:#fff;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;box-shadow:0 18px 35px rgba(23,42,57,.18);font-size:.85rem;line-height:1.4;transition:translate .35s}
+.slab:hover .ui{translate:0 -6px}
+.bar{display:flex;justify-content:space-between;background:var(--navy);color:#fff;padding:.6rem .9rem;font-weight:600}
+.body{padding:1rem;display:grid;gap:.6rem;min-height:13rem;align-content:start}
+.row{display:flex;justify-content:space-between;gap:.75rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}
+.tag{font-weight:600;border-radius:1rem;padding:0 .6rem;background:var(--paper);white-space:nowrap}
+.hi{background:var(--coral)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.kpis div{border:1px solid var(--line);border-radius:.5rem;padding:.5rem}
+.kpis b{display:block;font-size:1.25rem}
+.cols{display:flex;align-items:flex-end;gap:.4rem;height:6rem}
+.cols i{flex:1;background:var(--navy);border-radius:.2rem .2rem 0 0;height:var(--h)}
+.cols i:nth-last-child(-n+2){background:var(--coral)}
+.msg{background:var(--paper);border-radius:.6rem;padding:.5rem .75rem;max-width:88%}
+.me{justify-self:end;background:var(--navy);color:#fff}
+.note{font-size:.8rem;color:var(--mute);padding:.5rem .9rem;border-top:1px solid var(--line)}
+
+.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+.figures li{border-top:3px solid var(--coral);padding-top:.75rem;color:var(--mute)}
+.figures b{display:block;font:800 3.5rem/1.1 Archivo,sans-serif;color:var(--navy)}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2.5rem}
+.case{display:flex;flex-direction:column;gap:.75rem;background:var(--soft);border:1px solid var(--line);border-radius:1rem;padding:1.75rem;transition:translate .25s,box-shadow .25s}
+.case:hover{translate:0 -6px;box-shadow:0 18px 35px rgba(23,42,57,.18)}
+.case h3{font-size:1.35rem}
+.where{font-weight:600;font-size:.92rem;color:var(--mute)}
+.need{font-weight:600}
+.did li{padding-inline-start:1.3rem;position:relative;font-size:.98rem}
+.did li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:.5rem;height:.5rem;border-radius:2px;background:var(--coral)}
+.tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.5rem}
+.tools li{font-size:.85rem;font-weight:600;background:var(--paper);border-radius:1rem;padding:.1rem .7rem}
+.case.big{grid-column:1/-1;background:var(--navy);color:#fff;padding:2.5rem}
+.case.big h3{font-size:clamp(1.6rem,3vw,2.4rem);max-width:22ch}
+.case.big .where{color:#c3cacd}
+.case.big .tools li{color:var(--navy)}
+.case.big .did{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem}
+.case .btn{font-size:.95rem;padding:.55rem 1.1rem}
+
+.cases.plans{grid-template-columns:repeat(2,1fr)}
+#also .cases{grid-template-columns:repeat(3,1fr)}
+.price{font:800 2rem/1.1 Archivo,sans-serif}
+.go{margin-top:auto}
+.go.cta{margin-top:auto;padding-top:.5rem}
+.need{font-style:italic}
+.terms{margin-top:1.5rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:2rem}
+.about li{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.about li b{display:inline-block;min-width:6.5rem}
+
+footer{margin-top:7rem;background:var(--navy);color:var(--paper);padding:5rem 0 3rem}
+footer .two{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.form{display:grid;gap:.4rem}
+.form label{font-weight:600}
+.form input,.form textarea{width:100%;font:inherit;border:2px solid transparent;border-radius:.5rem;padding:.7rem .9rem;background:var(--soft);color:var(--navy)}
+.form [aria-invalid=true]{border-color:var(--coral)}
+.err{color:var(--coral);font-weight:600;font-size:.9rem;min-height:1.4rem}
+footer .btn{background:var(--coral);border-color:var(--coral);color:var(--navy)}
+footer .btn:hover{background:#fff;border-color:#fff}
+footer .ghost{background:transparent;border-color:var(--paper);color:var(--paper)}
+footer .ghost:hover{color:var(--navy)}
+footer small{display:block;margin-top:4rem;color:#b9c1c6}
+
+dialog{margin:auto;border:0;border-radius:1rem;padding:2rem;max-width:26rem;background:var(--soft);color:var(--navy)}
+dialog::backdrop{background:rgba(23,42,57,.55)}
+dialog h2{font-size:1.6rem}
+.reveal{opacity:0;transform:translateY(1.5rem)}
+.reveal.on{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s ease-out}
+
+@media (max-width:60rem){.hero,.about,footer .two{grid-template-columns:1fr;gap:2.5rem}.photo{justify-self:start;max-width:18rem}.case.big .did,.cases.plans{grid-template-columns:1fr}.top nav a.opt{display:none}#also .cases{grid-template-columns:1fr 1fr}}
+@media (max-width:48rem){.pills{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pills button{flex:none}.slab{grid-template-columns:minmax(0,1fr);gap:1rem;min-height:0;padding:1.25rem;margin-bottom:8vh}.slab h3{font-size:1.35rem}.slab ul{margin:.75rem 0 1rem}.slab li,.slab p{font-size:.95rem;line-height:1.5}.slab .btn{padding:.6rem 1rem}.ui{font-size:.78rem}.body{min-height:0;padding:.75rem;gap:.4rem}.cols{height:4rem}}
+@media (max-width:30rem){.cases,.figures,#also .cases{grid-template-columns:1fr}.top .wrap{padding-inline:1rem}.top nav{gap:.75rem;font-size:.92rem}.top nav a[href="#work"],.top nav a[href="#services"],.top nav a[href="#pricing"]{display:none}.lang summary{padding:.3rem .45rem}.brand{font-size:1rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.reveal{opacity:1;transform:none}}
+.lang{position:relative;font-weight:600;font-size:.95rem}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.4rem;padding:.35rem .6rem;border:1px solid var(--line);border-radius:.5rem;background:var(--soft)}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;margin:-.2rem .1rem 0 .2rem}
+.lang img{border-radius:2px;box-shadow:0 0 0 1px rgba(23,42,57,.15)}
+.lang ul{position:absolute;inset-inline-end:0;top:calc(100% + .4rem);background:#fff;border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px rgba(23,42,57,.18);padding:.35rem;min-width:10rem;z-index:40;list-style:none}
+.lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
+.lang li a:hover{background:var(--paper)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand disp" href="#home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#172a39"/><path d="M15 12l-8 8 8 8M25 12l8 8-8 8" fill="none" stroke="#fc563c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      334 Services
+    </a>
+    <nav aria-label="Secciones"><a href="#services">Módulos</a><a href="#work">Proyectos</a><a href="#pricing">Precios</a><a class="opt" href="#about">Sobre mí</a><a href="#contact">Contacto</a></nav><details class="lang"><summary aria-label="Idioma: español"><img src="../flags/es.svg" alt="" width="22" height="15"> ES</summary><ul><li><a href="../" hreflang="en" lang="en"><img src="../flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="../fr/" hreflang="fr" lang="fr"><img src="../flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="../es/" hreflang="es" lang="es"><img src="../flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="../ar/" hreflang="ar" lang="ar"><img src="../flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details>
+  </div>
+</header>
+
+<main id="home">
+<div class="wrap hero">
+  <div>
+    <h1>Sepa lo que viene en sus operaciones, <span>y por qué</span></h1>
+    <p class="lead">Construyo modelos de previsión y alerta temprana sobre sus propios datos y añado una capa de IA que explica cada cifra con palabras sencillas y le permite probar una decisión antes de tomarla. Para equipos de operaciones, abastecimiento y planificación.</p>
+    <div class="cta"><button class="btn" type="button" id="book">Reservar una llamada</button><a class="btn ghost" href="forecast.html">Probar la demo</a></div>
+  </div>
+  <figure class="photo">
+    <b aria-hidden="true">SL</b>
+    <img src="../photo.jpg" alt="Soufiane Lachguer" onerror="this.remove()">
+    <figcaption><strong>Soufiane LACHGUER</strong><br>Data Scientist e Ingeniero de IA</figcaption>
+  </figure>
+</div>
+
+<section id="services" class="wrap">
+  <h2>Prever, alertar, simular</h2>
+  <p class="lead">La mayoría de las previsiones acaban en una hoja de cálculo en la que nadie confía. Entrego tres módulos que funcionan juntos: su equipo sabe qué va a pasar, recibe un aviso cuando algo se desvía y entiende por qué. Desplácese para verlos.</p>
+  <div class="deck">
+    <div class="pills" role="group" aria-label="Ir a un módulo">
+      <button type="button">1. Prever</button><button type="button">2. Alertar</button><button type="button">3. Simular</button>
+    </div>
+
+    <article class="slab" style="--i:0">
+      <div><p class="name">Módulo 1: Prever</p><h3>Conozca el mes que viene antes de que empiece</h3><p>Demanda, volúmenes, necesidades de personal o riesgos, previstos a partir de su histórico y de los factores externos que los influyen.</p><ul><li>Margen de error indicado, medido frente a su método actual</li><li>Clima, festivos, precios y promociones incluidos</li><li>Cada variación explicada con palabras sencillas por un asistente de IA</li></ul><a class="btn" href="forecast.html">Verlo con datos de demo</a></div>
+      <div class="ui" aria-hidden="true"><div class="bar"><span>Pedidos, próximas 4 semanas</span><span>Previsión</span></div><div class="body"><div class="cols"><i style="--h:42%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:60%"></i><i style="--h:74%"></i><i style="--h:70%"></i><i style="--h:82%"></i><i style="--h:88%"></i><i style="--h:96%"></i></div><p class="msg me">¿Por qué sube la semana 12?</p><p class="msg">La Semana Santa suma alrededor de un 6 %, el buen tiempo alrededor de un 3 %. <b>El mismo patrón en los dos últimos años.</b></p></div><div class="note">Maqueta ilustrativa, datos ficticios</div></div>
+    </article>
+
+    <article class="slab" style="--i:1">
+      <div><p class="name">Módulo 2: Alertar</p><h3>Detecte la desviación antes de que le cueste</h3><p>El modelo sabe cómo es un día normal. Cuando la realidad se aleja, se avisa a la persona adecuada, con la causa probable.</p><ul><li>Detección de anomalías en ventas, operaciones, calidad o turnos</li><li>Alertas ordenadas por impacto, no una avalancha de celdas rojas</li><li>Una breve explicación con cada alerta</li></ul><a class="btn" href="#contact" data-need="Me interesa: alerta temprana sobre mis datos. ">Hablar de sus datos</a></div>
+      <div class="ui" aria-hidden="true"><div class="bar"><span>Alertas de la semana</span><span>3 abiertas</span></div><div class="body"><div class="row"><span>Centro B, pedidos un 41 % por debajo de lo esperado</span><span class="tag hi">Alta</span></div><div class="row"><span>Devoluciones de la línea 4 al alza desde hace 9 días</span><span class="tag hi">Alta</span></div><div class="row"><span>Plazos de proveedores que se desvían</span><span class="tag">Vigilar</span></div><div class="row"><span>Pico del lunes, explicado por un festivo</span><span class="tag">Cerrada</span></div></div><div class="note">Maqueta ilustrativa, datos ficticios</div></div>
+    </article>
+
+    <article class="slab" style="--i:2">
+      <div><p class="name">Módulo 3: Simular</p><h3>Pruebe una decisión antes de tomarla</h3><p>Cambie un precio, una plantilla o una hipótesis y vea el efecto esperado en sus cifras antes de comprometerse.</p><ul><li>Escenarios construidos sobre el mismo modelo que la previsión</li><li>Mejor caso, caso esperado y peor caso lado a lado</li><li>Tan sencillo que un responsable lo usa solo</li></ul><a class="btn" href="forecast.html">Probar el simulador</a></div>
+      <div class="ui" aria-hidden="true"><div class="bar"><span>Escenario</span><span>vs referencia</span></div><div class="body"><div class="row"><span>Promoción en 4 viernes</span><b>+7 % de pedidos</b></div><div class="row"><span>Una persona menos los lunes</span><b>+12 min de espera</b></div><div class="row"><span>Precio +3 %</span><b>−2 % de volumen, +1 % de ingresos</b></div><div class="row"><span>Ola de frío, −5 °C</span><b>−4 % de pedidos</b></div></div><div class="note">Maqueta ilustrativa, datos ficticios</div></div>
+    </article>
+  </div>
+</section>
+
+<section id="also" class="wrap">
+  <h2>También disponible</h2>
+  <p class="lead">Las mismas competencias en datos e IA, para otras necesidades. A menudo, el primer paso antes de una previsión.</p>
+  <div class="cases">
+    <article class="case"><h3>Asistentes y agentes de IA</h3><p>Asistentes que responden a partir de sus documentos citando la fuente, y flujos n8n que clasifican y dirigen las solicitudes.</p><p class="go cta"><a class="btn" href="#contact" data-need="Me interesa: Asistentes y agentes de IA. ">Solicitar este servicio</a><a class="btn ghost" href="../demo.html">Probar la demo</a></p></article>
+    <article class="case"><h3>Informes Power BI</h3><p>Una definición compartida de cada indicador, actualizada automáticamente, legible en un minuto por un responsable.</p><p class="go cta"><a class="btn" href="#contact" data-need="Me interesa: Informes Power BI. ">Solicitar este servicio</a></p></article>
+    <article class="case"><h3>Ingeniería de datos</h3><p>Pipelines, bases de datos y controles de calidad en SQL y Python: datos limpios antes de cualquier modelo.</p><p class="go cta"><a class="btn" href="#contact" data-need="Me interesa: Ingeniería de datos. ">Solicitar este servicio</a></p></article>
+    <article class="case"><h3>Aplicaciones de negocio y automatización</h3><p>Aplicaciones con Power Apps, Power Automate y Streamlit para el proceso que todos esquivan.</p><p class="go cta"><a class="btn" href="#contact" data-need="Me interesa: Aplicaciones de negocio y automatización. ">Solicitar este servicio</a></p></article>
+    <article class="case"><h3>Ingeniero integrado</h3><p>Me uno a su equipo unos meses, construyo sobre sus casos reales y después formo a su gente y le entrego la herramienta.</p><p class="go cta"><a class="btn" href="#contact" data-need="Me interesa: Ingeniero integrado. ">Solicitar este servicio</a></p></article>
+    <article class="case"><h3>Sitios web y SEO</h3><p>Sitios rápidos que responden a lo que buscan sus clientes, preparados para las respuestas de los buscadores con IA.</p><p class="go cta"><a class="btn" href="#contact" data-need="Me interesa: Sitios web y SEO. ">Solicitar este servicio</a></p></article>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <h2>Proyectos realizados</h2>
+  <p class="lead">Operaciones reales, datos reales y herramientas que la gente usó a la mañana siguiente.</p>
+  <ul class="figures">
+    <li><b data-n="10">10</b>años de datos de explotación ferroviaria cruzados con el clima</li>
+    <li><b data-n="3">3</b>familias de modelos enfrentadas: bosques, LSTM, ARIMA</li>
+    <li><b data-n="4">4</b>meses creando agentes de IA para clientes con 334 Services</li>
+  </ul>
+  <div class="cases">
+    <article class="case big"><p class="where">SNCF Voyageurs, TER, 2024-2025</p><h3>Diez años de trenes y clima, convertidos en decisiones</h3><p class="need">«¿Qué pasará mañana en la línea Marsella-Niza, y por qué?» Los equipos de operaciones necesitaban respuestas útiles.</p><ul class="did"><li>Cruce de diez años de datos de explotación con los registros de Météo-France, en Python, SQL y Scala</li><li>Contribución a un asistente de previsión que combina un LLM con búsqueda en fuentes internas</li><li>Detección de incoherencias y anomalías antes de que llegaran a un modelo</li><li>Necesidades de los equipos convertidas en indicadores Power BI, con seguimiento automatizado en Power Apps y Power Automate</li></ul><ul class="tools"><li>Python</li><li>SQL</li><li>Scala</li><li>LightGBM</li><li>LLM/RAG</li><li>Power BI</li></ul></article>
+    <article class="case"><p class="where">334 Services, ago-nov 2026</p><h3>Agentes de IA que clasifican solos las solicitudes</h3><p class="need">Las solicitudes llegaban en todos los formatos y alguien tenía que leerlas, clasificarlas y reenviarlas una a una.</p><ul class="did"><li>Flujos n8n con LLM que clasifican, extraen y dirigen cada solicitud como datos estructurados</li><li>Un asistente sobre la documentación interna que cita sus fuentes, con una persona que valida</li><li>Calidad medida en precisión y en coste por solicitud</li></ul><ul class="tools"><li>n8n</li><li>LLM</li><li>RAG</li><li>Python</li></ul></article>
+    <article class="case"><p class="where">Freelance, 2025-2026</p><h3>¿Qué previsión merece su confianza?</h3><p class="need">Tres familias de modelos, un conjunto de datos y una decisión que tomar con pruebas y no por moda.</p><ul class="did"><li>Preparación de datos y feature engineering en Python</li><li>Random Forest, LSTM y ARIMA comparados con los mismos datos, en MAE y RMSE</li><li>Métodos, resultados y límites documentados, para que la elección se pueda verificar</li></ul><ul class="tools"><li>Python</li><li>Random Forest</li><li>LSTM</li><li>ARIMA</li></ul></article>
+    <article class="case"><p class="where">SNCF Voyageurs, Transilien, 2024</p><h3>Encontrar los errores ocultos en los turnos de los maquinistas del RER</h3><p class="need">Miles de jornadas de servicio, donde una sola incoherencia es casi imposible de detectar a mano.</p><ul class="did"><li>Extracción de las jornadas de servicio en SQL</li><li>Controles de coherencia automáticos en Python para señalar anomalías</li><li>Indicadores de seguimiento creados con los equipos de negocio</li></ul><ul class="tools"><li>SQL</li><li>Python</li><li>Power BI</li></ul></article>
+    <article class="case"><p class="where">Demo, pruébela ahora</p><h3>Prever, alertar, simular</h3><p class="need">Un modelo de previsión entrenado en su navegador con pedidos simulados de una panadería.</p><ul class="did"><li>Previsión a 4 semanas con su margen de error, probada en 8 semanas que nunca vio</li><li>Cada variación desglosada por factor: estación, día de la semana, festivos, promociones</li><li>Días inusuales señalados y un simulador de escenarios</li></ul><p class="go"><a class="btn" href="forecast.html">Abrir la demo</a></p></article>
+  </div>
+</section>
+
+<section id="pricing" class="wrap">
+  <h2>Precios</h2>
+  <p class="lead">Empiece poco a poco, mantenga el control de su presupuesto y avance solo cuando las cifras le convenzan. Cada proyecto tiene un alcance fijo y un resultado medido.</p>
+  <div class="cases plans">
+    <article class="case"><h3>Diagnóstico de datos</h3><p class="price">desde 900 €</p><p>De 1 a 2 días. Sus datos revisados, el error de su previsión actual medido y un plan con precio. <strong>Se descuenta íntegramente del piloto</strong> si continúa.</p><p class="go"><a class="btn" href="#contact" data-need="Me interesa: Diagnóstico de datos. ">Pedir presupuesto</a></p></article>
+    <article class="case"><h3>Piloto</h3><p class="price">desde 6.000 €</p><p>De 3 a 5 semanas, precio cerrado, <strong>pagado en dos plazos</strong>. Un modelo de previsión o de alerta sobre sus datos, medido frente a su método actual, con sus explicaciones.</p><p class="go"><a class="btn" href="#contact" data-need="Me interesa: Piloto. ">Pedir presupuesto</a></p></article>
+    <article class="case"><h3>Misión integrada</h3><p class="price">desde 600 €/día</p><p>Me uno a su equipo para desplegar los tres módulos, formar y entregar. <strong>A tiempo completo o de 1 a 4 días por semana.</strong></p><p class="go"><a class="btn" href="#contact" data-need="Me interesa: Misión integrada. ">Pedir presupuesto</a></p></article>
+    <article class="case"><h3>Mantenimiento</h3><p class="price">desde 300 €/mes</p><p>Reentrenamiento, seguimiento de la precisión y ajuste de alertas a medida que cambian sus datos. <strong>Sin permanencia mínima.</strong></p><p class="go"><a class="btn" href="#contact" data-need="Me interesa: Mantenimiento. ">Pedir presupuesto</a></p></article>
+  </div>
+  <p class="lead terms">Cada proyecto incluye el método documentado, la precisión medida sobre sus datos y una entrega a su equipo. ¿Tiene un presupuesto en mente? Dígamelo y le diré con honestidad qué permite. Presupuesto gratuito en 48 horas, en remoto, con modalidad híbrida para proyectos largos en Europa, Oriente Medio y Norteamérica.</p>
+</section>
+
+<section id="about" class="wrap">
+  <h2>Con quién trabaja</h2>
+  <div class="about">
+    <ul>
+      <li><b>Ingeniero</b>Data Science e IA, ESIEE Paris, con formación en Arts et Métiers</li>
+      <li><b>Máster</b>Análisis de datos e innovación, Université Gustave Eiffel</li>
+      <li><b>Experiencia</b>Datos e IA para la explotación de SNCF Voyageurs, después previsión y agentes de IA como freelance</li>
+      <li><b>Método</b>Medir primero, comparar modelos con honestidad, indicar el margen de error, entregar</li>
+    </ul>
+    <ul>
+      <li><b>Modelos</b>LightGBM, Random Forest, ARIMA, LSTM, scikit-learn, detección de anomalías</li>
+      <li><b>IA</b>LLM, RAG, agentes, n8n</li>
+      <li><b>Datos</b>Python, SQL, Scala, R, ETL, calidad de datos</li>
+      <li><b>Entrega</b>Power BI, Power Apps, Power Automate, Streamlit, API</li>
+      <li><b>Idiomas</b>Francés, inglés, árabe, español básico</li>
+    </ul>
+  </div>
+</section>
+<dialog id="slots" aria-labelledby="slots-t">
+  <h2 id="slots-t">Reservar una llamada</h2>
+  <p>Elija la duración. Después elegirá el día y la hora.</p>
+  <p class="cta"><a class="btn" data-min="15">15 min: su reto</a><a class="btn" data-min="30">30 min: mi propuesta</a><a class="btn" data-min="60">1 hora: del problema al plan</a><button type="button" class="btn ghost" id="slots-x">Cancelar</button></p>
+</dialog>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>Cuénteme qué necesita ver venir</h2>
+        <p>Bastan unas líneas. Presupuesto gratuito en 48 horas, sin compromiso.</p>
+        <p class="cta"><a href="mailto:334service@gmail.com">334service@gmail.com</a> <a href="https://www.linkedin.com/company/334-services/">LinkedIn</a></p>
+      </div>
+      <form class="form" novalidate>
+        <label for="nom">Su nombre</label><input id="nom" autocomplete="name" required><span class="err" id="e-nom" aria-live="polite"></span>
+        <label for="msg">Su necesidad</label><textarea id="msg" rows="4" required></textarea><span class="err" id="e-msg" aria-live="polite"></span>
+        <div class="cta" style="margin-top:0"><button class="btn">Preparar el correo</button><button type="button" class="btn ghost" id="copy">Copiar mi dirección</button></div>
+        <p id="etat" role="status"></p>
+      </form>
+    </div>
+    <small>334 Services, por Soufiane Lachguer.</small>
+  </div>
+</footer>
+
+<script>
+const MAIL = "334service@gmail.com";
+const form = document.querySelector(".form"), etat = document.getElementById("etat");
+const help = {nom: "Indique su nombre.", msg: "Describa su necesidad en al menos 20 caracteres."};
+const fields = [document.getElementById("nom"), document.getElementById("msg")];
+function check(el) {
+  const ok = el.value.trim().length >= (el.id === "msg" ? 20 : 1);
+  el.setAttribute("aria-invalid", !ok);
+  document.getElementById("e-" + el.id).textContent = ok ? "" : help[el.id];
+  return ok;
+}
+fields.forEach(el => {
+  el.addEventListener("blur", () => check(el));
+  el.addEventListener("input", () => el.getAttribute("aria-invalid") === "true" && check(el));
+});
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const bad = fields.filter(el => !check(el));
+  if (bad.length) return bad[0].focus();
+  etat.textContent = "Se abre su correo. Solo falta enviarlo.";
+  location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Proyecto: " + fields[0].value.trim())}&body=${encodeURIComponent(fields[1].value.trim())}`;
+});
+document.getElementById("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(MAIL); etat.textContent = "Dirección copiada."; }
+  catch { etat.textContent = "No se pudo copiar. La dirección es " + MAIL; }
+});
+
+// préremplit le besoin sans écraser un texte tapé par le visiteur
+let auto = "";
+document.querySelectorAll("[data-need]").forEach(a => a.addEventListener("click", () => {
+  const m = fields[1];
+  if (m.value === auto || !m.value.trim()) m.value = auto = a.dataset.need;
+}));
+
+// Colle ici les liens de réservation Google Agenda ; vide = un e-mail prérempli prend le relais
+const BOOK = {
+  15: "https://cal.com/services-334-6i5db9/quick-call",
+  30: "https://cal.com/services-334-6i5db9/proposal-call",
+  60: "https://cal.com/services-334-6i5db9/working-session"
+};
+const dlg = document.getElementById("slots");
+document.getElementById("book").onclick = () => dlg.showModal();
+document.getElementById("slots-x").onclick = () => dlg.close();
+dlg.querySelectorAll("[data-min]").forEach(a => {
+  const n = a.dataset.min;
+  a.href = BOOK[n] || `mailto:${MAIL}?subject=${encodeURIComponent("Solicitud de llamada: " + n + " minutos")}`;
+  if (BOOK[n]) { a.target = "_blank"; a.rel = "noopener"; }
+});
+
+const slabs = [...document.querySelectorAll(".slab")], chips = [...document.querySelectorAll(".pills button")];
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+// position naturelle d'une carte : une carte collée ne donne pas sa vraie place
+const slot = i => {
+  let y = slabs[0].parentNode.getBoundingClientRect().top + scrollY + document.querySelector(".pills").offsetHeight;
+  for (let k = 0; k < i; k++) y += slabs[k].offsetHeight + parseFloat(getComputedStyle(slabs[k]).marginBottom);
+  return y - (parseFloat(getComputedStyle(slabs[i]).top) || 80);
+};
+// une carte plus haute que l'écran se colle plus haut, pour qu'on la lise en entier avant la suivante
+function fit() {
+  const bar = document.querySelector(".pills");
+  const base = 72 + (getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0);
+  slabs.forEach((el, i) => el.style.top = Math.min(base + i * 8, innerHeight - el.offsetHeight - 8) + "px");
+}
+function flip() {
+  let active = 0;
+  slabs.forEach((el, i) => {
+    const next = slabs[i + 1];
+    const covered = next ? Math.min(1, Math.max(0, 1 - (next.getBoundingClientRect().top - el.getBoundingClientRect().top) / el.offsetHeight)) : 0;
+    el.style.transform = calm.matches ? "" : `scale(${1 - covered * 0.04})`;
+    if (el.getBoundingClientRect().top < innerHeight * 0.55) active = i;
+  });
+  chips.forEach((b, i) => b.setAttribute("aria-current", i === active));
+}
+chips.forEach((b, i) => b.addEventListener("click", () => scrollTo({top: slot(i), behavior: calm.matches ? "auto" : "smooth"})));
+addEventListener("scroll", flip, {passive: true});
+addEventListener("resize", () => { fit(); flip(); });
+addEventListener("load", fit);
+fit();
+flip();
+
+if ("IntersectionObserver" in window) {
+  const seen = new IntersectionObserver(list => list.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("on");
+    seen.unobserve(e.target);
+    setTimeout(() => e.target.classList.remove("reveal", "on"), 700);
+  }));
+  if (!calm.matches) {
+    const count = new IntersectionObserver(list => list.forEach(e => {
+      if (!e.isIntersecting) return;
+      count.unobserve(e.target);
+      let v = 0; const n = +e.target.dataset.n;
+      const t = setInterval(() => { e.target.textContent = ++v; if (v >= n) clearInterval(t); }, 700 / n);
+    }));
+    document.querySelectorAll("[data-n]").forEach(el => count.observe(el));
+  }
+  document.querySelectorAll("main h2, .case, .about li").forEach(el => { el.classList.add("reveal"); seen.observe(el); });
+}
+</script>
+</body>
+</html>

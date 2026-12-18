@@ -35,12 +35,20 @@ ul{list-style:none}
 .note{font-size:.85rem;color:var(--mute)}
 .tag{font-size:.8rem;font-weight:600;background:var(--coral);border-radius:1rem;padding:0 .55rem;white-space:nowrap}
 @media (max-width:52rem){.grid{grid-template-columns:minmax(0,1fr)}.kpis b.big{font-size:1.3rem}}
+.lang{position:relative;font-weight:600;font-size:.95rem}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.4rem;padding:.35rem .6rem;border:1px solid var(--line);border-radius:.5rem;background:var(--soft)}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;margin:-.2rem .1rem 0 .2rem}
+.lang img{border-radius:2px;box-shadow:0 0 0 1px rgba(23,42,57,.15)}
+.lang ul{position:absolute;inset-inline-end:0;top:calc(100% + .4rem);background:#fff;border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px rgba(23,42,57,.18);padding:.35rem;min-width:10rem;z-index:40;list-style:none}
+.lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
+.lang li a:hover{background:var(--paper)}
 </style>
 </head>
 <body>
 <div class="page">
   <header>
-    <a href="index.html">Back to 334 Services</a>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a href="index.html">Back to 334 Services</a><details class="lang"><summary aria-label="Language: English"><img src="flags/gb.svg" alt="" width="22" height="15"> EN</summary><ul><li><a href="forecast.html" hreflang="en" lang="en"><img src="flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="fr/forecast.html" hreflang="fr" lang="fr"><img src="flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="es/forecast.html" hreflang="es" lang="es"><img src="flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="ar/forecast.html" hreflang="ar" lang="ar"><img src="flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details></div>
     <h1>Forecast, warn, simulate</h1>
     <p>A fictional bakery chain wants to know how many orders to prepare over the next four weeks. This demo fits a real forecasting model in your browser on two years of <strong>simulated</strong> daily orders, then shows the three things I deliver to clients: a forecast with its error margin, an early warning on unusual days, and a what-if simulator. Nothing is sent over the internet.</p>
   </header>
@@ -51,7 +59,7 @@ ul{list-style:none}
       <div><b class="big" id="k-err">-</b>average daily error on the last 8 weeks (backtest)</div>
       <div><b class="big" id="k-gain">-</b>less error than "same day last week"</div>
     </div>
-    <svg id="chart" viewBox="0 0 900 300" role="img" aria-label="Daily orders: last 12 weeks and the 4-week forecast with its margin"></svg>
+    <svg id="chart" dir="ltr" viewBox="0 0 900 300" role="img" aria-label="Daily orders: last 12 weeks and the 4-week forecast with its margin"></svg>
     <div class="legend"><span><i style="background:var(--navy)"></i>Actual orders</span><span><i style="background:var(--coral)"></i>Forecast</span><span><i style="background:rgba(252,86,60,.22)"></i>80% margin</span><span><i style="background:#b3261e;border-radius:50%"></i>Flagged anomaly</span></div>
   </div>
 
@@ -86,6 +94,16 @@ ul{list-style:none}
 </div>
 
 <script>
+// textes de l'interface (remplacés pour chaque langue)
+const LOC = "en-GB";
+const TX = {
+  growth: "Long-term growth", weekday: "Weekday mix and public holidays", season: "Season and temperature",
+  promo: "Promotions", nopromo: "Promotions (none planned)", orders: "orders", holiday: "Public holiday:",
+  weekOf: (d, tot, base, pct) => `Week of ${d}: ${tot} orders forecast, against ${base} in an average week of the last year (${pct}).`,
+  scenario: (tot, diff, pct) => `With this scenario: <strong>${tot}</strong> orders over 4 weeks, ${diff} versus the baseline (${pct}). Plan staff and stock accordingly.`,
+  baseline: "Baseline: normal weather, no promotion.",
+  alert: (y, exp) => `${y} orders, ${exp} expected`, none: "No unusual day found.", promoTag: "promo", today: "today"
+};
 // ---------- données simulées (graine fixe : mêmes chiffres à chaque visite)
 let seed = 334;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -145,8 +163,8 @@ const anomalies = res.map((e, i) => ({i, e})).filter(a => Math.abs(a.e) > 3.5 * 
 
 // ---------- affichage
 const $ = id => document.getElementById(id);
-const fmt = n => Math.round(n).toLocaleString("en-GB");
-const dname = d => new Date(d).toLocaleDateString("en-GB", {weekday: "short", day: "numeric", month: "short", timeZone: "UTC"});
+const fmt = n => Math.round(n).toLocaleString(LOC);
+const dname = d => new Date(d).toLocaleDateString(LOC, {weekday: "short", day: "numeric", month: "short", timeZone: "UTC"});
 $("k-err").textContent = "±" + fmt(errM);
 $("k-gain").textContent = Math.round((1 - errM / errN) * 100) + "%";
 
@@ -170,10 +188,10 @@ function draw(fc) {
   s += `<path d="M${fc.map((x, k) => `${X(o + k)},${Y(x.f + 1.28 * sd)}`).join("L")}L${fc.map((x, k) => `${X(o + k)},${Y(x.f - 1.28 * sd)}`).reverse().join("L")}Z" fill="rgba(252,86,60,.22)"/>`;
   s += `<polyline fill="none" stroke="#172a39" stroke-width="1.8" points="${show.map((r, k) => `${X(k)},${Y(r.y)}`).join(" ")}"/>`;
   s += `<polyline fill="none" stroke="#fc563c" stroke-width="2.4" points="${X(o - 1)},${Y(show[o - 1].y)} ${fc.map((x, k) => `${X(o + k)},${Y(x.f)}`).join(" ")}"/>`;
-  fc.forEach((x, k) => { if (x.r.promo) s += `<text x="${X(o + k)}" y="${Y(x.f + 1.28 * sd) - 6}" font-size="11" text-anchor="middle" fill="#172a39">promo</text>`; });
+  fc.forEach((x, k) => { if (x.r.promo) s += `<text x="${X(o + k)}" y="${Y(x.f + 1.28 * sd) - 6}" font-size="11" text-anchor="middle" fill="#172a39">${TX.promoTag}</text>`; });
   anomalies.filter(a => a.i >= N - 84).forEach(a => s += `<circle cx="${X(a.i - (N - 84))}" cy="${Y(days[a.i].y)}" r="5" fill="#b3261e"/>`);
-  s += `<line x1="${X(o - 0.5)}" x2="${X(o - 0.5)}" y1="8" y2="${Hh - B}" stroke="#4c585d" stroke-dasharray="4 4"/><text x="${X(o - 0.5) + 6}" y="20" font-size="12" fill="#4c585d">today</text>`;
-  [0, 28, 56, 84, 111].forEach(k => { const d = (show[k] || fc[k - o].r).d; s += `<text x="${X(Math.min(k, o + fc.length - 1))}" y="${Hh - 6}" font-size="11" text-anchor="${k > 100 ? "end" : "middle"}" fill="#4c585d">${new Date(d).toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"})}</text>`; });
+  s += `<line x1="${X(o - 0.5)}" x2="${X(o - 0.5)}" y1="8" y2="${Hh - B}" stroke="#4c585d" stroke-dasharray="4 4"/><text x="${X(o - 0.5) + 6}" y="20" font-size="12" fill="#4c585d">${TX.today}</text>`;
+  [0, 28, 56, 84, 111].forEach(k => { const d = (show[k] || fc[k - o].r).d; s += `<text x="${X(Math.min(k, o + fc.length - 1))}" y="${Hh - 6}" font-size="11" text-anchor="${k > 100 ? "end" : "middle"}" fill="#4c585d">${new Date(d).toLocaleDateString(LOC, {day: "numeric", month: "short", timeZone: "UTC"})}</text>`; });
   $("chart").innerHTML = s;
 }
 
@@ -182,13 +200,13 @@ function explain(fc, wk, dT) {
   const week = fc.slice(wk * 7, wk * 7 + 7), ref = days.slice(N - 364, N).map((r, k) => [r, N - 364 + k]);
   const part = (rows, get, idx) => rows.reduce((s, x) => s + idx.reduce((a, j) => a + get(x)[j] * w[j], 0), 0) / rows.length * 7;
   const fF = x => feats(x.r, N + fc.indexOf(x), dT), fR = ([r, i]) => feats(r, i);
-  const groups = [["Long-term growth", [1]], ["Weekday mix and public holidays", [2,3,4,5,6,7,13]], ["Season and temperature", [8, 9, 10, 11]], [week.some(x => x.r.promo) ? "Promotions" : "Promotions (none planned)", [12]]];
+  const groups = [[TX.growth, [1]], [TX.weekday, [2,3,4,5,6,7,13]], [TX.season, [8, 9, 10, 11]], [week.some(x => x.r.promo) ? TX.promo : TX.nopromo, [12]]];
   const rows = groups.map(([n, idx]) => [n, part(week, fF, idx) - part(ref, fR, idx)]);
   const base = ref.reduce((s, [r, i]) => s + pred(w, r, i), 0) / ref.length * 7, tot = week.reduce((s, x) => s + x.f, 0);
   $("why").innerHTML = rows.filter(([, v]) => Math.abs(v) >= 1).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
-    .map(([n, v]) => `<li><span>${n}</span><span class="${v > 0 ? "up" : "down"}">${v > 0 ? "+" : "−"}${fmt(Math.abs(v))} orders</span></li>`).join("");
+    .map(([n, v]) => `<li><span>${n}</span><span class="${v > 0 ? "up" : "down"}">${v > 0 ? "+" : "−"}${fmt(Math.abs(v))} ${TX.orders}</span></li>`).join("");
   const holi = week.filter(x => x.r.hol).map(x => dname(x.r.d));
-  $("why-sum").textContent = `Week of ${dname(week[0].r.d)}: ${fmt(tot)} orders forecast, against ${fmt(base)} in an average week of the last year (${tot >= base ? "+" : "−"}${Math.abs(Math.round((tot / base - 1) * 100))}%).` + (holi.length ? ` Public holiday: ${holi.join(", ")}.` : "");
+  $("why-sum").textContent = TX.weekOf(dname(week[0].r.d), fmt(tot), fmt(base), (tot >= base ? "+" : "−") + Math.abs(Math.round((tot / base - 1) * 100)) + "%") + (holi.length ? " " + TX.holiday + " " + holi.join(", ").replace(/\.$/, "") + "." : "");
 }
 
 const base0 = scenario(0, 0).reduce((s, x) => s + x.f, 0);
@@ -201,14 +219,14 @@ function update() {
   draw(fc);
   explain(fc, +$("wk").value, dT);
   const diff = tot - base0;
-  $("wi").innerHTML = dT || nP ? `With this scenario: <strong>${fmt(tot)}</strong> orders over 4 weeks, ${diff >= 0 ? "+" : "−"}${fmt(Math.abs(diff))} versus the baseline (${diff >= 0 ? "+" : "−"}${Math.abs((diff / base0) * 100).toFixed(1)}%). Plan staff and stock accordingly.` : "Baseline: normal weather, no promotion.";
+  $("wi").innerHTML = dT || nP ? TX.scenario(fmt(tot), (diff >= 0 ? "+" : "−") + fmt(Math.abs(diff)), (diff >= 0 ? "+" : "−") + Math.abs((diff / base0) * 100).toFixed(1) + "%") : TX.baseline;
 }
 ["temp", "promo", "wk"].forEach(id => $(id).addEventListener("input", update));
 
 $("alerts").innerHTML = anomalies.slice(-6).reverse().map(a => {
   const r = days[a.i], exp = r.y - a.e;
-  return `<li><span><strong>${dname(r.d)} ${new Date(r.d).getUTCFullYear()}</strong>: ${fmt(r.y)} orders, ${fmt(exp)} expected</span><span class="tag">${a.e > 0 ? "+" : "−"}${Math.abs(Math.round(a.e / exp * 100))}%</span></li>`;
-}).join("") || "<li>No unusual day found.</li>";
+  return `<li><span><strong>${dname(r.d)} ${new Date(r.d).getUTCFullYear()}</strong>: ${TX.alert(fmt(r.y), fmt(exp))}</span><span class="tag">${a.e > 0 ? "+" : "−"}${Math.abs(Math.round(a.e / exp * 100))}%</span></li>`;
+}).join("") || "<li>" + TX.none + "</li>";
 update();
 </script>
 </body>
