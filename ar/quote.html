@@ -90,6 +90,7 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc stro
 .qdoc{font-size:11px;line-height:1.45}.qdoc td{padding:4px 8px}.qdoc h2{margin:16px 0 6px}.qdoc .stamp{right:auto!important;left:56px;bottom:52px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap">
+<script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="page">
@@ -183,7 +184,7 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc stro
   <div class="done" id="done" role="status">
     <h2 class="disp">طلبك جاهز</h2>
     <p>تم تنزيل ملخص PDF. الخطوة الأخيرة: أرسل لي طلبك. الرسالة مكتوبة مسبقًا بكل إجاباتك، وما عليك إلا الضغط على إرسال.</p>
-    <div class="actions"><a class="btn" id="send" href="#">أرسل طلبي بالبريد الإلكتروني</a><button class="btn ghost" type="button" id="copy">انسخ طلبي</button><button class="btn ghost" type="button" id="again">نزّل ملف PDF مجددًا</button></div>
+    <div class="actions"><a class="btn" id="send" href="#" data-goatcounter-click="quote-email-sent">أرسل طلبي بالبريد الإلكتروني</a><button class="btn ghost" type="button" id="copy" data-goatcounter-click="quote-copied">انسخ طلبي</button><button class="btn ghost" type="button" id="again">نزّل ملف PDF مجددًا</button></div>
     <p class="hint">لم يُفتح تطبيق البريد؟ انسخ طلبك والصقه في رسالة إلى <a href="mailto:334service@gmail.com">334service@gmail.com</a>. إرفاق ملف PDF اختياري.</p>
   </div>
 
@@ -316,6 +317,7 @@ form.addEventListener("submit", async e => {
   summary = [t("mailbody"), "", ref].concat(lines).join("\n");
   const body = summary.length > 1800 ? summary.slice(0, 1800) + "\n[...]" : summary;
   $("send").href = `mailto:${MAIL}?subject=${encodeURIComponent(t("subject") + " " + ref + " · " + txt("company"))}&body=${encodeURIComponent(body)}`;
+  if (window.goatcounter && goatcounter.count) goatcounter.count({path: "quote-prepared-" + ($("service").value || "none"), title: "Quote prepared", event: true});
   $("done").classList.add("on");
   $("done").scrollIntoView({behavior: "smooth"});
 });
