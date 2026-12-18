@@ -125,6 +125,9 @@ footer .ghost{background:transparent;border-color:var(--paper);color:var(--paper
 footer .ghost:hover{color:var(--navy)}
 footer small{display:block;margin-top:4rem;color:#b9c1c6}
 
+dialog{margin:auto;border:0;border-radius:1rem;padding:2rem;max-width:26rem;background:var(--soft);color:var(--navy)}
+dialog::backdrop{background:rgba(23,42,57,.55)}
+dialog h2{font-size:1.6rem}
 .reveal{opacity:0;transform:translateY(1.5rem)}
 .reveal.on{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s ease-out}
 
@@ -150,7 +153,7 @@ footer small{display:block;margin-top:4rem;color:#b9c1c6}
   <div>
     <h1>Your support team answers <span>the same questions</span> every day</h1>
     <p class="lead">I deploy an assistant that answers from your documents, with the source cited and a human who approves. For operations and support teams in small and mid-sized companies.</p>
-    <div class="cta"><a class="btn" href="#contact">Book a first call</a><a class="btn ghost" href="support.html">Support assistant offer</a></div>
+    <div class="cta"><button class="btn" type="button" id="book">Book a call</button><a class="btn ghost" href="support.html">Support assistant offer</a></div>
   </div>
   <figure class="photo">
     <b aria-hidden="true">SL</b>
@@ -253,6 +256,11 @@ footer small{display:block;margin-top:4rem;color:#b9c1c6}
     </ul>
   </div>
 </section>
+<dialog id="slots" aria-labelledby="slots-t">
+  <h2 id="slots-t">Book a call</h2>
+  <p>Choose the length. You pick the day and time next.</p>
+  <p class="cta"><a class="btn" data-min="15">15 min: your challenge</a><a class="btn" data-min="30">30 min: my proposal</a><a class="btn" data-min="60">1 hour: from problem to plan</a><button type="button" class="btn ghost" id="slots-x">Cancel</button></p>
+</dialog>
 </main>
 
 <footer id="contact">
@@ -307,6 +315,21 @@ document.querySelectorAll("[data-need]").forEach(a => a.addEventListener("click"
   const m = fields[1];
   if (m.value === auto || !m.value.trim()) m.value = auto = a.dataset.need;
 }));
+
+// Colle ici les liens de réservation Google Agenda ; vide = un e-mail prérempli prend le relais
+const BOOK = {
+  15: "https://cal.com/services-334-6i5db9/quick-call",
+  30: "https://cal.com/services-334-6i5db9/proposal-call",
+  60: "https://cal.com/services-334-6i5db9/working-session"
+};
+const dlg = document.getElementById("slots");
+document.getElementById("book").onclick = () => dlg.showModal();
+document.getElementById("slots-x").onclick = () => dlg.close();
+dlg.querySelectorAll("[data-min]").forEach(a => {
+  const n = a.dataset.min;
+  a.href = BOOK[n] || `mailto:${MAIL}?subject=${encodeURIComponent("Call request: " + n + " minutes")}`;
+  if (BOOK[n]) { a.target = "_blank"; a.rel = "noopener"; }
+});
 
 const slabs = [...document.querySelectorAll(".slab")], chips = [...document.querySelectorAll(".pills button")];
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
