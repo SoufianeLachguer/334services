@@ -136,7 +136,7 @@ dialog h2{font-size:1.6rem}
 .reveal.on{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s ease-out}
 
 @media (max-width:60rem){.hero,.about,footer .two{grid-template-columns:1fr;gap:2.5rem}.photo{justify-self:start;max-width:18rem}.case.big .did,.cases.plans{grid-template-columns:1fr}.top nav a.opt{display:none}#also .cases{grid-template-columns:1fr 1fr}}
-@media (max-width:48rem){.pills{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pills button{flex:none}.slab{grid-template-columns:minmax(0,1fr);gap:1rem;min-height:0;padding:1.25rem;margin-bottom:8vh}.slab h3{font-size:1.35rem}.slab ul{margin:.75rem 0 1rem}.slab li,.slab p{font-size:.95rem;line-height:1.5}.slab .btn{padding:.6rem 1rem}.ui{font-size:.78rem}.body{min-height:0;padding:.75rem;gap:.4rem}.cols{height:4rem}}
+@media (max-width:48rem){.pills{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pills button{flex:none}.slab{grid-template-columns:minmax(0,1fr);gap:1rem;min-height:0;padding:1.25rem;margin-bottom:8vh}.slab h3{font-size:1.35rem}.slab ul{margin:.75rem 0 1rem}.slab li,.slab p{font-size:.95rem;line-height:1.5}.slab .btn{padding:.6rem 1rem}.slab .cta{gap:.5rem}.ui{font-size:.78rem}.body{min-height:0;padding:.75rem;gap:.4rem}.cols{height:4rem}}
 @media (max-width:30rem){.cases,.figures,#also .cases{grid-template-columns:1fr}.top .wrap{padding-inline:1rem}.top nav{gap:.75rem;font-size:.92rem}.top nav a[href="#work"],.top nav a[href="#services"],.top nav a[href="#pricing"]{display:none}.lang summary{padding:.3rem .45rem}.brand{font-size:1rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.reveal{opacity:1;transform:none}}
 .lang{position:relative;font-weight:600;font-size:.95rem}
@@ -147,7 +147,8 @@ dialog h2{font-size:1.6rem}
 .lang ul{position:absolute;inset-inline-end:0;top:calc(100% + .4rem);background:#fff;border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px rgba(23,42,57,.18);padding:.35rem;min-width:10rem;z-index:40;list-style:none}
 .lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
 .lang li a:hover{background:var(--paper)}
-body,h1,h2,h3,.disp,b.big,button,input,textarea,select{font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}
+body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc strong,.qdoc b,.qdoc .stamp span:not([dir]){font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}
+.qdoc{font-size:11px;line-height:1.45}.qdoc td{padding:4px 8px}.qdoc h2{margin:16px 0 6px}.qdoc .stamp{right:auto!important;left:56px;bottom:52px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap">
 </head>
@@ -185,27 +186,27 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select{font-family:"Noto Kufi Ar
     </div>
 
     <article class="slab" style="--i:0">
-      <div><p class="name">هندسة النشر الميداني</p><h3>الكفاءة النادرة التي تنقل الذكاء الاصطناعي من الفكرة إلى الاستخدام اليومي</h3><p>تتعثر معظم مشاريع الذكاء الاصطناعي بين العرض التجريبي والواقع الميداني. ومهندس النشر الميداني يسدّ هذه الفجوة من داخل فريقك.</p><ul><li>حضوريًا أو عن بُعد، إلى جانب فرقك، لفهم طبيعة العمل الحقيقية</li><li>البيانات والنماذج والتطبيقات والتكامل: شخص واحد، دون ضياع بين الأطراف</li><li>تشغيل على حالات حقيقية خلال أسابيع، دون دفاتر شروط مطوّلة</li><li>تدريب فريقك وتسليم الأداة مع توثيقها الكامل</li></ul><a class="btn" href="#contact" data-need="أرغب في مناقشة مهمة مهندس نشر ميداني. ">اطلب هذه الخدمة</a></div>
+      <div><p class="name">هندسة النشر الميداني</p><h3>الكفاءة النادرة التي تنقل الذكاء الاصطناعي من الفكرة إلى الاستخدام اليومي</h3><p>تتعثر معظم مشاريع الذكاء الاصطناعي بين العرض التجريبي والواقع الميداني. ومهندس النشر الميداني يسدّ هذه الفجوة من داخل فريقك.</p><ul><li>حضوريًا أو عن بُعد، إلى جانب فرقك، لفهم طبيعة العمل الحقيقية</li><li>البيانات والنماذج والتطبيقات والتكامل: شخص واحد، دون ضياع بين الأطراف</li><li>تشغيل على حالات حقيقية خلال أسابيع، دون دفاتر شروط مطوّلة</li><li>تدريب فريقك وتسليم الأداة مع توثيقها الكامل</li></ul><p class="cta" style="margin-top:0"><a class="btn" href="quote.html?s=fde">اطلب عرض سعر</a><button class="btn ghost" type="button" data-book>احجز مكالمة</button></p></div>
       <div class="ui" aria-hidden="true"><div class="bar"><span>خطة النشر</span><span>6 أسابيع</span></div><div class="body"><div class="row"><span>الأسبوع 1: معايشة الفريق ورسم خريطة البيانات</span><span class="tag">تم</span></div><div class="row"><span>الأسبوع 2: نموذج أولي على حالات حقيقية</span><span class="tag">تم</span></div><div class="row"><span>الأسبوعان 3-4: الربط بأدواتك والقياس</span><span class="tag hi">قيد التنفيذ</span></div><div class="row"><span>الأسبوع 5: التشغيل الفعلي مع التنبيهات</span><span class="tag">التالي</span></div><div class="row"><span>الأسبوع 6: التدريب والتسليم</span><span class="tag">التالي</span></div></div><div class="note">نموذج توضيحي</div></div>
     </article>
 
     <article class="slab" style="--i:1">
-      <div><p class="name">التنبؤ</p><h3>اعرف ملامح الشهر القادم قبل أن يبدأ</h3><p>الطلب أو الأحجام أو احتياجات التوظيف أو المخاطر، متوقَّعة انطلاقًا من سجلك التاريخي والعوامل الخارجية المؤثرة فيها.</p><ul><li>هامش خطأ معلن ومقارن بطريقتك الحالية</li><li>الطقس والعطل والأسعار والعروض في الحسبان</li><li>شرح واضح لكل تغيّر يقدّمه مساعد ذكي</li></ul><a class="btn" href="forecast.html">شاهده على بيانات تجريبية</a></div>
+      <div><p class="name">التنبؤ</p><h3>اعرف ملامح الشهر القادم قبل أن يبدأ</h3><p>الطلب أو الأحجام أو احتياجات التوظيف أو المخاطر، متوقَّعة انطلاقًا من سجلك التاريخي والعوامل الخارجية المؤثرة فيها.</p><ul><li>هامش خطأ معلن ومقارن بطريقتك الحالية</li><li>الطقس والعطل والأسعار والعروض في الحسبان</li><li>شرح واضح لكل تغيّر يقدّمه مساعد ذكي</li></ul><p class="cta" style="margin-top:0"><a class="btn" href="quote.html?s=forecast">اطلب عرض سعر</a><button class="btn ghost" type="button" data-book>احجز مكالمة</button><a class="btn ghost" href="forecast.html">شاهده على بيانات تجريبية</a></p></div>
       <div class="ui" aria-hidden="true"><div class="bar"><span>الطلبات، الأسابيع الأربعة القادمة</span><span>التنبؤ</span></div><div class="body"><div class="cols"><i style="--h:42%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:60%"></i><i style="--h:74%"></i><i style="--h:70%"></i><i style="--h:82%"></i><i style="--h:88%"></i><i style="--h:96%"></i></div><p class="msg me">لماذا يرتفع الأسبوع 12؟</p><p class="msg">عطلة الربيع تضيف نحو 6٪، والطقس المعتدل نحو 3٪. <b>النمط نفسه تكرر في العامين الماضيين.</b></p></div><div class="note">نموذج توضيحي، بيانات افتراضية</div></div>
     </article>
 
     <article class="slab" style="--i:2">
-      <div><p class="name">التنبيهات</p><h3>اكتشف الانحراف قبل أن يكلّفك</h3><p>يعرف النموذج شكل اليوم الطبيعي. وما إن يبتعد الواقع عنه حتى يُنبَّه الشخص المعني مع السبب المرجّح.</p><ul><li>رصد الحالات الشاذة في المبيعات والتشغيل والجودة والجداول</li><li>تنبيهات مرتبة حسب الأثر، لا جدار من الخلايا الحمراء</li><li>شرح موجز مع كل تنبيه</li></ul><a class="btn" href="#contact" data-need="أرغب في مناقشة الرصد المبكر للحالات الشاذة في بياناتي. ">اطلب هذه الخدمة</a></div>
+      <div><p class="name">التنبيهات</p><h3>اكتشف الانحراف قبل أن يكلّفك</h3><p>يعرف النموذج شكل اليوم الطبيعي. وما إن يبتعد الواقع عنه حتى يُنبَّه الشخص المعني مع السبب المرجّح.</p><ul><li>رصد الحالات الشاذة في المبيعات والتشغيل والجودة والجداول</li><li>تنبيهات مرتبة حسب الأثر، لا جدار من الخلايا الحمراء</li><li>شرح موجز مع كل تنبيه</li></ul><p class="cta" style="margin-top:0"><a class="btn" href="quote.html?s=warning">اطلب عرض سعر</a><button class="btn ghost" type="button" data-book>احجز مكالمة</button><a class="btn ghost" href="forecast.html">شاهده على بيانات تجريبية</a></p></div>
       <div class="ui" aria-hidden="true"><div class="bar"><span>تنبيهات هذا الأسبوع</span><span>3 مفتوحة</span></div><div class="body"><div class="row"><span>الموقع ب: الطلبات أقل من المعتاد بـ41٪</span><span class="tag hi">عالية</span></div><div class="row"><span>ارتفاع المرتجعات في خط المنتجات 4 منذ 9 أيام</span><span class="tag hi">عالية</span></div><div class="row"><span>انحراف في مواعيد تسليم المورّدين</span><span class="tag">للمتابعة</span></div><div class="row"><span>ذروة يوم الاثنين بسبب عطلة رسمية</span><span class="tag">مغلق</span></div></div><div class="note">نموذج توضيحي، بيانات افتراضية</div></div>
     </article>
 
     <article class="slab" style="--i:3">
-      <div><p class="name">المحاكاة</p><h3>اختبر قرارك قبل أن تتخذه</h3><p>عدّل سعرًا أو عدد الموظفين أو أي افتراض، واطّلع على الأثر المتوقع على أرقامك قبل الالتزام.</p><ul><li>سيناريوهات مبنية على نموذج التنبؤ نفسه</li><li>الحالة الأفضل والمتوقعة والأسوأ جنبًا إلى جنب</li><li>سهل بما يكفي ليستخدمه أي مدير بمفرده</li></ul><a class="btn" href="forecast.html">جرّب المحاكي</a></div>
+      <div><p class="name">المحاكاة</p><h3>اختبر قرارك قبل أن تتخذه</h3><p>عدّل سعرًا أو عدد الموظفين أو أي افتراض، واطّلع على الأثر المتوقع على أرقامك قبل الالتزام.</p><ul><li>سيناريوهات مبنية على نموذج التنبؤ نفسه</li><li>الحالة الأفضل والمتوقعة والأسوأ جنبًا إلى جنب</li><li>سهل بما يكفي ليستخدمه أي مدير بمفرده</li></ul><p class="cta" style="margin-top:0"><a class="btn" href="quote.html?s=whatif">اطلب عرض سعر</a><button class="btn ghost" type="button" data-book>احجز مكالمة</button><a class="btn ghost" href="forecast.html">جرّب المحاكي</a></p></div>
       <div class="ui" aria-hidden="true"><div class="bar"><span>السيناريو</span><span>مقارنة بالمرجع</span></div><div class="body"><div class="row"><span>عرض ترويجي في 4 أيام جمعة</span><b>+7٪ في الطلبات</b></div><div class="row"><span>موظف أقل يوم الاثنين</span><b>+12 دقيقة انتظار</b></div><div class="row"><span>رفع السعر 3٪</span><b>−2٪ في الحجم، +1٪ في الإيرادات</b></div><div class="row"><span>موجة برد، −5 °م</span><b>−4٪ في الطلبات</b></div></div><div class="note">نموذج توضيحي، بيانات افتراضية</div></div>
     </article>
 
     <article class="slab" style="--i:4">
-      <div><p class="name">المساعدون والوكلاء الأذكياء</p><h3>مستنداتك تجيب أولًا، وفريقك يتفرغ لما هو أهم</h3><p>مساعدون يجيبون انطلاقًا من إجراءاتك، ووكلاء يفرزون الطلبات الواردة، مع بقاء القرار بيد الإنسان.</p><ul><li>كل إجابة مدعومة بمصدرها</li><li>تصنيف الطلبات وتحليلها وتوجيهها تلقائيًا</li><li>قياس الدقة وتكلفة كل طلب</li></ul><p class="cta" style="margin-top:0"><a class="btn" href="#contact" data-need="أرغب في مناقشة مساعد أو وكيل ذكي. ">اطلب هذه الخدمة</a><a class="btn ghost" href="../demo.html">جرّب العرض</a></p></div>
+      <div><p class="name">المساعدون والوكلاء الأذكياء</p><h3>مستنداتك تجيب أولًا، وفريقك يتفرغ لما هو أهم</h3><p>مساعدون يجيبون انطلاقًا من إجراءاتك، ووكلاء يفرزون الطلبات الواردة، مع بقاء القرار بيد الإنسان.</p><ul><li>كل إجابة مدعومة بمصدرها</li><li>تصنيف الطلبات وتحليلها وتوجيهها تلقائيًا</li><li>قياس الدقة وتكلفة كل طلب</li></ul><p class="cta" style="margin-top:0"><a class="btn" href="quote.html?s=assistant">اطلب عرض سعر</a><button class="btn ghost" type="button" data-book>احجز مكالمة</button><a class="btn ghost" href="../demo.html">جرّب العرض</a></p></div>
       <div class="ui" aria-hidden="true"><div class="bar"><span>المساعد</span><span>المستندات الداخلية</span></div><div class="body"><p class="msg me">هل يمكنني إرجاع منتج مفتوح؟</p><p class="msg">نعم، خلال 30 يومًا مع الإيصال، إذا لم يُستخدم.<br><b>المصدر: سياسة الإرجاع، البند 2</b></p><p class="msg me">وبدون إيصال؟</p><p class="msg">لا أجد الإجابة في المستندات. سأحيل سؤالك إلى أحد الزملاء.</p></div><div class="note">نموذج توضيحي، بيانات افتراضية</div></div>
     </article>
   </div>
@@ -215,10 +216,10 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select{font-family:"Noto Kufi Ar
   <h2>خدمات أخرى</h2>
   <p class="lead">الخبرات نفسها في البيانات، لاحتياجات أخرى. وغالبًا ما تكون الخطوة الأولى قبل بناء أي نموذج.</p>
   <div class="cases">
-    <article class="case"><h3>تقارير Power BI</h3><p>تعريف موحّد لكل مؤشر، وتحديث تلقائي، وقراءة في دقيقة واحدة.</p><p class="go cta"><a class="btn" href="#contact" data-need="أرغب في مناقشة تقارير Power BI. ">اطلب هذه الخدمة</a></p></article>
-    <article class="case"><h3>هندسة البيانات</h3><p>مسارات بيانات وقواعد بيانات وفحوص جودة بلغتي SQL وPython: بيانات موثوقة قبل أي نموذج.</p><p class="go cta"><a class="btn" href="#contact" data-need="أرغب في مناقشة هندسة البيانات. ">اطلب هذه الخدمة</a></p></article>
-    <article class="case"><h3>تطبيقات الأعمال والأتمتة</h3><p>تطبيقات Power Apps وPower Automate وStreamlit لتلك العملية التي يتجنبها الجميع.</p><p class="go cta"><a class="btn" href="#contact" data-need="أرغب في مناقشة تطبيق أعمال أو أتمتة. ">اطلب هذه الخدمة</a></p></article>
-    <article class="case"><h3>المواقع الإلكترونية وتحسين الظهور</h3><p>مواقع سريعة تجيب عمّا يبحث عنه عملاؤك، وجاهزة لمحركات البحث المدعومة بالذكاء الاصطناعي.</p><p class="go cta"><a class="btn" href="#contact" data-need="أرغب في مناقشة موقع إلكتروني أو تحسين الظهور. ">اطلب هذه الخدمة</a></p></article>
+    <article class="case"><h3>تقارير Power BI</h3><p>تعريف موحّد لكل مؤشر، وتحديث تلقائي، وقراءة في دقيقة واحدة.</p><p class="go cta"><a class="btn" href="quote.html?s=powerbi">اطلب عرض سعر</a></p></article>
+    <article class="case"><h3>هندسة البيانات</h3><p>مسارات بيانات وقواعد بيانات وفحوص جودة بلغتي SQL وPython: بيانات موثوقة قبل أي نموذج.</p><p class="go cta"><a class="btn" href="quote.html?s=data">اطلب عرض سعر</a></p></article>
+    <article class="case"><h3>تطبيقات الأعمال والأتمتة</h3><p>تطبيقات Power Apps وPower Automate وStreamlit لتلك العملية التي يتجنبها الجميع.</p><p class="go cta"><a class="btn" href="quote.html?s=apps">اطلب عرض سعر</a></p></article>
+    <article class="case"><h3>المواقع الإلكترونية وتحسين الظهور</h3><p>مواقع سريعة تجيب عمّا يبحث عنه عملاؤك، وجاهزة لمحركات البحث المدعومة بالذكاء الاصطناعي.</p><p class="go cta"><a class="btn" href="quote.html?s=web">اطلب عرض سعر</a></p></article>
   </div>
 </section>
 
@@ -243,10 +244,10 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select{font-family:"Noto Kufi Ar
   <h2>الأسعار</h2>
   <p class="lead">ابدأ بخطوة صغيرة، وابقَ متحكمًا في ميزانيتك، ولا تتقدم إلا إذا أقنعتك النتائج. لكل مهمة نطاق واضح ونتيجة مقيسة.</p>
   <div class="cases plans">
-    <article class="case"><h3>التشخيص</h3><p class="price">ابتداءً من 1,200 €</p><p>يومان مع فريقك: مراجعة البيانات والعمليات، وترتيب حالات الاستخدام الأعلى عائدًا، وخطة بتكلفة واضحة. <strong>تُخصم كاملةً من المرحلة التالية.</strong></p><p class="go"><a class="btn" href="#contact" data-need="أرغب في عرض سعر للتشخيص. ">اطلب عرض سعر</a></p></article>
-    <article class="case"><h3>المشروع التجريبي</h3><p class="price">ابتداءً من 7,500 €</p><p>من 4 إلى 6 أسابيع، بسعر ثابت، <strong>يُسدَّد على دفعتين</strong>. توقع أو تنبيه أو مساعد ذكي مبني على بياناتك ومقارن بطريقتك الحالية.</p><p class="go"><a class="btn" href="#contact" data-need="أرغب في عرض سعر لمشروع تجريبي. ">اطلب عرض سعر</a></p></article>
-    <article class="case"><h3>مهندس نشر ميداني</h3><p class="price">ابتداءً من 700 € لليوم</p><p>أنضم إلى فريقك للنشر والتدريب والتسليم. <strong>بدوام كامل، أو بباقة شهرية ابتداءً من يومين في الأسبوع.</strong></p><p class="go"><a class="btn" href="#contact" data-need="أرغب في عرض سعر لمهمة مهندس نشر ميداني. ">اطلب عرض سعر</a></p></article>
-    <article class="case"><h3>المتابعة</h3><p class="price">ابتداءً من 400 € شهريًا</p><p>إعادة التدريب، ومتابعة الدقة، وضبط التنبيهات، والدعم مع تطور بياناتك. <strong>دون التزام بمدة.</strong></p><p class="go"><a class="btn" href="#contact" data-need="أرغب في عرض سعر للمتابعة. ">اطلب عرض سعر</a></p></article>
+    <article class="case"><h3>التشخيص</h3><p class="price">ابتداءً من 1,200 €</p><p>يومان مع فريقك: مراجعة البيانات والعمليات، وترتيب حالات الاستخدام الأعلى عائدًا، وخطة بتكلفة واضحة. <strong>تُخصم كاملةً من المرحلة التالية.</strong></p><p class="go"><a class="btn" href="quote.html?s=diagnostic">اطلب عرض سعر</a></p></article>
+    <article class="case"><h3>المشروع التجريبي</h3><p class="price">ابتداءً من 7,500 €</p><p>من 4 إلى 6 أسابيع، بسعر ثابت، <strong>يُسدَّد على دفعتين</strong>. توقع أو تنبيه أو مساعد ذكي مبني على بياناتك ومقارن بطريقتك الحالية.</p><p class="go"><a class="btn" href="quote.html?s=pilot">اطلب عرض سعر</a></p></article>
+    <article class="case"><h3>مهندس نشر ميداني</h3><p class="price">ابتداءً من 700 € لليوم</p><p>أنضم إلى فريقك للنشر والتدريب والتسليم. <strong>بدوام كامل، أو بباقة شهرية ابتداءً من يومين في الأسبوع.</strong></p><p class="go"><a class="btn" href="quote.html?s=mission">اطلب عرض سعر</a></p></article>
+    <article class="case"><h3>المتابعة</h3><p class="price">ابتداءً من 400 € شهريًا</p><p>إعادة التدريب، ومتابعة الدقة، وضبط التنبيهات، والدعم مع تطور بياناتك. <strong>دون التزام بمدة.</strong></p><p class="go"><a class="btn" href="quote.html?s=run">اطلب عرض سعر</a></p></article>
   </div>
   <p class="lead terms">تشمل كل مهمة منهجية موثقة، ودقة مقيسة على بياناتك، وتسليمًا كاملًا لفريقك. لديك ميزانية محددة؟ أخبرني، وسأقول لك بصراحة ما يمكن إنجازه بها. عرض سعر مجاني خلال 48 ساعة، عن بُعد، أو بصيغة هجينة للمشاريع الطويلة في أوروبا والشرق الأوسط وأمريكا الشمالية.</p>
 </section>
@@ -337,7 +338,7 @@ const BOOK = {
   60: "https://cal.com/services-334-6i5db9/working-session"
 };
 const dlg = document.getElementById("slots");
-document.getElementById("book").onclick = () => dlg.showModal();
+document.querySelectorAll("#book,[data-book]").forEach(b => b.onclick = () => dlg.showModal());
 document.getElementById("slots-x").onclick = () => dlg.close();
 dlg.querySelectorAll("[data-min]").forEach(a => {
   const n = a.dataset.min;

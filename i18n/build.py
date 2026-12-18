@@ -41,7 +41,7 @@ def build(lang, page):
     # chemins : les pages traduites vivent dans un sous-dossier
     for f in ("photo.jpg", "demo.html", "support.html"):
         s = s.replace(f'"{f}"', f'"../{f}"')
-    s = s.replace('href="index.html"', 'href="./"').replace('src="flags/', 'src="../flags/')
+    s = s.replace('href="index.html"', 'href="./"').replace('src="flags/', 'src="../flags/').replace('src="vendor/', 'src="../vendor/').replace('"logo.svg"', '"../logo.svg"')
     s = re.sub(r'href="(fr|es|ar)/', r'href="../\1/', s)
     s = s.replace('hreflang="en" lang="en"', 'hreflang="en" lang="en"').replace('<a href="./" hreflang="en"', '<a href="../" hreflang="en"')
     s = s.replace('<a href="forecast.html" hreflang="en"', '<a href="../forecast.html" hreflang="en"')
@@ -52,13 +52,13 @@ def build(lang, page):
     s = re.sub(r'(<meta property="og:url" content=")[^"]*', r"\g<1>" + url, s)
     s = s.replace('<html lang="en">', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + ">")
     if lang == "ar":
-        s = s.replace("</style>", 'body,h1,h2,h3,.disp,b.big,button,input,textarea,select{font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}\n</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap">', 1)
+        s = s.replace("</style>", 'body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc strong,.qdoc b,.qdoc .stamp span:not([dir]){font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}\n.qdoc{font-size:11px;line-height:1.45}.qdoc td{padding:4px 8px}.qdoc h2{margin:16px 0 6px}.qdoc .stamp{right:auto!important;left:56px;bottom:52px}\n</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap">', 1)
     os.makedirs(os.path.join(ROOT, lang), exist_ok=True)
     open(os.path.join(ROOT, lang, page), "w", encoding="utf-8").write(s)
 
 for lang in ("fr", "es", "ar"):
-    for page in ("index.html", "forecast.html"):
+    for page in ("index.html", "forecast.html", "quote.html"):
         build(lang, page)
-skip = {"334 Services", "EN", "English", "Français", "Español", "SL", "Soufiane Lachguer", "Soufiane LACHGUER", "Python", "SQL", "Scala", "LightGBM", "LLM/RAG", "Power BI", "n8n", "LLM", "RAG", "Random Forest", "LSTM", "ARIMA", "334service@gmail.com", "LinkedIn", "Data & AI Engineer | Forward Deployed Engineer", "Forward deployed engineering", "Forward deployed", "Forward Deployed Engineer", "SNCF Voyageurs, TER, 2024-2025", "SNCF Voyageurs, Transilien, 2024", "Forecast", "0 °C"}
+skip = {"334 Services", "EN", "English", "Français", "Español", "SL", "Soufiane Lachguer", "Soufiane LACHGUER", "Python", "SQL", "Scala", "LightGBM", "LLM/RAG", "Power BI", "n8n", "LLM", "RAG", "Random Forest", "LSTM", "ARIMA", "334service@gmail.com", "LinkedIn", "ERP", "CRM", "Data & AI", "334 Services · Soufiane Lachguer", "334service@gmail.com · soufianelachguer.github.io/334services", "NDA", "Budget", "Format", "Service", "Client", "Date:", "Email", "Sector", "Phone", "City", "Country", "Company", "Size", "History", "Data & AI Engineer | Forward Deployed Engineer", "Forward deployed engineering", "Forward deployed", "Forward Deployed Engineer", "SNCF Voyageurs, TER, 2024-2025", "SNCF Voyageurs, Transilien, 2024", "Forecast", "0 °C"}
 left = sorted(missing - skip)
 print("Untranslated:", left if left else "none")

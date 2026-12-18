@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب عرض سعر | 334 Services</title>
+<meta name="description" content="حدّثنا عن مشروعك واحصل على ملخص طلبك بصيغة PDF. عرض سعر مفصل مجاني خلال 48 ساعة.">
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--navy:#172a39;--paper:#e9e4e0;--coral:#fc563c;--soft:#f7f5f3;--mute:#4c585d;--line:rgba(23,42,57,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--navy);font:400 1rem/1.6 "Instrument Sans",system-ui,sans-serif;padding:1.5rem}
+a{color:var(--navy);font-weight:600}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.page{max-width:52rem;margin:auto}
+h1,h2,.disp{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.05;margin:1.25rem 0 .5rem}
+.intro{color:var(--mute);max-width:42rem;margin-bottom:1.5rem}
+fieldset{border:1px solid var(--line);background:var(--soft);border-radius:1rem;padding:1.25rem 1.25rem .5rem;margin-bottom:1.25rem}
+legend{font:800 1.1rem Archivo,system-ui,sans-serif;padding:0 .4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;margin-top:.6rem}
+label i{color:var(--coral);font-style:normal}
+input,select,textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:.5rem;padding:.6rem .75rem;background:#fff;color:var(--navy);margin-top:.25rem}
+input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:.3rem 1rem;margin:.4rem 0 .6rem}
+.checks label{font-weight:400;margin:0}
+[aria-invalid=true]{border-color:var(--coral)}
+.hint{font-size:.85rem;color:var(--mute)}
+.err{color:#b3261e;font-weight:600;min-height:1.5rem;margin:.5rem 0}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:.5rem;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;font-size:1rem;font-family:inherit;cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s}
+.btn:hover{background:var(--coral);border-color:var(--coral);color:var(--navy)}
+.ghost{background:transparent;color:var(--navy)}
+.done{display:none;background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.5rem;margin-top:1rem}
+.done.on{display:block}
+.done p{margin:.5rem 0}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+@media (max-width:40rem){.grid,.checks{grid-template-columns:1fr}}
+
+/* document PDF (A4 : 794 px de large) */
+#doc{position:fixed;left:-12000px;top:0}
+.qdoc{width:794px;background:#fff;color:#172a39;font:400 12.5px/1.5 "Instrument Sans",system-ui,sans-serif}
+.qdoc{padding:44px 52px 40px;min-height:1120px;position:relative}
+.qdoc header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #fc563c;padding-bottom:16px}
+.qdoc .brand{display:flex;gap:12px;align-items:center}
+.qdoc .brand img{width:46px;height:46px}
+.qdoc .brand b{display:block;font:800 22px Archivo,sans-serif;letter-spacing:-.02em}
+.qdoc .brand span{color:#4c585d;font-size:11.5px}
+.qdoc .meta{text-align:end;font-size:11.5px;color:#4c585d}
+.qdoc .meta strong{display:block;font:800 18px Archivo,sans-serif;color:#172a39;letter-spacing:-.01em}
+.qdoc h2{font:800 13px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#fc563c;margin:22px 0 8px}
+.qdoc .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.qdoc .box{border:1px solid #e3ddd8;border-radius:8px;padding:12px 14px;background:#faf8f6}
+.qdoc table{width:100%;border-collapse:collapse}
+.qdoc td{padding:6px 8px;border-bottom:1px solid #eee7e2;vertical-align:top}
+.qdoc td:first-child{width:36%;color:#4c585d;font-weight:600}
+.qdoc .price{display:flex;justify-content:space-between;align-items:center;background:#172a39;color:#fff;border-radius:8px;padding:14px 16px;margin-top:12px}
+.qdoc .price b{font:800 16px Archivo,sans-serif;text-align:end}
+.qdoc .txt{white-space:pre-wrap}
+.qdoc .note{font-size:11px;color:#4c585d;margin-top:10px;max-width:470px}
+.qdoc .stamp{position:absolute;inset-inline-end:64px;bottom:58px;width:150px;height:150px;border:4px double #fc563c;border-radius:50%;color:#fc563c;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);opacity:.88;font-family:Archivo,sans-serif}
+.qdoc .stamp b{font-size:30px;line-height:1;font-weight:800}
+.qdoc .stamp span{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.qdoc .stamp small{font-size:9.5px;font-weight:700;margin-top:4px;border-top:1.5px solid #fc563c;padding-top:3px}
+.qdoc footer{position:absolute;left:52px;right:52px;bottom:24px;border-top:1px solid #e3ddd8;padding-top:10px;font-size:10.5px;color:#4c585d;display:flex;justify-content:space-between}
+.lang{position:relative;font-weight:600;font-size:.95rem}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.4rem;padding:.35rem .6rem;border:1px solid var(--line);border-radius:.5rem;background:var(--soft)}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;margin:-.2rem .1rem 0 .2rem}
+.lang img{border-radius:2px;box-shadow:0 0 0 1px rgba(23,42,57,.15)}
+.lang ul{position:absolute;inset-inline-end:0;top:calc(100% + .4rem);background:#fff;border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px rgba(23,42,57,.18);padding:.35rem;min-width:10rem;z-index:40;list-style:none}
+.lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
+.lang li a:hover{background:var(--paper)}
+body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc strong,.qdoc b,.qdoc .stamp span:not([dir]){font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}
+.qdoc{font-size:11px;line-height:1.45}.qdoc td{padding:4px 8px}.qdoc h2{margin:16px 0 6px}.qdoc .stamp{right:auto!important;left:56px;bottom:52px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap">
+</head>
+<body>
+<div class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a href="./">العودة إلى 334 Services</a><details class="lang"><summary aria-label="اللغة: العربية"><img src="../flags/sa.svg" alt="" width="22" height="15"> AR</summary><ul><li><a href="quote.html" hreflang="en" lang="en"><img src="../flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="../fr/quote.html" hreflang="fr" lang="fr"><img src="../flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="../es/quote.html" hreflang="es" lang="es"><img src="../flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="../ar/quote.html" hreflang="ar" lang="ar"><img src="../flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details></div>
+  <h1>اطلب عرض سعر</h1>
+  <p class="intro">بضعة أسئلة لتسعير مشروعك بدقة. عند الإرسال، تحصل على ملف PDF يلخص طلبك، وأرسل إليك عرض سعر مفصلًا خلال 48 ساعة. تبقى إجاباتك في متصفحك إلى أن تقرر إرسالها.</p>
+
+  <form id="q" novalidate>
+    <fieldset>
+      <legend>1. بياناتك</legend>
+      <div class="grid">
+        <div><label for="name">الاسم الكامل <i>*</i></label><input id="name" autocomplete="name" required></div>
+        <div><label for="role">المسمى الوظيفي</label><input id="role" autocomplete="organization-title"></div>
+        <div><label for="email">البريد الإلكتروني المهني <i>*</i></label><input id="email" type="email" autocomplete="email" required></div>
+        <div><label for="phone">الهاتف</label><input id="phone" type="tel" autocomplete="tel"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. شركتك</legend>
+      <div class="grid">
+        <div><label for="company">اسم الشركة <i>*</i></label><input id="company" autocomplete="organization" required></div>
+        <div><label for="sector">القطاع</label><select id="sector"><option value="">اختر</option><option>التجارة والتجارة الإلكترونية</option><option>النقل والخدمات اللوجستية</option><option>الصناعة</option><option>الطاقة والمرافق</option><option>البنوك والتأمين</option><option>الصحة</option><option>القطاع العام</option><option>الخدمات والاستشارات</option><option>أخرى</option></select></div>
+        <div><label for="country">الدولة <i>*</i></label><input id="country" autocomplete="country-name" required></div>
+        <div><label for="city">المدينة</label><input id="city" autocomplete="address-level2"></div>
+        <div class="full"><label for="size">حجم الشركة</label><select id="size"><option value="">اختر</option><option>1 إلى 10 موظفين</option><option>11 إلى 50 موظفًا</option><option>51 إلى 250 موظفًا</option><option>251 إلى 1,000 موظف</option><option>أكثر من 1,000 موظف</option></select></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. احتياجك</legend>
+      <div class="grid">
+        <div class="full"><label for="service">الخدمة المطلوبة <i>*</i></label>
+          <select id="service" required><option value="">اختر</option>
+            <option value="fde">مهندس نشر ميداني</option>
+            <option value="forecast">التنبؤ</option>
+            <option value="warning">الإنذار المبكر (رصد الحالات الشاذة)</option>
+            <option value="whatif">المحاكاة</option>
+            <option value="assistant">المساعدون والوكلاء الأذكياء</option>
+            <option value="powerbi">تقارير Power BI</option>
+            <option value="data">هندسة البيانات</option>
+            <option value="apps">تطبيقات الأعمال والأتمتة</option>
+            <option value="web">المواقع الإلكترونية وتحسين الظهور</option>
+          </select></div>
+        <div class="full"><label for="format">الصيغة المفضلة</label>
+          <select id="format"><option value="">لم أحدد بعد</option><option value="diagnostic">التشخيص (يومان)</option><option value="pilot">المشروع التجريبي (4 إلى 6 أسابيع)</option><option value="mission">مهمة مهندس نشر ميداني</option><option value="run">المتابعة (شهريًا)</option></select></div>
+        <div class="full"><label for="problem">ما المشكلة التي تريد حلها؟ <i>*</i></label><textarea id="problem" rows="4" required></textarea><span class="hint">مثال: لدينا فائض في المخزون كل شهر، أو يقضي فريقنا ساعتين يوميًا في فرز الرسائل، أو تُعاد تقاريرنا يدويًا.</span></div>
+        <div class="full"><label for="goal">ما النتيجة التي تجعل المشروع ناجحًا في نظرك؟</label><input id="goal"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. بياناتك</legend>
+      <label>أين توجد بياناتك اليوم؟</label>
+      <div class="checks" id="sources">
+        <label><input type="checkbox" value="Excel / CSV">ملفات Excel أو CSV</label>
+        <label><input type="checkbox" value="ERP">ERP</label>
+        <label><input type="checkbox" value="CRM">CRM</label>
+        <label><input type="checkbox" value="SQL">قواعد بيانات SQL</label>
+        <label><input type="checkbox" value="Cloud">مستودع بيانات سحابي</label>
+        <label><input type="checkbox" value="API">واجهات API وأدوات عبر الإنترنت</label>
+        <label><input type="checkbox" value="Documents">مستندات وملفات PDF</label>
+        <label><input type="checkbox" value="?">لا أعرف</label>
+      </div>
+      <div class="grid">
+        <div><label for="history">ما مدى البيانات التاريخية؟</label><select id="history"><option value="">اختر</option><option>أقل من سنة</option><option>من سنة إلى 3 سنوات</option><option>أكثر من 3 سنوات</option><option>لا أعرف</option></select></div>
+        <div><label for="users">عدد المستخدمين المتوقع</label><select id="users"><option value="">اختر</option><option>1 إلى 5</option><option>6 إلى 20</option><option>21 إلى 100</option><option>أكثر من 100</option></select></div>
+        <div class="full"><label for="tools">الأدوات المستخدمة حاليًا</label><input id="tools"><span class="hint">مثال: Microsoft 365 أو SAP أو Salesforce أو Google Workspace.</span></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. التوقيت والميزانية</legend>
+      <div class="grid">
+        <div><label for="start">موعد البدء المطلوب</label><select id="start"><option value="">اختر</option><option>في أقرب وقت</option><option>خلال شهر</option><option>خلال 1 إلى 3 أشهر</option><option>لاحقًا</option></select></div>
+        <div><label for="mode">طريقة العمل</label><select id="mode"><option value="">اختر</option><option>عن بُعد</option><option>هجين</option><option>حضوريًا</option></select></div>
+        <div class="full"><label for="budget">نطاق الميزانية</label><select id="budget"><option value="">لم تُحدد بعد</option><option>أقل من 5,000 €</option><option>من 5,000 إلى 15,000 €</option><option>من 15,000 إلى 40,000 €</option><option>أكثر من 40,000 €</option></select></div>
+      </div>
+      <label><input type="checkbox" id="nda">أرغب في اتفاقية سرية قبل مشاركة البيانات</label>
+      <label><input type="checkbox" id="ok" required>أوافق على التواصل معي بخصوص هذا الطلب <i>*</i></label>
+    </fieldset>
+
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">أنشئ طلبي بصيغة PDF</button>
+  </form>
+
+  <div class="done" id="done" role="status">
+    <h2 class="disp">طلبك جاهز</h2>
+    <p>تم تنزيل ملف PDF. أرسله إليّ عبر الزر أدناه، وستتلقى عرض سعر مفصلًا خلال 48 ساعة.</p>
+    <div class="actions"><a class="btn" id="send" href="#">أرسل طلبي بالبريد الإلكتروني</a><button class="btn ghost" type="button" id="again">نزّل ملف PDF مجددًا</button></div>
+    <p class="hint">لا تنسَ إرفاق ملف PDF بالرسالة.</p>
+  </div>
+
+  <!-- textes utilisés dans le PDF et l'e-mail (traduits avec la page) -->
+  <div hidden id="tx">
+    <span data-t="required">يرجى تعبئة الحقول المعلَّمة بنجمة.</span>
+    <span data-t="email">يرجى إدخال بريد إلكتروني صحيح.</span>
+    <span data-t="file">334-Services-quote-request</span>
+    <span data-t="subject">طلب عرض سعر</span>
+    <span data-t="mailbody">مرحبًا، تجدون مرفقًا طلب عرض السعر الخاص بي.</span>
+    <span data-t="none">غير محدد</span>
+    <span data-t="yes">نعم</span>
+    <span data-t="no">لا</span>
+    <span data-p="fde">ابتداءً من 700 € لليوم</span>
+    <span data-p="pilot">مشروع تجريبي ابتداءً من 7,500 €</span>
+    <span data-p="diagnostic">ابتداءً من 1,200 €</span>
+    <span data-p="run">ابتداءً من 400 € شهريًا</span>
+    <span data-p="mission">ابتداءً من 700 € لليوم</span>
+    <span data-p="quote">يُحدد بعد التشخيص</span>
+  </div>
+</div>
+
+<div id="doc" aria-hidden="true"><div class="qdoc">
+  <header>
+    <div class="brand"><img src="../logo.svg" alt=""><div><b dir="ltr">334 Services</b><span>هندسة البيانات والذكاء الاصطناعي | مهندس نشر ميداني</span><br><span>334service@gmail.com · soufianelachguer.github.io/334services</span></div></div>
+    <div class="meta"><strong>طلب عرض سعر</strong>المرجع: <span id="d-ref"></span><br>التاريخ: <span id="d-date"></span></div>
+  </header>
+
+  <div class="two">
+    <div><h2>العميل</h2><div class="box"><table>
+      <tr><td>الشركة</td><td id="d-company"></td></tr>
+      <tr><td>تواصل</td><td id="d-name"></td></tr>
+      <tr><td>المسمى الوظيفي</td><td id="d-role"></td></tr>
+      <tr><td>البريد الإلكتروني</td><td id="d-email"></td></tr>
+      <tr><td>الهاتف</td><td id="d-phone"></td></tr>
+      <tr><td>الموقع</td><td id="d-loc"></td></tr>
+      <tr><td>القطاع</td><td id="d-sector"></td></tr>
+      <tr><td>الحجم</td><td id="d-size"></td></tr>
+    </table></div></div>
+    <div><h2>الخدمة المطلوبة</h2><div class="box"><table>
+      <tr><td>الخدمة</td><td id="d-service"></td></tr>
+      <tr><td>الصيغة</td><td id="d-format"></td></tr>
+      <tr><td>البدء</td><td id="d-start"></td></tr>
+      <tr><td>طريقة العمل</td><td id="d-mode"></td></tr>
+      <tr><td>الميزانية</td><td id="d-budget"></td></tr>
+      <tr><td>اتفاقية السرية</td><td id="d-nda"></td></tr>
+    </table></div>
+    <div class="price"><span>السعر الاسترشادي</span><b id="d-price"></b></div></div>
+  </div>
+
+  <h2>الاحتياج</h2>
+  <div class="box"><table>
+    <tr><td>المشكلة المطلوب حلها</td><td class="txt" id="d-problem"></td></tr>
+    <tr><td>النتيجة المتوقعة</td><td id="d-goal"></td></tr>
+  </table></div>
+
+  <h2>البيانات والسياق</h2>
+  <div class="box"><table>
+    <tr><td>مصادر البيانات</td><td id="d-sources"></td></tr>
+    <tr><td>البيانات التاريخية</td><td id="d-history"></td></tr>
+    <tr><td>المستخدمون المتوقعون</td><td id="d-users"></td></tr>
+    <tr><td>الأدوات الحالية</td><td id="d-tools"></td></tr>
+  </table></div>
+
+  <h2>الخطوات التالية</h2>
+  <p>1. ترسل هذا الطلب إلى 334service@gmail.com. 2. أرد خلال 48 ساعة بأسئلتي أو بمكالمة مدتها 15 دقيقة. 3. تتلقى عرض سعر مفصلًا بنطاق عمل محدد.</p>
+  <p class="note">تلخص هذه الوثيقة طلب عرض سعر. السعر الاسترشادي نقطة انطلاق ولا يُعد عرضًا ملزمًا: يُحدد السعر النهائي في عرض السعر المفصل.</p>
+
+  <div class="stamp" dir="ltr"><span>334 Services</span><b>334</b><span>Data &amp; AI</span><small id="d-stamp"></small></div>
+  <footer><span dir="ltr">334 Services · Soufiane Lachguer</span><span>باريس، فرنسا · 334service@gmail.com</span></footer>
+</div></div>
+
+<script src="../vendor/html2pdf.bundle.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const t = k => document.querySelector(`#tx [data-t="${k}"]`).textContent.trim();
+const price = k => document.querySelector(`#tx [data-p="${k}"]`).textContent.trim();
+const MAIL = "334service@gmail.com";
+const form = $("q");
+
+// service présélectionné depuis le lien (?s=...)
+const pre = new URLSearchParams(location.search);
+if (pre.get("s")) { const s = pre.get("s"); if ($("service").querySelector(`option[value="${s}"]`)) $("service").value = s; else if ($("format").querySelector(`option[value="${s}"]`)) $("format").value = s; }
+
+const txt = id => { const el = $(id); return el.tagName === "SELECT" ? (el.value === "" && el.selectedIndex <= 0 ? "" : el.options[el.selectedIndex].text) : el.value.trim(); };
+const show = (id, v) => $("d-" + id).textContent = v || t("none");
+
+function indicative() {
+  const f = $("format").value, s = $("service").value;
+  if (f) return price(f === "pilot" ? "pilot" : f);
+  if (s === "fde") return price("fde");
+  if (["forecast", "warning", "whatif", "assistant"].includes(s)) return price("pilot");
+  return price("quote");
+}
+
+let pdfOpts;
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const req = [...form.querySelectorAll("[required]")];
+  let bad = req.filter(el => el.type === "checkbox" ? !el.checked : !el.value.trim());
+  req.forEach(el => el.setAttribute("aria-invalid", bad.includes(el)));
+  if (bad.length) { $("err").textContent = t("required"); return bad[0].focus(); }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("email").value.trim())) { $("email").setAttribute("aria-invalid", true); $("err").textContent = t("email"); return $("email").focus(); }
+  $("err").textContent = "";
+
+  const now = new Date();
+  const ref = "Q-" + now.toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const date = now.toLocaleDateString(document.documentElement.lang, {day: "numeric", month: "long", year: "numeric"});
+  $("d-ref").textContent = ref; $("d-date").textContent = date; $("d-stamp").textContent = now.toLocaleDateString("en-GB");
+  ["company", "name", "role", "email", "phone", "sector", "size", "service", "format", "start", "mode", "budget", "problem", "goal", "history", "users", "tools"].forEach(k => show(k, txt(k)));
+  show("loc", [txt("city"), txt("country")].filter(Boolean).join(", "));
+  show("nda", $("nda").checked ? t("yes") : t("no"));
+  show("sources", [...$("sources").querySelectorAll(":checked")].map(c => c.parentNode.textContent.trim()).join(", "));
+  $("d-price").textContent = indicative();
+
+  const slug = txt("company").normalize("NFD").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const file = [t("file"), slug, ref].filter(Boolean).join("-") + ".pdf";
+  pdfOpts = {margin: 0, filename: file, image: {type: "jpeg", quality: 0.95}, html2canvas: {scale: 2, useCORS: true}, jsPDF: {unit: "px", format: [794, 1123], hotfixes: ["px_scaling"]}};
+  await html2pdf().set(pdfOpts).from($("doc").firstElementChild).save();
+
+  const body = `${t("mailbody")}\n\n${ref}\n${txt("company")} · ${txt("name")}\n${txt("service")}`;
+  $("send").href = `mailto:${MAIL}?subject=${encodeURIComponent(t("subject") + " " + ref + " · " + txt("company"))}&body=${encodeURIComponent(body)}`;
+  $("done").classList.add("on");
+  $("done").scrollIntoView({behavior: "smooth"});
+});
+$("again").addEventListener("click", () => pdfOpts && html2pdf().set(pdfOpts).from($("doc").firstElementChild).save());
+</script>
+</body>
+</html>
