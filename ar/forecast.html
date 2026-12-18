@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عرض توضيحي: التنبؤ والإنذار المبكر والمحاكاة | 334 Services</title>
-<meta name="description" content="جرّب نموذج تنبؤ في متصفحك: الأسابيع الأربعة القادمة مع هامش الخطأ، وأسباب كل تغيّر، والحالات الشاذة، ومحاكي السيناريوهات.">
+<title>عرض تجريبي: التنبؤ والتنبيهات والمحاكاة | 334 Services</title>
+<meta name="description" content="جرّب نموذج تنبؤ في متصفحك: الأسابيع الأربعة القادمة مع هامش الخطأ، وسبب كل تغيّر، والحالات الشاذة، ومحاكي السيناريوهات.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
 :root{--navy:#172a39;--paper:#e9e4e0;--coral:#fc563c;--soft:#f7f5f3;--mute:#4c585d;--line:rgba(23,42,57,.14)}
@@ -52,23 +52,23 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select{font-family:"Noto Kufi Ar
   <header>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a href="./">العودة إلى 334 Services</a><details class="lang"><summary aria-label="اللغة: العربية"><img src="../flags/sa.svg" alt="" width="22" height="15"> AR</summary><ul><li><a href="../forecast.html" hreflang="en" lang="en"><img src="../flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="../fr/forecast.html" hreflang="fr" lang="fr"><img src="../flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="../es/forecast.html" hreflang="es" lang="es"><img src="../flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="../ar/forecast.html" hreflang="ar" lang="ar"><img src="../flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details></div>
     <h1>تنبّأ، نبّه، حاكِ</h1>
-    <p>سلسلة مخابز وهمية تريد معرفة عدد الطلبات التي يجب تحضيرها خلال الأسابيع الأربعة القادمة. يدرّب هذا العرض نموذج تنبؤ حقيقيًا في متصفحك على سنتين من الطلبات اليومية <strong>المحاكاة</strong> ، ثم يعرض الأشياء الثلاثة التي أقدّمها لعملائي: توقعًا مع هامش خطئه، وإنذارًا بالأيام غير العادية، ومحاكيًا للسيناريوهات. لا يُرسَل أي شيء عبر الإنترنت.</p>
+    <p>سلسلة مخابز افتراضية تريد معرفة عدد الطلبات التي ينبغي تحضيرها خلال الأسابيع الأربعة القادمة. يدرّب هذا العرض نموذج تنبؤ حقيقيًا داخل متصفحك على عامين من الطلبات اليومية <strong>الافتراضية</strong> ، ثم يعرض ما أقدمه لعملائي: توقعًا مع هامش خطئه، وتنبيهًا بالأيام غير الاعتيادية، ومحاكيًا للسيناريوهات. لا تغادر أي بيانات متصفحك.</p>
   </header>
 
   <div class="box">
     <div class="kpis">
       <div><b class="big" id="k-next">-</b>طلبًا متوقعًا خلال الأسابيع الأربعة القادمة</div>
       <div><b class="big" id="k-err">-</b>متوسط الخطأ اليومي في آخر 8 أسابيع (اختبار رجعي)</div>
-      <div><b class="big" id="k-gain">-</b>خطأ أقل من «اليوم نفسه من الأسبوع الماضي»</div>
+      <div><b class="big" id="k-gain">-</b>خطأ أقل مقارنةً بطريقة «اليوم نفسه من الأسبوع الماضي»</div>
     </div>
     <svg id="chart" dir="ltr" viewBox="0 0 900 300" role="img" aria-label="الطلبات اليومية: آخر 12 أسبوعًا والتوقع لأربعة أسابيع مع هامشه"></svg>
-    <div class="legend"><span><i style="background:var(--navy)"></i>الطلبات الفعلية</span><span><i style="background:var(--coral)"></i>التوقع</span><span><i style="background:rgba(252,86,60,.22)"></i>هامش 80٪</span><span><i style="background:#b3261e;border-radius:50%"></i>حالة شاذة مُعلَّمة</span></div>
+    <div class="legend"><span><i style="background:var(--navy)"></i>الطلبات الفعلية</span><span><i style="background:var(--coral)"></i>التنبؤ</span><span><i style="background:rgba(252,86,60,.22)"></i>هامش 80٪</span><span><i style="background:#b3261e;border-radius:50%"></i>حالة شاذة مرصودة</span></div>
   </div>
 
   <div class="grid">
     <section class="box">
-      <h2>1. لماذا يتغيّر التوقع؟</h2>
-      <p class="note">قارن الأسبوع القادم بالأسبوع المتوسط من العام الماضي. كل سطر يبيّن ما يضيفه عامل واحد أو ينقصه، مقروءًا مباشرة من النموذج.</p>
+      <h2>1. لماذا يتغير التوقع؟</h2>
+      <p class="note">قارن الأسبوع القادم بأسبوع متوسط من العام الماضي. يبيّن كل سطر ما يضيفه عامل ما أو ينقصه، كما يقرؤه النموذج مباشرة.</p>
       <label for="wk">الأسبوع</label>
       <select id="wk"><option value="0">الأسبوع القادم</option><option value="1">بعد أسبوعين</option><option value="2">بعد 3 أسابيع</option><option value="3">بعد 4 أسابيع</option></select>
       <ul class="why" id="why" aria-live="polite"></ul>
@@ -76,8 +76,8 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select{font-family:"Noto Kufi Ar
     </section>
 
     <section class="box">
-      <h2>2. ماذا لو؟</h2>
-      <p class="note">غيّر افتراضًا ويتحدّث التوقع.</p>
+      <h2>2. ماذا لو…؟</h2>
+      <p class="note">عدّل أحد الافتراضات وسيتحدّث التوقع فورًا.</p>
       <label for="temp">الطقس مقارنةً بالمعدل: <output id="o-temp">0 °C</output></label>
       <input type="range" id="temp" min="-8" max="8" step="1" value="0">
       <label for="promo">أيام العروض خلال الأسابيع الأربعة القادمة: <output id="o-promo">0</output></label>
@@ -87,12 +87,12 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select{font-family:"Noto Kufi Ar
   </div>
 
   <section class="box">
-    <h2>3. الإنذار المبكر: الأيام غير العادية</h2>
-    <p class="note">أيام ابتعدت فيها الطلبات الفعلية عمّا توقّعه النموذج (أكثر من 3.5 أضعاف الخطأ المعتاد). في مشروع حقيقي، يصل كل تنبيه إلى الشخص المناسب مع سببه المرجّح.</p>
+    <h2>3. التنبيهات: الأيام غير الاعتيادية</h2>
+    <p class="note">الأيام التي ابتعدت فيها الطلبات بوضوح عمّا توقعه النموذج (أكثر من 3.5 أضعاف الخطأ المعتاد). في المشاريع الفعلية، يصل كل تنبيه إلى الشخص المعني مع سببه المرجّح.</p>
     <ul class="alerts" id="alerts"></ul>
   </section>
 
-  <p class="note">طريقة العمل: انحدار خطي على تأثيرات التقويم (يوم الأسبوع، الموسم) ودرجة الحرارة والعطل الرسمية والعروض، مدرَّب على 22 شهرًا ومُختبر على آخر 8 أسابيع لم يرها. البيانات محاكاة، لذا تصف هذه الأرقام العرض التوضيحي لا نتيجة عميل. في المشاريع الحقيقية أقارن عدة نماذج (gradient boosting وARIMA وLSTM) وأحتفظ بالأدق على بياناتك. <a href="index.html#contact">ناقش بياناتك</a></p>
+  <p class="note">طريقة العمل: انحدار خطي على تأثيرات التقويم (اليوم، الموسم) ودرجة الحرارة والعطل الرسمية والعروض، دُرِّب على 22 شهرًا ثم اختُبر على آخر 8 أسابيع لم يرها. ولأن البيانات افتراضية، فهذه الأرقام تصف العرض التجريبي لا نتيجة عميل. في المشاريع الفعلية، أقارن عدة نماذج (gradient boosting وARIMA وLSTM) وأعتمد الأدق على بياناتك. <a href="index.html#contact">ناقش بياناتك</a></p>
 </div>
 
 <script>

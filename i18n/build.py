@@ -59,6 +59,6 @@ def build(lang, page):
 for lang in ("fr", "es", "ar"):
     for page in ("index.html", "forecast.html"):
         build(lang, page)
-skip = {"334 Services", "EN", "English", "Français", "Español", "SL", "Soufiane Lachguer", "Soufiane LACHGUER", "Python", "SQL", "Scala", "LightGBM", "LLM/RAG", "Power BI", "n8n", "LLM", "RAG", "Random Forest", "LSTM", "ARIMA", "334service@gmail.com", "LinkedIn", "SNCF Voyageurs, TER, 2024-2025", "SNCF Voyageurs, Transilien, 2024", "Forecast", "0 °C"}
+skip = {"334 Services", "EN", "English", "Français", "Español", "SL", "Soufiane Lachguer", "Soufiane LACHGUER", "Python", "SQL", "Scala", "LightGBM", "LLM/RAG", "Power BI", "n8n", "LLM", "RAG", "Random Forest", "LSTM", "ARIMA", "334service@gmail.com", "LinkedIn", "Data & AI Engineer | Forward Deployed Engineer", "Forward deployed engineering", "Forward deployed", "Forward Deployed Engineer", "SNCF Voyageurs, TER, 2024-2025", "SNCF Voyageurs, Transilien, 2024", "Forecast", "0 °C"}
 left = sorted(missing - skip)
 print("Untranslated:", left if left else "none")
