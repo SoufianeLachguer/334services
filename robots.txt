@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soufianelachguer.github.io/334services/sitemap.xml

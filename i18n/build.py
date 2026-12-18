@@ -39,7 +39,7 @@ def build(lang, page):
     if page == "forecast.html":
         s = re.sub(r'const LOC = "en-GB";\nconst TX = \{.*?\n\};\n', lambda _: t["demo"], s, flags=re.S)
     # chemins : les pages traduites vivent dans un sous-dossier
-    for f in ("photo.jpg", "demo.html", "support.html"):
+    for f in ("photo.jpg",):
         s = s.replace(f'"{f}"', f'"../{f}"')
     s = s.replace('href="index.html"', 'href="./"').replace('src="flags/', 'src="../flags/').replace('src="vendor/', 'src="../vendor/').replace('"logo.svg"', '"../logo.svg"')
     s = re.sub(r'href="(fr|es|ar)/', r'href="../\1/', s)
