@@ -393,13 +393,14 @@
   "More than €20,000": "Plus de 20 000 €",
   "No minimum term, cancel any month.": "Sans engagement, résiliable chaque mois.",
   "Payment in stages": "Paiement échelonné",
-  "Pilot from €3,900": "Pilote à partir de 3 900 €",
   "from €190/month": "à partir de 190 €/mois",
-  "from €3,900": "à partir de 3 900 €",
-  "from €450/day": "à partir de 450 €/jour",
   "€3,000 to €8,000": "De 3 000 à 8 000 €",
   "€490, deducted from the pilot": "490 €, déduits du pilote",
-  "€8,000 to €20,000": "De 8 000 à 20 000 €"
+  "€8,000 to €20,000": "De 8 000 à 20 000 €",
+  "from €400/day": "à partir de 400 €/jour",
+  "Pilot from €4,500": "Pilote à partir de 4 500 €",
+  "from €4,500": "à partir de 4 500 €",
+  "Prices shown are starting rates. The final price depends on the scope, the time on site and your country, and is always fixed in the quote before we start.": "Les prix affichés sont des tarifs de départ. Le prix final dépend du périmètre, du temps sur site et de votre pays, et il est toujours fixé dans le devis avant de commencer."
  },
  "js": {
   "Please enter your name.": "Merci d'indiquer votre nom.",
