@@ -117,6 +117,9 @@ section{padding-top:7rem}
 .for li{padding:.25rem .7rem;border-radius:2rem;background:var(--paper);font-size:.95rem}
 .for p{color:var(--mute);font-size:.95rem;flex-basis:100%}
 .price{font:800 2rem/1.1 Archivo,sans-serif}
+.perks{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin-top:1.25rem}
+.perks li{padding:.3rem .8rem;border-radius:2rem;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:.95rem}
+.perks li::before{content:"✓ ";color:var(--coral)}
 .go{margin-top:auto}
 .go.cta{margin-top:auto;padding-top:.5rem}
 .need{font-style:italic}
@@ -250,12 +253,13 @@ dialog h2{font-size:1.6rem}
 
 <section id="pricing" class="wrap">
   <h2>Tarifs</h2>
-  <p class="lead">Commencez petit, gardez la main sur votre budget, et n'allez plus loin que si les résultats vous convainquent. Chaque mission a un périmètre clair et un résultat mesuré.</p>
+  <p class="lead">Tarifs de lancement, prix fixes, aucune surprise. Commencez petit, voyez le résultat sur vos propres données, puis décidez.</p>
+  <ul class="perks"><li>Appel de 30 minutes offert</li><li>Devis détaillé sous 48 heures</li><li>Prix fixe validé avant de commencer</li><li>Paiement échelonné</li></ul>
   <div class="cases plans">
-    <article class="case"><h3>Diagnostic</h3><p class="price">à partir de 1 200 €</p><p>2 jours avec votre équipe. Vos données et processus passés en revue, les cas d'usage les plus rentables priorisés, et un plan chiffré. <strong>Intégralement déduit de l'étape suivante.</strong></p><p class="go"><a class="btn" href="quote.html?s=diagnostic">Demander un devis</a></p></article>
-    <article class="case"><h3>Pilote</h3><p class="price">à partir de 7 500 €</p><p>4 à 6 semaines, prix forfaitaire, <strong>réglé en deux fois</strong>. Une prévision, une alerte ou un assistant construit sur vos données et comparé à votre méthode actuelle.</p><p class="go"><a class="btn" href="quote.html?s=pilot">Demander un devis</a></p></article>
-    <article class="case"><h3>Forward Deployed Engineer</h3><p class="price">à partir de 700 €/jour</p><p>Je rejoins votre équipe pour déployer, former et transmettre. <strong>À temps plein, ou au forfait mensuel dès 2 jours par semaine.</strong></p><p class="go"><a class="btn" href="quote.html?s=mission">Demander un devis</a></p></article>
-    <article class="case"><h3>Suivi</h3><p class="price">à partir de 400 €/mois</p><p>Réentraînement, suivi de la précision, réglage des alertes et support à mesure que vos données évoluent. <strong>Sans engagement de durée.</strong></p><p class="go"><a class="btn" href="quote.html?s=run">Demander un devis</a></p></article>
+    <article class="case"><h3>Diagnostic</h3><p class="price">490 €</p><p>2 jours avec votre équipe : vos données et vos processus passés en revue, les cas d'usage les plus rentables classés, et un plan chiffré. <strong>Entièrement déduit du pilote : offert si vous continuez.</strong></p><p class="go"><a class="btn" href="quote.html?s=diagnostic">Demander un devis</a></p></article>
+    <article class="case"><h3>Pilote</h3><p class="price">à partir de 3 900 €</p><p>4 à 6 semaines pour mettre en service une prévision, une alerte ou un assistant sur vos données, mesuré face à votre méthode actuelle. <strong>Prix fixe, réglé en deux fois.</strong></p><p class="go"><a class="btn" href="quote.html?s=pilot">Demander un devis</a></p></article>
+    <article class="case"><h3>Forward Deployed Engineer</h3><p class="price">à partir de 450 €/jour</p><p>Je rejoins votre équipe pour déployer, former et transmettre. <strong>À temps plein, ou au forfait mensuel dès 2 jours par semaine.</strong></p><p class="go"><a class="btn" href="quote.html?s=mission">Demander un devis</a></p></article>
+    <article class="case"><h3>Suivi</h3><p class="price">à partir de 190 €/mois</p><p>Réentraînement, suivi de la précision, réglage des alertes et support à mesure que vos données évoluent. <strong>Sans engagement, résiliable chaque mois.</strong></p><p class="go"><a class="btn" href="quote.html?s=run">Demander un devis</a></p></article>
   </div>
   <p class="lead terms">Chaque mission comprend la méthode documentée, la précision mesurée sur vos données et une passation à votre équipe. Vous avez un budget en tête ? Dites-le-moi : je vous dirai franchement ce qu'il permet. Devis gratuit sous 48 heures, à distance, ou en hybride pour les projets longs en Europe, au Moyen-Orient et en Amérique du Nord.</p>
 </section>

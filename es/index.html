@@ -117,6 +117,9 @@ section{padding-top:7rem}
 .for li{padding:.25rem .7rem;border-radius:2rem;background:var(--paper);font-size:.95rem}
 .for p{color:var(--mute);font-size:.95rem;flex-basis:100%}
 .price{font:800 2rem/1.1 Archivo,sans-serif}
+.perks{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin-top:1.25rem}
+.perks li{padding:.3rem .8rem;border-radius:2rem;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:.95rem}
+.perks li::before{content:"✓ ";color:var(--coral)}
 .go{margin-top:auto}
 .go.cta{margin-top:auto;padding-top:.5rem}
 .need{font-style:italic}
@@ -250,12 +253,13 @@ dialog h2{font-size:1.6rem}
 
 <section id="pricing" class="wrap">
   <h2>Precios</h2>
-  <p class="lead">Empiece con poco, mantenga el control de su presupuesto y avance solo si los resultados le convencen. Cada proyecto tiene un alcance claro y un resultado medido.</p>
+  <p class="lead">Tarifas de lanzamiento, precios cerrados, sin sorpresas. Empiece con un paso pequeño, vea el resultado con sus propios datos y luego decida.</p>
+  <ul class="perks"><li>Llamada de 30 minutos gratis</li><li>Presupuesto detallado en 48 horas</li><li>Precio cerrado antes de empezar</li><li>Pago por etapas</li></ul>
   <div class="cases plans">
-    <article class="case"><h3>Diagnóstico</h3><p class="price">desde 1.200 €</p><p>2 días con su equipo. Revisión de datos y procesos, casos de uso priorizados por rentabilidad y un plan con presupuesto. <strong>Se descuenta íntegramente de la siguiente fase.</strong></p><p class="go"><a class="btn" href="quote.html?s=diagnostic">Pedir presupuesto</a></p></article>
-    <article class="case"><h3>Piloto</h3><p class="price">desde 7.500 €</p><p>De 4 a 6 semanas, precio cerrado, <strong>en dos pagos</strong>. Una previsión, una alerta o un asistente construido con sus datos y comparado con su método actual.</p><p class="go"><a class="btn" href="quote.html?s=pilot">Pedir presupuesto</a></p></article>
-    <article class="case"><h3>Forward Deployed Engineer</h3><p class="price">desde 700 €/día</p><p>Me incorporo a su equipo para desplegar, formar y entregar. <strong>A tiempo completo, o con una cuota mensual desde 2 días por semana.</strong></p><p class="go"><a class="btn" href="quote.html?s=mission">Pedir presupuesto</a></p></article>
-    <article class="case"><h3>Mantenimiento</h3><p class="price">desde 400 €/mes</p><p>Reentrenamiento, seguimiento de la precisión, ajuste de alertas y soporte a medida que cambian sus datos. <strong>Sin permanencia.</strong></p><p class="go"><a class="btn" href="quote.html?s=run">Pedir presupuesto</a></p></article>
+    <article class="case"><h3>Diagnóstico</h3><p class="price">490 €</p><p>2 días con su equipo: revisión de sus datos y procesos, los casos de uso más rentables priorizados y un plan con costes. <strong>Se descuenta íntegramente del piloto: gratis si continúa.</strong></p><p class="go"><a class="btn" href="quote.html?s=diagnostic">Pedir presupuesto</a></p></article>
+    <article class="case"><h3>Piloto</h3><p class="price">desde 3.900 €</p><p>De 4 a 6 semanas para poner en marcha una previsión, una alerta o un asistente con sus datos, medido frente a su método actual. <strong>Precio cerrado, pagado en dos plazos.</strong></p><p class="go"><a class="btn" href="quote.html?s=pilot">Pedir presupuesto</a></p></article>
+    <article class="case"><h3>Forward Deployed Engineer</h3><p class="price">desde 450 €/día</p><p>Me incorporo a su equipo para desplegar, formar y entregar. <strong>A tiempo completo, o con una cuota mensual desde 2 días por semana.</strong></p><p class="go"><a class="btn" href="quote.html?s=mission">Pedir presupuesto</a></p></article>
+    <article class="case"><h3>Mantenimiento</h3><p class="price">desde 190 €/mes</p><p>Reentrenamiento, seguimiento de la precisión, ajuste de alertas y soporte a medida que cambian sus datos. <strong>Sin permanencia, cancelable cada mes.</strong></p><p class="go"><a class="btn" href="quote.html?s=run">Pedir presupuesto</a></p></article>
   </div>
   <p class="lead terms">Cada proyecto incluye el método documentado, la precisión medida con sus datos y la entrega a su equipo. ¿Tiene un presupuesto en mente? Dígamelo y le diré con franqueza qué se puede hacer con él. Presupuesto gratuito en 48 horas, en remoto o en modalidad híbrida para proyectos largos en Europa, Oriente Medio y Norteamérica.</p>
 </section>

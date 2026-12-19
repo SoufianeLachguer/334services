@@ -377,7 +377,26 @@
   "Usually as part of a project above, sometimes as the first step before a model.": "Casi siempre dentro de uno de los proyectos anteriores, a veces como primer paso antes de un modelo.",
   "You and your company": "Usted y su empresa",
   "Your PDF summary has been downloaded. Last step: send me your request. The email is already written with all your answers, so you only need to press send.": "Su resumen en PDF ya está descargado. Último paso: envíeme su solicitud. El correo ya está redactado con todas sus respuestas; solo tiene que pulsar enviar.",
-  "Your data": "Sus datos"
+  "Your data": "Sus datos",
+  "2 days with your team: your data and processes reviewed, the use cases with the best return ranked, and a costed plan.": "2 días con su equipo: revisión de sus datos y procesos, los casos de uso más rentables priorizados y un plan con costes.",
+  "4 to 6 weeks to put one forecast, alert or assistant to work on your data, measured against your current method.": "De 4 a 6 semanas para poner en marcha una previsión, una alerta o un asistente con sus datos, medido frente a su método actual.",
+  "Deducted in full from the pilot: free if you continue.": "Se descuenta íntegramente del piloto: gratis si continúa.",
+  "Detailed quote within 48 hours": "Presupuesto detallado en 48 horas",
+  "Fixed price agreed before we start": "Precio cerrado antes de empezar",
+  "Fixed price, paid in two instalments.": "Precio cerrado, pagado en dos plazos.",
+  "Free 30-minute call": "Llamada de 30 minutos gratis",
+  "Launch rates, fixed prices, no surprises. Start with a small step, see the result on your own data, then decide.": "Tarifas de lanzamiento, precios cerrados, sin sorpresas. Empiece con un paso pequeño, vea el resultado con sus propios datos y luego decida.",
+  "Less than €3,000": "Menos de 3.000 €",
+  "More than €20,000": "Más de 20.000 €",
+  "No minimum term, cancel any month.": "Sin permanencia, cancelable cada mes.",
+  "Payment in stages": "Pago por etapas",
+  "Pilot from €3,900": "Piloto desde 3.900 €",
+  "from €190/month": "desde 190 €/mes",
+  "from €3,900": "desde 3.900 €",
+  "from €450/day": "desde 450 €/día",
+  "€3,000 to €8,000": "De 3.000 a 8.000 €",
+  "€490, deducted from the pilot": "490 €, descontados del piloto",
+  "€8,000 to €20,000": "De 8.000 a 20.000 €"
  },
  "js": {
   "Please enter your name.": "Indique su nombre.",
@@ -388,7 +407,8 @@
   "\"Project: \"": "\"Proyecto: \"",
   "\"Call request: \"": "\"Solicitud de llamada: \"",
   "\" minutes\"": "\" minutos\"",
-  "aria-label=\"Language: English\"": "aria-label=\"Idioma: español\""
+  "aria-label=\"Language: English\"": "aria-label=\"Idioma: español\"",
+  "<p class=\"price\">€490</p>": "<p class=\"price\">490 €</p>"
  },
  "demo": "const LOC = \"es-ES\";\nconst TX = {\n  growth: \"Crecimiento de fondo\", weekday: \"Días de la semana y festivos\", season: \"Estación y temperatura\",\n  promo: \"Promociones\", nopromo: \"Promociones (ninguna prevista)\", orders: \"pedidos\", holiday: \"Festivo:\",\n  weekOf: (d, tot, base, pct) => `Semana del ${d}: ${tot} pedidos previstos, frente a ${base} en una semana media del último año (${pct}).`,\n  scenario: (tot, diff, pct) => `Con este escenario: <strong>${tot}</strong> pedidos en 4 semanas, ${diff} respecto a la referencia (${pct}). Ajuste personal y existencias en consecuencia.`,\n  baseline: \"Referencia: clima normal, sin promociones.\",\n  alert: (y, exp) => `${y} pedidos, ${exp} esperados`, none: \"Ningún día inusual.\", promoTag: \"promo\", today: \"hoy\"\n};\n"
 }

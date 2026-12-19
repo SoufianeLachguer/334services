@@ -117,6 +117,9 @@ section{padding-top:7rem}
 .for li{padding:.25rem .7rem;border-radius:2rem;background:var(--paper);font-size:.95rem}
 .for p{color:var(--mute);font-size:.95rem;flex-basis:100%}
 .price{font:800 2rem/1.1 Archivo,sans-serif}
+.perks{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin-top:1.25rem}
+.perks li{padding:.3rem .8rem;border-radius:2rem;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:.95rem}
+.perks li::before{content:"✓ ";color:var(--coral)}
 .go{margin-top:auto}
 .go.cta{margin-top:auto;padding-top:.5rem}
 .need{font-style:italic}
@@ -250,12 +253,13 @@ dialog h2{font-size:1.6rem}
 
 <section id="pricing" class="wrap">
   <h2>Pricing</h2>
-  <p class="lead">Start small, keep control of your budget, and only go further when the numbers convince you. Every engagement has a fixed scope and a measured result.</p>
+  <p class="lead">Launch rates, fixed prices, no surprises. Start with a small step, see the result on your own data, then decide.</p>
+  <ul class="perks"><li>Free 30-minute call</li><li>Detailed quote within 48 hours</li><li>Fixed price agreed before we start</li><li>Payment in stages</li></ul>
   <div class="cases plans">
-    <article class="case"><h3>Diagnostic</h3><p class="price">from €1,200</p><p>2 days with your team. Your data and processes reviewed, the use cases with the best return ranked, and a priced plan. <strong>Fully credited against the next step.</strong></p><p class="go"><a class="btn" href="quote.html?s=diagnostic">Request a quote</a></p></article>
-    <article class="case"><h3>Pilot</h3><p class="price">from €7,500</p><p>4 to 6 weeks, fixed price, <strong>paid in two stages</strong>. One forecast, alert or assistant built on your data and measured against your current method.</p><p class="go"><a class="btn" href="quote.html?s=pilot">Request a quote</a></p></article>
-    <article class="case"><h3>Forward deployed engineer</h3><p class="price">from €700/day</p><p>I join your team to deploy, train and hand over. <strong>Full time, or a monthly package from 2 days a week.</strong></p><p class="go"><a class="btn" href="quote.html?s=mission">Request a quote</a></p></article>
-    <article class="case"><h3>Run</h3><p class="price">from €400/month</p><p>Retraining, accuracy tracking, alert tuning and support as your data changes. <strong>No minimum term.</strong></p><p class="go"><a class="btn" href="quote.html?s=run">Request a quote</a></p></article>
+    <article class="case"><h3>Diagnostic</h3><p class="price">€490</p><p>2 days with your team: your data and processes reviewed, the use cases with the best return ranked, and a costed plan. <strong>Deducted in full from the pilot: free if you continue.</strong></p><p class="go"><a class="btn" href="quote.html?s=diagnostic">Request a quote</a></p></article>
+    <article class="case"><h3>Pilot</h3><p class="price">from €3,900</p><p>4 to 6 weeks to put one forecast, alert or assistant to work on your data, measured against your current method. <strong>Fixed price, paid in two instalments.</strong></p><p class="go"><a class="btn" href="quote.html?s=pilot">Request a quote</a></p></article>
+    <article class="case"><h3>Forward deployed engineer</h3><p class="price">from €450/day</p><p>I join your team to deploy, train and hand over. <strong>Full time, or a monthly package from 2 days a week.</strong></p><p class="go"><a class="btn" href="quote.html?s=mission">Request a quote</a></p></article>
+    <article class="case"><h3>Run</h3><p class="price">from €190/month</p><p>Retraining, accuracy tracking, alert tuning and support as your data changes. <strong>No minimum term, cancel any month.</strong></p><p class="go"><a class="btn" href="quote.html?s=run">Request a quote</a></p></article>
   </div>
   <p class="lead terms">Every engagement includes the documented method, the accuracy measured on your data, and a handover to your team. Have a budget in mind? Tell me, and I will tell you honestly what it can buy. Free quote within 48 hours, remote, with hybrid for long projects in Europe, the Middle East and North America.</p>
 </section>

@@ -117,6 +117,9 @@ section{padding-top:7rem}
 .for li{padding:.25rem .7rem;border-radius:2rem;background:var(--paper);font-size:.95rem}
 .for p{color:var(--mute);font-size:.95rem;flex-basis:100%}
 .price{font:800 2rem/1.1 Archivo,sans-serif}
+.perks{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin-top:1.25rem}
+.perks li{padding:.3rem .8rem;border-radius:2rem;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:.95rem}
+.perks li::before{content:"✓ ";color:var(--coral)}
 .go{margin-top:auto}
 .go.cta{margin-top:auto;padding-top:.5rem}
 .need{font-style:italic}
@@ -253,12 +256,13 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc stro
 
 <section id="pricing" class="wrap">
   <h2>الأسعار</h2>
-  <p class="lead">ابدأ بخطوة صغيرة، وابقَ متحكمًا في ميزانيتك، ولا تتقدم إلا إذا أقنعتك النتائج. لكل مهمة نطاق واضح ونتيجة مقيسة.</p>
+  <p class="lead">أسعار إطلاق، وأسعار ثابتة، بلا مفاجآت. ابدأ بخطوة صغيرة، وشاهد النتيجة على بياناتك، ثم قرّر.</p>
+  <ul class="perks"><li>مكالمة مجانية لمدة 30 دقيقة</li><li>عرض سعر مفصل خلال 48 ساعة</li><li>سعر ثابت يُتفق عليه قبل البدء</li><li>الدفع على مراحل</li></ul>
   <div class="cases plans">
-    <article class="case"><h3>التشخيص</h3><p class="price">ابتداءً من 1,200 €</p><p>يومان مع فريقك: مراجعة البيانات والعمليات، وترتيب حالات الاستخدام الأعلى عائدًا، وخطة بتكلفة واضحة. <strong>تُخصم كاملةً من المرحلة التالية.</strong></p><p class="go"><a class="btn" href="quote.html?s=diagnostic">اطلب عرض سعر</a></p></article>
-    <article class="case"><h3>المشروع التجريبي</h3><p class="price">ابتداءً من 7,500 €</p><p>من 4 إلى 6 أسابيع، بسعر ثابت، <strong>يُسدَّد على دفعتين</strong>. توقع أو تنبيه أو مساعد ذكي مبني على بياناتك ومقارن بطريقتك الحالية.</p><p class="go"><a class="btn" href="quote.html?s=pilot">اطلب عرض سعر</a></p></article>
-    <article class="case"><h3>مهندس نشر ميداني</h3><p class="price">ابتداءً من 700 € لليوم</p><p>أنضم إلى فريقك للنشر والتدريب والتسليم. <strong>بدوام كامل، أو بباقة شهرية ابتداءً من يومين في الأسبوع.</strong></p><p class="go"><a class="btn" href="quote.html?s=mission">اطلب عرض سعر</a></p></article>
-    <article class="case"><h3>المتابعة</h3><p class="price">ابتداءً من 400 € شهريًا</p><p>إعادة التدريب، ومتابعة الدقة، وضبط التنبيهات، والدعم مع تطور بياناتك. <strong>دون التزام بمدة.</strong></p><p class="go"><a class="btn" href="quote.html?s=run">اطلب عرض سعر</a></p></article>
+    <article class="case"><h3>التشخيص</h3><p class="price">490 €</p><p>يومان مع فريقك: مراجعة بياناتك وعملياتك، وترتيب حالات الاستخدام الأعلى عائدًا، وخطة بتكلفة واضحة. <strong>يُخصم بالكامل من المشروع التجريبي: مجاني إذا واصلت معي.</strong></p><p class="go"><a class="btn" href="quote.html?s=diagnostic">اطلب عرض سعر</a></p></article>
+    <article class="case"><h3>المشروع التجريبي</h3><p class="price">ابتداءً من 3,900 €</p><p>من 4 إلى 6 أسابيع لتشغيل توقع أو تنبيه أو مساعد ذكي على بياناتك، مع مقارنته بطريقتك الحالية. <strong>سعر ثابت يُدفع على دفعتين.</strong></p><p class="go"><a class="btn" href="quote.html?s=pilot">اطلب عرض سعر</a></p></article>
+    <article class="case"><h3>مهندس نشر ميداني</h3><p class="price">ابتداءً من 450 € يوميًا</p><p>أنضم إلى فريقك للنشر والتدريب والتسليم. <strong>بدوام كامل، أو بباقة شهرية ابتداءً من يومين في الأسبوع.</strong></p><p class="go"><a class="btn" href="quote.html?s=mission">اطلب عرض سعر</a></p></article>
+    <article class="case"><h3>المتابعة</h3><p class="price">ابتداءً من 190 € شهريًا</p><p>إعادة التدريب، ومتابعة الدقة، وضبط التنبيهات، والدعم مع تطور بياناتك. <strong>دون حد أدنى للمدة، ويمكن الإلغاء في أي شهر.</strong></p><p class="go"><a class="btn" href="quote.html?s=run">اطلب عرض سعر</a></p></article>
   </div>
   <p class="lead terms">تشمل كل مهمة منهجية موثقة، ودقة مقيسة على بياناتك، وتسليمًا كاملًا لفريقك. لديك ميزانية محددة؟ أخبرني، وسأقول لك بصراحة ما يمكن إنجازه بها. عرض سعر مجاني خلال 48 ساعة، عن بُعد، أو بصيغة هجينة للمشاريع الطويلة في أوروبا والشرق الأوسط وأمريكا الشمالية.</p>
 </section>
