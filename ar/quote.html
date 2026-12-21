@@ -117,20 +117,13 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc stro
       <div class="grid">
         <div class="full"><label for="service">الخدمة المطلوبة</label>
           <select id="service"><option value="">اختر</option>
-            <option value="fde">مهندس نشر ميداني</option>
-            <option value="forecast">التنبؤ</option>
-            <option value="warning">الإنذار المبكر (رصد الحالات الشاذة)</option>
-            <option value="whatif">المحاكاة</option>
-            <option value="assistant">المساعدون والوكلاء الأذكياء</option>
-            <option value="powerbi">تقارير Power BI</option>
-            <option value="data">هندسة البيانات</option>
-            <option value="apps">تطبيقات الأعمال والأتمتة</option>
+            <option value="fde">مهندس منتشر (وكلاء ذكاء اصطناعي، أسئلة وأجوبة على المستندات)</option>
             <option value="software">برمجيات مخصصة</option>
             <option value="responder">مجيب ذكاء اصطناعي متخصص</option>
+            <option value="forecast">التنبؤ والبيانات</option>
             <option value="automation">الأتمتة بالذكاء الاصطناعي والتقارير</option>
             <option value="site">موقع متحرك مع روبوت محادثة</option>
             <option value="seo">تحسين محركات البحث وإجابات الذكاء الاصطناعي</option>
-            <option value="web">المواقع الإلكترونية وتحسين الظهور</option>
           </select></div>
         <div class="full"><label for="format">الصيغة المفضلة</label>
           <select id="format"><option value="">لم أحدد بعد</option><option value="diagnostic">التشخيص (يومان)</option><option value="quickwin">نتيجة سريعة (حوالي أسبوعين)</option><option value="pilot">المشروع التجريبي (4 إلى 6 أسابيع)</option><option value="mission">مهمة مهندس نشر ميداني</option><option value="run">المتابعة (شهريًا)</option></select></div>
@@ -294,7 +287,8 @@ const pl = document.documentElement.lang; if ($("rlang").querySelector(`option[v
 
 // service présélectionné depuis le lien (?s=...)
 const pre = new URLSearchParams(location.search);
-if (pre.get("s")) { const s = pre.get("s"); if ($("service").querySelector(`option[value="${s}"]`)) $("service").value = s; else if ($("format").querySelector(`option[value="${s}"]`)) $("format").value = s; }
+const ALIAS = {warning: "forecast", whatif: "forecast", assistant: "responder", powerbi: "automation", data: "forecast", apps: "software", web: "site"};
+if (pre.get("s")) { const s = ALIAS[pre.get("s")] || pre.get("s"); if ($("service").querySelector(`option[value="${s}"]`)) $("service").value = s; else if ($("format").querySelector(`option[value="${s}"]`)) $("format").value = s; }
 
 const txt = id => { const el = $(id); return el.tagName === "SELECT" ? (el.value === "" && el.selectedIndex <= 0 ? "" : el.options[el.selectedIndex].text) : el.value.trim(); };
 const show = (id, v) => $("d-" + id).textContent = v || t("none");
@@ -303,8 +297,8 @@ function indicative() {
   const f = $("format").value, s = $("service").value;
   if (f) return price(f === "pilot" ? "pilot" : f);
   if (s === "fde") return price("fde");
-  if (["powerbi", "data", "apps", "web", "software", "automation", "site", "seo", "responder"].includes(s)) return price("quickwin");
-  if (["forecast", "warning", "whatif", "assistant"].includes(s)) return price("pilot");
+  if (["software", "automation", "site", "seo"].includes(s)) return price("quickwin");
+  if (["forecast", "responder"].includes(s)) return price("pilot");
   return price("quote");
 }
 

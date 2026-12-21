@@ -128,6 +128,12 @@ for lang in LANGS:
     for page in FULL: build(lang, page)
 for page in SMALL:
     for lang in LANGS: build_text(lang, page)
+# stubs /en/ (ancien chemin) et 404 multilingue
+os.makedirs(os.path.join(ROOT, "en"), exist_ok=True)
+for page in FULL + SMALL:
+    target = "../" + ("" if page == "index.html" else page)
+    open(os.path.join(ROOT, "en", page), "w", encoding="utf-8").write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>334 Services</title><meta name="robots" content="noindex"><link rel="canonical" href="{url("en", page)}"><meta http-equiv="refresh" content="0; url={target}"></head><body><a href="{target}">334 Services</a></body></html>\n')
+open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | 334 Services</title><meta name="robots" content="noindex"><style>body{font:1.1rem/1.6 system-ui,sans-serif;background:#e9e4e0;color:#172a39;padding:2rem;max-width:36rem;margin:auto}a{color:#172a39;font-weight:700;display:inline-block;padding:.6rem 0}p{margin:.5rem 0}</style></head><body><h1>Page not found</h1><p><a href="/334services/">Back to 334 Services</a></p><p lang="fr"><a href="/334services/fr/">Retour à l'accueil (Français)</a></p><p lang="es"><a href="/334services/es/">Volver al inicio (Español)</a></p><p lang="ar" dir="rtl"><a href="/334services/ar/">العودة إلى الصفحة الرئيسية</a></p></body></html>\n''')
 # sitemap
 out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
 for page in FULL + SMALL:

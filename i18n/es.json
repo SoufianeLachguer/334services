@@ -664,7 +664,21 @@
   "example.com › blog": "ejemplo.com › blog",
   "example.com › guide": "ejemplo.com › guía",
   "example.com › page": "ejemplo.com › página",
-  "A flexible AI agency. I join your teams, build on your real data, then deploy, train your people and hand over. Pick one service or combine several, from a quick win to a long mission.": "Una agencia de IA muy flexible. Me incorporo a sus equipos, construyo sobre sus datos reales, despliego, formo a su gente y lo entrego. Un solo servicio o varios, desde un quick win hasta una misión larga."
+  "A flexible AI agency. I join your teams, build on your real data, then deploy, train your people and hand over. Pick one service or combine several, from a quick win to a long mission.": "Una agencia de IA muy flexible. Me incorporo a sus equipos, construyo sobre sus datos reales, despliego, formo a su gente y lo entrego. Un solo servicio o varios, desde un quick win hasta una misión larga.",
+  "Alert before the drift": "Alerta antes de la desviación",
+  "Answer with its sources": "Respuesta con sus fuentes",
+  "Appointment in the calendar": "Cita en la agenda",
+  "Dashboard updated": "Panel actualizado",
+  "Diagnostic €490 · Quick win from €1,500 · Pilot from €4,500 · Engineer from €400/day · Run from €190/month": "Diagnóstico 490 € · Quick win desde 1.500 € · Piloto desde 4.500 € · Ingeniero desde 400 €/día · Mantenimiento desde 190 €/mes",
+  "Fixed prices:": "Precios fijos:",
+  "Forward deployed engineer (AI agents, document Q&A)": "Ingeniero desplegado (agentes de IA, preguntas y respuestas sobre documentos)",
+  "Invoice and reminder sent": "Factura y recordatorio enviados",
+  "Lead qualified, visit booked": "Lead cualificado, visita reservada",
+  "Prediction and data": "Predicción y datos",
+  "Prices are before any applicable tax (VAT depends on your country and status and is stated in the quote). They start at €490 for a diagnostic, from €1,500 for a quick win, from €4,500 for a pilot, from €400 per day for a forward deployed engineer and from €190 per month to keep it running. The final price, billing currency, taxes and travel costs depend on your country and are fixed in the quote.": "Los precios se entienden antes de cualquier impuesto aplicable (el IVA depende de su país y de su estatus, y consta en el presupuesto). Parten de 490 € por un diagnóstico, 1.500 € por un quick win, 4.500 € por un piloto, 400 € al día por un ingeniero desplegado y 190 € al mes por el mantenimiento. El precio final, la moneda de facturación, los impuestos y los gastos de viaje dependen de su país y se fijan en el presupuesto.",
+  "Prices shown are starting rates in euros, before any applicable tax. Whether VAT applies, and at what rate, depends on your country and status, and is stated in the quote. The final price, billing currency and travel costs depend on the scope and on your country, and are fixed in the quote before we start.": "Los precios indicados son tarifas de partida en euros, antes de cualquier impuesto aplicable. Que se aplique el IVA y a qué tipo depende de su país y de su estatus, y consta en el presupuesto. El precio final, la moneda de facturación y los gastos de viaje dependen del alcance y de su país, y se fijan en el presupuesto antes de empezar.",
+  "See what is included": "Ver qué incluye",
+  "Support": "Soporte"
  },
  "js": {
   "Please enter your name.": "Indique su nombre.",
@@ -677,7 +691,6 @@
   "\" minutes\"": "\" minutos\"",
   "aria-label=\"Language: English\"": "aria-label=\"Idioma: español\"",
   "<p class=\"price\">€490</p>": "<p class=\"price\">490 €</p>",
-  "t.textContent=p?\"Play animations\":\"Pause animations\"": "t.textContent=p?\"Reanudar las animaciones\":\"Pausar las animaciones\"",
   "k:\"service services offer sell what do you do build\"": "k:\"servicio servicios ofrece ofrecen vende que hace service services offer what do you do build\"",
   "k:\"forward deployed fde engineer rag agents documents inside team\"": "k:\"ingeniero desplegado fde agentes agente documentos rag equipo forward deployed engineer\"",
   "k:\"software application app custom business\"": "k:\"software aplicacion app a medida negocio medida software application app custom\"",
@@ -726,7 +739,12 @@
   "var NOANS=\"I cannot answer that from the content of this site. The best next step is a short call or a quote.\"": "var NOANS=\"No puedo responder a eso con el contenido de este sitio. Lo mejor es una llamada breve o un presupuesto.\"",
   "[[\"Request a quote\",\"quote.html\"],[\"Book a call\",\"https://cal.com": "[[\"Pedir un presupuesto\",\"quote.html\"],[\"Reservar una llamada\",\"https://cal.com",
   "b.textContent=\"Source: \"": "b.textContent=\"Fuente: \"",
-  "add(\"Hello! I am a demo assistant. Ask me about the services, the prices, the demo or how to get in touch.\",false)": "add(\"¡Hola! Soy un asistente de demostración. Pregúnteme por los servicios, los precios, la demo o cómo contactar.\",false)"
+  "add(\"Hello! I am a demo assistant. Ask me about the services, the prices, the demo or how to get in touch.\",false)": "add(\"¡Hola! Soy un asistente de demostración. Pregúnteme por los servicios, los precios, la demo o cómo contactar.\",false)",
+  "var l=p?\"Play animations\":\"Pause animations\"": "var l=p?\"Reanudar las animaciones\":\"Pausar las animaciones\"",
+  "var PRICEANS=\"There is no fixed price list for this service: the price depends on the scope, and it is fixed in a quote before we start. As a guide, a small deliverable starts at the quick win (from €1,500) and a full use case at the pilot (from €4,500). Prices are before any applicable tax.\"": "var PRICEANS=\"No hay una tarifa fija para este servicio: el precio depende del alcance y se fija en un presupuesto antes de empezar. A modo orientativo, un entregable pequeño parte del quick win (desde 1.500 €) y un caso de uso completo del piloto (desde 4.500 €). Precios antes de cualquier impuesto aplicable.\"",
+  "p:\"A forward deployed engineer starts from €400 per day, or a monthly package from 2 days a week. The final price depends on your country and is fixed in the quote.\"": "p:\"Un ingeniero desplegado parte de 400 € al día, o un paquete mensual desde 2 días a la semana. El precio final depende de su país y se fija en el presupuesto.\"",
+  "qa.textContent=\"Request a quote for this service\"": "qa.textContent=\"Pedir un presupuesto para este servicio\"",
+  "ca.textContent=\"Book a call\"": "ca.textContent=\"Reservar una llamada\""
  },
  "demo": "const LOC = \"es-ES\";\nconst TX = {\n  growth: \"Crecimiento de fondo\", weekday: \"Días de la semana y festivos\", season: \"Estación y temperatura\",\n  promo: \"Promociones\", nopromo: \"Promociones (ninguna prevista)\", orders: \"pedidos\", holiday: \"Festivo:\",\n  weekOf: (d, tot, base, pct) => `Semana del ${d}: ${tot} pedidos previstos, frente a ${base} en una semana media del último año (${pct}).`,\n  scenario: (tot, diff, pct) => `Con este escenario: <strong>${tot}</strong> pedidos en 4 semanas, ${diff} respecto a la referencia (${pct}). Ajuste personal y existencias en consecuencia.`,\n  baseline: \"Referencia: clima normal, sin promociones.\",\n  alert: (y, exp) => `${y} pedidos, ${exp} esperados`, none: \"Ningún día inusual.\", promoTag: \"promo\", today: \"hoy\"\n};\n"
 }

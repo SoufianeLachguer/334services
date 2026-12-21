@@ -113,20 +113,13 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
       <div class="grid">
         <div class="full"><label for="service">Servicio solicitado</label>
           <select id="service"><option value="">Elegir</option>
-            <option value="fde">Forward Deployed Engineer</option>
-            <option value="forecast">Previsión</option>
-            <option value="warning">Alertas tempranas (detección de anomalías)</option>
-            <option value="whatif">Simulación</option>
-            <option value="assistant">Asistentes y agentes de IA</option>
-            <option value="powerbi">Informes Power BI</option>
-            <option value="data">Ingeniería de datos</option>
-            <option value="apps">Aplicaciones de negocio y automatización</option>
+            <option value="fde">Ingeniero desplegado (agentes de IA, preguntas y respuestas sobre documentos)</option>
             <option value="software">Software a medida</option>
             <option value="responder">Respondedor de IA especializado</option>
+            <option value="forecast">Predicción y datos</option>
             <option value="automation">Automatización con IA e informes</option>
             <option value="site">Web animada con chatbot</option>
             <option value="seo">SEO y respuestas de IA</option>
-            <option value="web">Sitios web y SEO</option>
           </select></div>
         <div class="full"><label for="format">Formato preferido</label>
           <select id="format"><option value="">Aún no lo sé</option><option value="diagnostic">Diagnóstico (2 días)</option><option value="quickwin">Resultado rápido (unas 2 semanas)</option><option value="pilot">Piloto (4 a 6 semanas)</option><option value="mission">Misión de Forward Deployed Engineer</option><option value="run">Mantenimiento (mensual)</option></select></div>
@@ -290,7 +283,8 @@ const pl = document.documentElement.lang; if ($("rlang").querySelector(`option[v
 
 // service présélectionné depuis le lien (?s=...)
 const pre = new URLSearchParams(location.search);
-if (pre.get("s")) { const s = pre.get("s"); if ($("service").querySelector(`option[value="${s}"]`)) $("service").value = s; else if ($("format").querySelector(`option[value="${s}"]`)) $("format").value = s; }
+const ALIAS = {warning: "forecast", whatif: "forecast", assistant: "responder", powerbi: "automation", data: "forecast", apps: "software", web: "site"};
+if (pre.get("s")) { const s = ALIAS[pre.get("s")] || pre.get("s"); if ($("service").querySelector(`option[value="${s}"]`)) $("service").value = s; else if ($("format").querySelector(`option[value="${s}"]`)) $("format").value = s; }
 
 const txt = id => { const el = $(id); return el.tagName === "SELECT" ? (el.value === "" && el.selectedIndex <= 0 ? "" : el.options[el.selectedIndex].text) : el.value.trim(); };
 const show = (id, v) => $("d-" + id).textContent = v || t("none");
@@ -299,8 +293,8 @@ function indicative() {
   const f = $("format").value, s = $("service").value;
   if (f) return price(f === "pilot" ? "pilot" : f);
   if (s === "fde") return price("fde");
-  if (["powerbi", "data", "apps", "web", "software", "automation", "site", "seo", "responder"].includes(s)) return price("quickwin");
-  if (["forecast", "warning", "whatif", "assistant"].includes(s)) return price("pilot");
+  if (["software", "automation", "site", "seo"].includes(s)) return price("quickwin");
+  if (["forecast", "responder"].includes(s)) return price("pilot");
   return price("quote");
 }
 
