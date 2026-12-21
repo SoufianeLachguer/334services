@@ -1,0 +1,12 @@
+Bureau 334 Services - site installable
+
+1. Mets TOUS les fichiers de ce dossier dans un dossier de ton site, par exemple
+   334services/bureau/  ->  https://soufianelachguer.github.io/334services/bureau/
+   (git add bureau && git commit -m "Bureau" && git push). Le site doit etre en HTTPS.
+2. Ouvre l'adresse. A la premiere ouverture, colle ta cle API Anthropic dans "Mon agence".
+   Elle reste dans le navigateur de l'appareil. Choisis le modele.
+3. Installer :
+   - iPhone : Safari > Partager > Sur l'ecran d'accueil
+   - Android : Chrome > menu > Installer l'application
+   - Ordinateur : Chrome ou Edge > icone d'installation dans la barre d'adresse
+Notes : cle a saisir une fois par appareil ; conversations stockees par appareil (pas de synchro).
