@@ -54,14 +54,14 @@ ul{list-style:none}
 .how{padding-inline-start:1.2rem}.how li{margin:.5rem 0}
 .btn{display:inline-block;padding:.85rem 1.5rem;border-radius:.5rem;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;text-decoration:none}
 .btn:hover{background:var(--coral);border-color:var(--coral);color:var(--navy)}
-@media (pointer:coarse),(max-width:40rem){.lang summary{min-height:44px}.pills button{min-height:44px}input[type=range]{height:44px}select{min-height:44px}.btn,.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+@media (pointer:coarse),(max-width:40rem){.lang summary,.lang a{min-height:44px}.back,nav a,footer a,.brand,.top>a{display:inline-flex;align-items:center;min-height:44px}.pills button{min-height:44px}input[type=range]{height:44px}select{min-height:44px}.btn,.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="page">
   <header>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a href="index.html">Back to 334 Services</a><!--LANGMENU--></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a class="back" href="index.html">Back to 334 Services</a><!--LANGMENU--></div>
     <h1>Forecast, warn, simulate</h1>
     <p>A fictional bakery chain wants to know how many orders to prepare over the next four weeks. This demo fits a real forecasting model in your browser on two years of <strong>simulated</strong> daily orders, then shows the three things I deliver to clients: a forecast with its error margin, an early warning on unusual days, and a what-if simulator. Nothing is sent over the internet.</p>
   </header>

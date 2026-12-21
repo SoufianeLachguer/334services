@@ -1,35 +1,39 @@
 """Génère le site à partir des sources anglaises de src/.
-  fr -> racine (langue par défaut), en -> en/, es -> es/, ar -> ar/
+  en -> racine (langue par défaut, x-default), fr -> fr/, es -> es/, ar -> ar/
 Usage : python3 i18n/build.py   (depuis la racine du dépôt)
 Les traductions sont dans i18n/<langue>.json, indexées par le texte anglais."""
 import html, json, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textpages
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = "https://soufianelachguer.github.io/334services/"
+CFG = json.load(open(os.path.join(ROOT, "site.config.json"), encoding="utf-8"))
+BASE = CFG["base"]
+# valeurs écrites dans les sources : remplacées à la fin par celles de site.config.json
+DEFAULTS = {"base": "https://soufianelachguer.github.io/334services/", "email": "334service@gmail.com", "cal": "https://cal.com/services-334-6i5db9/", "linkedin": "https://www.linkedin.com/company/334-services/"}
+LOCALES = {"en": ["en", "en-GB", "en-US", "en-CA"], "fr": ["fr", "fr-FR", "fr-BE", "fr-LU", "fr-CH", "fr-CA"], "es": ["es", "es-ES"], "ar": ["ar", "ar-SA", "ar-QA", "ar-AE", "ar-BH", "ar-JO"]}
 LANGS = ("fr", "en", "es", "ar")
 FLAG = {"fr": "fr", "en": "gb", "es": "es", "ar": "sa"}
 NAME = {"fr": "Français", "en": "English", "es": "Español", "ar": "العربية"}
 CODE = {"fr": "FR", "en": "EN", "es": "ES", "ar": "AR"}
 ARIA = {"fr": "Langue : Français", "en": "Language: English", "es": "Idioma: Español", "ar": "اللغة: العربية"}
 FULL = ("index.html", "forecast.html", "quote.html")
-SMALL = ("support.html", "legal.html", "privacy.html")
+SMALL = ("support.html", "privacy.html")
 missing = set()
 
-def langs_of(page): return LANGS if page in FULL else ("fr", "en")
-def folder(l): return "" if l == "fr" else l + "/"
+def langs_of(page): return LANGS
+def folder(l): return "" if l == "en" else l + "/"
 def url(l, page): return BASE + folder(l) + ("" if page == "index.html" else page)
 def rel(cur, l, page):
     p = "" if page == "index.html" else page
     if cur == l: return p or "./"
-    return ("" if cur == "fr" else "../") + folder(l) + p
-def prefix(l): return "" if l == "fr" else "../"
+    return ("" if cur == "en" else "../") + folder(l) + p
+def prefix(l): return "" if l == "en" else "../"
 def menu(cur, page):
     P = prefix(cur)
     items = "".join(f'<li><a href="{rel(cur, l, page)}" hreflang="{l}" lang="{l}"><img src="{P}flags/{FLAG[l]}.svg" alt="" width="22" height="15"> {NAME[l]}</a></li>' for l in langs_of(page))
     return f'<details class="lang"><summary aria-label="{ARIA[cur]}"><img src="{P}flags/{FLAG[cur]}.svg" alt="" width="22" height="15"> {CODE[cur]}</summary><ul>{items}</ul></details>'
 def seo(cur, page):
-    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(l, page)}">' for l in langs_of(page)) + f'<link rel="alternate" hreflang="x-default" href="{url("fr", page)}">'
+    alts = "".join(f'<link rel="alternate" hreflang="{c}" href="{url(l, page)}">' for l in langs_of(page) for c in LOCALES[l]) + f'<link rel="alternate" hreflang="x-default" href="{url("en", page)}">'
     return f'{alts}\n<link rel="canonical" href="{url(cur, page)}">\n<meta property="og:url" content="{url(cur, page)}">'
 
 def tr_text(s, d):
@@ -58,23 +62,23 @@ def tr_text(s, d):
 def finish(s, lang, page, pdir):
     """Étapes communes : chemins, menu, SEO, langue, police arabe."""
     P = prefix(lang)
-    if lang != "fr":
+    if lang != "en":
         for f in ("photo.jpg",): s = s.replace(f'"{f}"', f'"{P}{f}"')
         s = s.replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"')
-        for sp in ("support.html", "legal.html", "privacy.html"):
-            if lang in ("es", "ar"): s = s.replace(f'href="{sp}"', f'href="../en/{sp}"')
     s = s.replace('href="index.html"', 'href="./"')
     s = s.replace("<!--LANGMENU-->", menu(lang, page)).replace("<!--SEO-->", seo(lang, page))
     s = s.replace('<html lang="en">', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + ">")
     if lang == "ar":
-        s = s.replace("</style>", 'body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc strong,.qdoc b,.qdoc .stamp span:not([dir]){font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}\n.qdoc{font-size:11px;line-height:1.45}.qdoc td{padding:4px 8px}.qdoc h2{margin:16px 0 6px}.qdoc .stamp{right:auto!important;left:56px;bottom:52px}\n</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap">', 1)
-    d = os.path.join(ROOT, folder(lang)) if lang != "fr" else ROOT
+        s = s.replace("</style>", 'body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc strong,.qdoc b,.qdoc .stamp span:not([dir]){font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}\n.hero h1 span{box-shadow:none!important;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:.1em;text-underline-offset:.2em;text-decoration-skip-ink:none}\n.qdoc{font-size:11px;line-height:1.45}.qdoc td{padding:4px 8px}.qdoc h2{margin:16px 0 6px}.qdoc .stamp{right:auto!important;left:56px;bottom:52px}\n</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap">', 1)
+    for k, dv in DEFAULTS.items():
+        if CFG[k] != dv: s = s.replace(dv, CFG[k])
+    d = ROOT if lang == "en" else os.path.join(ROOT, lang)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, page), "w", encoding="utf-8").write(s)
 
 def build(lang, page):
     s = open(os.path.join(ROOT, "src", page), encoding="utf-8").read()
-    if lang != "fr": s = re.sub(r"<!--redir-->.*?<!--/redir-->\n?", "", s, flags=re.S)
+    if lang != "en": s = re.sub(r"<!--redir-->.*?<!--/redir-->\n?", "", s, flags=re.S)
     if lang != "en":
         t = json.load(open(os.path.join(ROOT, "i18n", lang + ".json"), encoding="utf-8"))
         s = tr_text(s, t["text"])
@@ -105,7 +109,7 @@ def build_text(lang, page):
 </head>
 <body>
 <div class="page">
-  <div class="top"><a href="./">{textpages.BACK[lang]}</a><!--LANGMENU--></div>
+  <div class="top"><a class="back" href="./">{textpages.BACK[lang]}</a><!--LANGMENU--></div>
   <h1>{d["h1"]}</h1>
   <p class="intro">{d["intro"]}</p>
 {textpages.body(d["sections"])}
@@ -119,22 +123,18 @@ def build_text(lang, page):
 for lang in LANGS:
     for page in FULL: build(lang, page)
 for page in SMALL:
-    for lang in ("fr", "en"): build_text(lang, page)
-# anciennes adresses /fr/... : redirection vers la racine
-os.makedirs(os.path.join(ROOT, "fr"), exist_ok=True)
-for page in FULL:
-    tgt = "../" + ("" if page == "index.html" else page)
-    open(os.path.join(ROOT, "fr", page), "w", encoding="utf-8").write(f'<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8"><title>334 Services</title><meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{"" if page == "index.html" else page}"><meta http-equiv="refresh" content="0; url={tgt}"></head><body><p><a href="{tgt}">334 Services</a></p></body></html>\n')
+    for lang in LANGS: build_text(lang, page)
 # sitemap
 out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-for page in FULL + ("support.html", "privacy.html"):
+for page in FULL + SMALL:
     for l in langs_of(page):
         out.append(f"  <url><loc>{url(l, page)}</loc><lastmod>2026-12-21</lastmod>")
         for l2 in langs_of(page): out.append(f'    <xhtml:link rel="alternate" hreflang="{l2}" href="{url(l2, page)}"/>')
-        out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url("fr", page)}"/>')
+        out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url("en", page)}"/>')
         out.append("  </url>")
 out.append("</urlset>")
-open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(out) + "\n")
+open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(out).replace(DEFAULTS["base"], BASE) + "\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
 skip = {"334 Services", "EN", "English", "Français", "Español", "SL", "Soufiane Lachguer", "Soufiane LACHGUER", "Python", "SQL", "Scala", "LightGBM", "LLM/RAG", "Power BI", "n8n", "LLM", "RAG", "Random Forest", "LSTM", "ARIMA", "334service@gmail.com", "LinkedIn", "ERP", "CRM", "Data & AI", "334 Services · Soufiane Lachguer", "334service@gmail.com · soufianelachguer.github.io/334services", "NDA", "Budget", "Format", "Service", "Client", "Date:", "Email", "Sector", "Phone", "City", "Country", "Company", "Size", "History", "Forward deployed engineering", "Forward Deployed Engineer", "Forecast", "0 °C"}
 left = sorted(m for m in missing if m not in skip)
 print("Untranslated:", left if left else "none")

@@ -1,43 +1,42 @@
-"""Pages de texte (support, mentions légales, confidentialité) : FR et EN, écrites à la main."""
+"""Pages de texte (support, confidentialité) : EN, FR, ES et AR, écrites à la main."""
 MAIL = '<a href="mailto:334service@gmail.com">334service@gmail.com</a>'
 CAL = '<a href="https://cal.com/services-334-6i5db9/proposal-call">cal.com/services-334-6i5db9</a>'
-TODO = {"fr": '<mark class="todo">À COMPLÉTER</mark>', "en": '<mark class="todo">TO COMPLETE</mark>'}
-BACK = {"fr": "Retour à 334 Services", "en": "Back to 334 Services"}
+LI = 'https://www.linkedin.com/company/334-services/'
+BACK = {"fr": "Retour à 334 Services", "en": "Back to 334 Services", "es": "Volver a 334 Services", "ar": "العودة إلى 334 Services"}
 PAGES = {
 "support.html": {
  "robots": "index,follow",
  "en": {"title": "Support", "desc": "How to reach 334 Services, what to expect, and what the Run plan covers.", "h1": "Support", "intro": "How to reach me, and what to expect.",
   "sections": [
-   ("How to reach me", [("ul", [f"Email: {MAIL}", f"A call: choose 15, 30 or 60 minutes at {CAL}", '<a href="https://www.linkedin.com/company/334-services/">LinkedIn company page</a>'])]),
+   ("How to reach me", [("ul", [f"Email: {MAIL}", f"A call: choose 15, 30 or 60 minutes at {CAL}", f'<a href="{LI}">LinkedIn company page</a>'])]),
    ("Quotes", ["Every quote request receives a detailed quote within 48 hours."]),
    ("What the Run plan covers", ["Retraining, accuracy tracking, alert tuning and support as your data changes. From €190/month, no minimum term, cancel any month."]),
    ("What is not covered", ["New features and new data sources are quoted separately before any work starts."]),
+   ("Time zone", ["Booking times are shown in your own time zone. My reference time zone is Europe/Paris."]),
   ]},
  "fr": {"title": "Support", "desc": "Comment joindre 334 Services, à quoi vous attendre et ce que couvre le suivi.", "h1": "Support", "intro": "Comment me joindre, et à quoi vous attendre.",
   "sections": [
-   ("Comment me joindre", [("ul", [f"E-mail : {MAIL}", f"Un appel : choisissez 15, 30 ou 60 minutes sur {CAL}", '<a href="https://www.linkedin.com/company/334-services/">Page LinkedIn de l\'entreprise</a>'])]),
+   ("Comment me joindre", [("ul", [f"E-mail : {MAIL}", f"Un appel : choisissez 15, 30 ou 60 minutes sur {CAL}", f'<a href="{LI}">Page LinkedIn de l\'entreprise</a>'])]),
    ("Devis", ["Chaque demande de devis reçoit un devis détaillé sous 48 heures."]),
    ("Ce que couvre le suivi (Run)", ["Réentraînement, suivi de la précision, réglage des alertes et support à mesure que vos données évoluent. À partir de 190 €/mois, sans engagement, résiliable chaque mois."]),
    ("Ce qui n'est pas couvert", ["Les nouvelles fonctionnalités et les nouvelles sources de données font l'objet d'un devis séparé avant tout travail."]),
+   ("Fuseau horaire", ["Les créneaux de rendez-vous s'affichent dans votre fuseau horaire. Mon fuseau de référence est Europe/Paris."]),
   ]},
-},
-"legal.html": {
- "robots": "noindex,follow",
- "en": {"title": "Legal notice", "desc": "Legal notice of the 334 Services website.", "h1": "Legal notice", "intro": "Information about the publisher and host of this site.",
+ "es": {"title": "Soporte", "desc": "Cómo contactar con 334 Services, qué esperar y qué cubre el seguimiento.", "h1": "Soporte", "intro": "Cómo contactarme y qué esperar.",
   "sections": [
-   ("Publisher", ["334 Services, run by Soufiane Lachguer. Publication director: Soufiane Lachguer.", f"Contact: {MAIL}"]),
-   ("Business details", [("dl", [("Legal form", TODO["en"]), ("SIRET", TODO["en"]), ("Registered address", TODO["en"]), ("VAT number", TODO["en"])])]),
-   ("Hosting", ["GitHub Pages, operated by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA."]),
-   ("Intellectual property", ["The texts, design, logo and demo of this site belong to 334 Services. Any reproduction without permission is prohibited."]),
-   ("Personal data", ['See the <a href="privacy.html">privacy page</a>.']),
+   ("Cómo contactarme", [("ul", [f"Correo: {MAIL}", f"Una llamada: elija 15, 30 o 60 minutos en {CAL}", f'<a href="{LI}">Página de LinkedIn de la empresa</a>'])]),
+   ("Presupuestos", ["Cada solicitud de presupuesto recibe un presupuesto detallado en 48 horas."]),
+   ("Qué cubre el seguimiento (Run)", ["Reentrenamiento, seguimiento de la precisión, ajuste de alertas y soporte a medida que cambian sus datos. Desde 190 €/mes, sin permanencia, cancelable cada mes."]),
+   ("Qué no está cubierto", ["Las nuevas funcionalidades y las nuevas fuentes de datos se presupuestan aparte antes de empezar cualquier trabajo."]),
+   ("Zona horaria", ["Los horarios de reserva se muestran en su zona horaria. Mi zona horaria de referencia es Europe/Paris."]),
   ]},
- "fr": {"title": "Mentions légales", "desc": "Mentions légales du site 334 Services.", "h1": "Mentions légales", "intro": "Informations sur l'éditeur et l'hébergeur de ce site.",
+ "ar": {"title": "الدعم", "desc": "كيف تتواصل مع 334 Services، وماذا تتوقع، وما الذي تغطيه خدمة المتابعة.", "h1": "الدعم", "intro": "كيف تتواصل معي، وماذا تتوقع.",
   "sections": [
-   ("Éditeur", ["334 Services, exploité par Soufiane Lachguer. Directeur de la publication : Soufiane Lachguer.", f"Contact : {MAIL}"]),
-   ("Informations sur l'entreprise", [("dl", [("Forme juridique", TODO["fr"]), ("SIRET", TODO["fr"]), ("Adresse", TODO["fr"]), ("N° de TVA", TODO["fr"])])]),
-   ("Hébergement", ["GitHub Pages, exploité par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis."]),
-   ("Propriété intellectuelle", ["Les textes, le design, le logo et la démo de ce site appartiennent à 334 Services. Toute reproduction sans autorisation est interdite."]),
-   ("Données personnelles", ['Voir la page <a href="privacy.html">confidentialité</a>.']),
+   ("كيف تتواصل معي", [("ul", [f"البريد الإلكتروني: {MAIL}", f"مكالمة: اختر 15 أو 30 أو 60 دقيقة عبر {CAL}", f'<a href="{LI}">صفحة الشركة على LinkedIn</a>'])]),
+   ("عروض الأسعار", ["يصلك عرض سعر مفصل خلال 48 ساعة من كل طلب."]),
+   ("ما الذي تغطيه المتابعة (Run)", ["إعادة التدريب، ومتابعة الدقة، وضبط التنبيهات، والدعم مع تطور بياناتك. ابتداءً من 190 € شهريًا، دون حد أدنى للمدة، ويمكن الإلغاء في أي شهر."]),
+   ("ما لا تشمله", ["تُسعَّر الميزات الجديدة ومصادر البيانات الجديدة بشكل منفصل قبل بدء أي عمل."]),
+   ("المنطقة الزمنية", ["تظهر مواعيد الحجز بحسب منطقتك الزمنية. منطقتي الزمنية المرجعية هي Europe/Paris."]),
   ]},
 },
 "privacy.html": {
@@ -61,6 +60,26 @@ PAGES = {
    ("Polices", ["Le site charge ses polices depuis Google Fonts : votre navigateur contacte donc les serveurs de Google à l'ouverture d'une page."]),
    ("Cookies et stockage", ["Ce site ne dépose aucun cookie. Il mémorise votre choix de langue dans votre navigateur (stockage local)."]),
    ("Vos droits", ["Vous pouvez demander à tout moment l'accès, la rectification ou la suppression de vos données en écrivant à l'adresse ci-dessus. Vous pouvez aussi saisir la CNIL (cnil.fr)."]),
+  ]},
+ "es": {"title": "Privacidad", "desc": "Qué datos recoge este sitio, para qué y cuáles son sus derechos.", "h1": "Privacidad", "intro": "Lo que este sitio recoge y lo que no.",
+  "sections": [
+   ("Responsable", [f"Soufiane Lachguer, para 334 Services. Contacto: {MAIL}"]),
+   ("Formularios", ["Los formularios de presupuesto y de contacto funcionan dentro de su navegador. No se envía nada hasta que usted mismo envía el correo, y este solo contiene lo que usted ha escrito. Lo uso para responder a su solicitud y lo elimino si me lo pide."]),
+   ("Medición de audiencia", ["El sitio usa GoatCounter, que no instala cookies ni guarda ningún identificador personal. Cuenta visitas, páginas, sitios de origen, países y clics en los botones principales."]),
+   ("Reserva de llamadas", ["Las llamadas se reservan en Cal.com, que recoge el nombre y el correo que usted introduce allí, según su propia política de privacidad."]),
+   ("Tipografías", ["El sitio carga sus tipografías desde Google Fonts, por lo que su navegador contacta con los servidores de Google al abrir una página."]),
+   ("Cookies y almacenamiento", ["Este sitio no instala cookies. Recuerda su elección de idioma en su navegador (almacenamiento local)."]),
+   ("Sus derechos", ["Puede solicitar en cualquier momento el acceso, la rectificación o la supresión de sus datos escribiendo a la dirección indicada arriba. También puede presentar una reclamación ante la CNIL (cnil.fr)."]),
+  ]},
+ "ar": {"title": "الخصوصية", "desc": "ما البيانات التي يجمعها هذا الموقع، ولماذا، وما حقوقك.", "h1": "الخصوصية", "intro": "ما يجمعه هذا الموقع وما لا يجمعه.",
+  "sections": [
+   ("الجهة المسؤولة", [f"سفيان لشكر، لصالح 334 Services. للتواصل: {MAIL}"]),
+   ("النماذج", ["تعمل نماذج طلب السعر والتواصل داخل متصفحك. لا يُرسَل أي شيء قبل أن ترسل الرسالة بنفسك، ولا تحتوي إلا على ما كتبته. أستخدمها للرد على طلبك، وأحذفها إذا طلبت ذلك."]),
+   ("قياس الزيارات", ["يستخدم الموقع أداة GoatCounter التي لا تضع ملفات تعريف الارتباط ولا تحفظ أي معرّف شخصي. وهي تحصي الزيارات والصفحات والمواقع المُحيلة والدول والنقرات على الأزرار الرئيسية."]),
+   ("حجز المكالمات", ["تُحجز المكالمات عبر Cal.com الذي يجمع الاسم والبريد الإلكتروني اللذين تدخلهما هناك وفق سياسة الخصوصية الخاصة به."]),
+   ("الخطوط", ["يحمّل الموقع خطوطه من Google Fonts، لذلك يتصل متصفحك بخوادم Google عند فتح أي صفحة."]),
+   ("ملفات تعريف الارتباط والتخزين", ["لا يضع هذا الموقع أي ملفات تعريف ارتباط. ويحفظ اختيارك للغة في متصفحك (التخزين المحلي)."]),
+   ("حقوقك", ["يمكنك في أي وقت طلب الاطلاع على بياناتك أو تصحيحها أو حذفها بالكتابة إلى العنوان أعلاه. ويمكنك أيضًا تقديم شكوى إلى الهيئة الفرنسية CNIL (cnil.fr)."]),
   ]},
 },
 }
@@ -86,7 +105,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1.25rem}dt{font
 .lang ul{position:absolute;inset-inline-end:0;top:calc(100% + .4rem);background:#fff;border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px rgba(23,42,57,.18);padding:.35rem;min-width:10rem;z-index:40;list-style:none}
 .lang li{margin:0}.lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
 .lang li a:hover{background:var(--paper)}
-@media (pointer:coarse),(max-width:40rem){.lang summary{min-height:44px}}"""
+@media (pointer:coarse),(max-width:40rem){.lang summary,.lang a{min-height:44px}.back,nav a,footer a,.brand,.top>a{display:inline-flex;align-items:center;min-height:44px}}"""
 def body(sections):
     out = []
     for h, items in sections:

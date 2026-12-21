@@ -84,13 +84,13 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 .lang ul{position:absolute;inset-inline-end:0;top:calc(100% + .4rem);background:#fff;border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px rgba(23,42,57,.18);padding:.35rem;min-width:10rem;z-index:40;list-style:none}
 .lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
 .lang li a:hover{background:var(--paper)}
-@media (pointer:coarse),(max-width:40rem){.lang summary{min-height:44px}.pills button{min-height:44px}input[type=range]{height:44px}select{min-height:44px}.btn,.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+@media (pointer:coarse),(max-width:40rem){.lang summary,.lang a{min-height:44px}.back,nav a,footer a,.brand,.top>a{display:inline-flex;align-items:center;min-height:44px}.pills button{min-height:44px}input[type=range]{height:44px}select{min-height:44px}.btn,.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="page">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a href="index.html">Back to 334 Services</a><!--LANGMENU--></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a class="back" href="index.html">Back to 334 Services</a><!--LANGMENU--></div>
   <h1>Request a quote</h1>
   <p class="intro">Only the starred fields are required: about one minute. You get a PDF summary of your request and an email ready to send, and I reply with a detailed quote within 48 hours. Nothing leaves your browser until you send it.</p>
 
@@ -99,9 +99,10 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
       <legend>You and your company</legend>
       <div class="grid">
         <div><label for="name">Full name <i>*</i></label><input id="name" autocomplete="name" required></div>
-        <div><label for="email">Work email <i>*</i></label><input id="email" type="email" autocomplete="email" required></div>
+        <div><label for="email">Work email <i>*</i></label><input id="email" type="email" inputmode="email" autocapitalize="none" autocomplete="email" required></div>
         <div><label for="company">Company name <i>*</i></label><input id="company" autocomplete="organization" required></div>
-        <div><label for="country">Country</label><input id="country" autocomplete="country-name"></div>
+        <div><label for="country">Country</label><select id="country" autocomplete="country-name"><option value="">Choose</option><option value="FR">France</option><option value="ES">Spain</option><option value="BE">Belgium</option><option value="LU">Luxembourg</option><option value="CH">Switzerland</option><option value="GB">United Kingdom</option><option value="DK">Denmark</option><option value="NO">Norway</option><option value="SE">Sweden</option><option value="FI">Finland</option><option value="SA">Saudi Arabia</option><option value="QA">Qatar</option><option value="AE">United Arab Emirates</option><option value="BH">Bahrain</option><option value="JO">Jordan</option><option value="US">United States</option><option value="CA">Canada</option><option value="XX">Other country</option></select></div>
+        <div><label for="rlang">Preferred reply language</label><select id="rlang"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="ar">العربية</option></select></div>
       </div>
     </fieldset>
 
@@ -132,7 +133,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
         <legend>About you</legend>
         <div class="grid">
           <div><label for="role">Job title</label><input id="role" autocomplete="organization-title"></div>
-          <div><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel"></div>
+          <div><label for="phone">Phone</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+33 6 12 34 56 78"></div>
           <div><label for="sector">Sector</label><select id="sector"><option value="">Choose</option><option>Retail and e-commerce</option><option>Transport and logistics</option><option>Industry and manufacturing</option><option>Energy and utilities</option><option>Finance and insurance</option><option>Health</option><option>Public sector</option><option>Services and consulting</option><option>Other</option></select></div>
           <div><label for="city">City</label><input id="city" autocomplete="address-level2"></div>
           <div class="full"><label for="size">Company size</label><select id="size"><option value="">Choose</option><option>1-10 employees</option><option>11-50 employees</option><option>51-250 employees</option><option>251-1,000 employees</option><option>More than 1,000 employees</option></select></div>
@@ -219,6 +220,8 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
       <tr><td>Email</td><td id="d-email"></td></tr>
       <tr><td>Phone</td><td id="d-phone"></td></tr>
       <tr><td>Location</td><td id="d-loc"></td></tr>
+      <tr><td>Time zone</td><td id="d-tz"></td></tr>
+      <tr><td>Reply language</td><td id="d-rl"></td></tr>
       <tr><td>Sector</td><td id="d-sector"></td></tr>
       <tr><td>Size</td><td id="d-size"></td></tr>
     </table></div></div>
@@ -263,6 +266,21 @@ const price = k => document.querySelector(`#tx [data-p="${k}"]`).textContent.tri
 const MAIL = "334service@gmail.com";
 const form = $("q");
 
+// pays visés : indicatif téléphonique, fuseau horaire détecté, langue de réponse
+const DIAL = {FR: "+33", ES: "+34", BE: "+32", LU: "+352", CH: "+41", GB: "+44", DK: "+45", NO: "+47", SE: "+46", FI: "+358", SA: "+966", QA: "+974", AE: "+971", BH: "+973", JO: "+962", US: "+1", CA: "+1"};
+const TZC = {"Europe/Paris": "FR", "Europe/Madrid": "ES", "Atlantic/Canary": "ES", "Europe/Brussels": "BE", "Europe/Luxembourg": "LU", "Europe/Zurich": "CH", "Europe/London": "GB", "Europe/Copenhagen": "DK", "Europe/Oslo": "NO", "Europe/Stockholm": "SE", "Europe/Helsinki": "FI", "Asia/Riyadh": "SA", "Asia/Qatar": "QA", "Asia/Dubai": "AE", "Asia/Bahrain": "BH", "Asia/Amman": "JO", "America/Toronto": "CA", "America/Vancouver": "CA", "America/Montreal": "CA", "America/Edmonton": "CA", "America/New_York": "US", "America/Chicago": "US", "America/Denver": "US", "America/Los_Angeles": "US"};
+let TZ = "", TZOFF = "";
+try { TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; TZOFF = new Intl.DateTimeFormat("en", {timeZoneName: "shortOffset"}).formatToParts(new Date()).find(x => x.type === "timeZoneName").value; } catch (e) {}
+let lastDial = "";
+function setDial() {
+  const d = DIAL[$("country").value] || "", ph = $("phone");
+  if (!ph.value.trim() || ph.value.trim() === lastDial) ph.value = d ? d + " " : "";
+  lastDial = d;
+}
+$("country").addEventListener("change", setDial);
+if (TZC[TZ]) { $("country").value = TZC[TZ]; setDial(); }
+const pl = document.documentElement.lang; if ($("rlang").querySelector(`option[value="${pl}"]`)) $("rlang").value = pl;
+
 // service présélectionné depuis le lien (?s=...)
 const pre = new URLSearchParams(location.search);
 if (pre.get("s")) { const s = pre.get("s"); if ($("service").querySelector(`option[value="${s}"]`)) $("service").value = s; else if ($("format").querySelector(`option[value="${s}"]`)) $("format").value = s; }
@@ -295,6 +313,8 @@ form.addEventListener("submit", async e => {
   $("d-ref").textContent = ref; $("d-date").textContent = date; $("d-stamp").textContent = now.toLocaleDateString("en-GB");
   ["company", "name", "role", "email", "phone", "sector", "size", "service", "format", "start", "mode", "budget", "problem", "goal", "history", "users", "tools"].forEach(k => show(k, txt(k)));
   show("loc", [txt("city"), txt("country")].filter(Boolean).join(", "));
+  show("tz", TZ ? TZ + (TZOFF ? " (" + TZOFF + ")" : "") : "");
+  show("rl", txt("rlang"));
   show("nda", $("nda").checked ? t("yes") : t("no"));
   show("sources", [...$("sources").querySelectorAll(":checked")].map(c => c.parentNode.textContent.trim()).join(", "));
   $("d-price").textContent = indicative();
