@@ -85,6 +85,10 @@ def build(lang, page):
         for en, x in t["js"].items(): s = s.replace(en, x)
         if page == "forecast.html":
             s = re.sub(r'const LOC = "en-GB";\nconst TX = \{.*?\n\};\n', lambda _: t["demo"], s, flags=re.S)
+    if page == "index.html":
+        qa = re.findall(r'<details class="faq"><summary>(.*?)</summary><p>(.*?)</p></details>', s, re.S)
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in qa]}
+        s = s.replace("<!--FAQLD-->", '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>")
     finish(s, lang, page, None)
 
 GC = '<script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'

@@ -121,6 +121,11 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
             <option value="powerbi">Informes Power BI</option>
             <option value="data">Ingeniería de datos</option>
             <option value="apps">Aplicaciones de negocio y automatización</option>
+            <option value="software">Software a medida</option>
+            <option value="responder">Respondedor de IA especializado</option>
+            <option value="automation">Automatización con IA e informes</option>
+            <option value="site">Web animada con chatbot</option>
+            <option value="seo">SEO y respuestas de IA</option>
             <option value="web">Sitios web y SEO</option>
           </select></div>
         <div class="full"><label for="format">Formato preferido</label>
@@ -294,7 +299,7 @@ function indicative() {
   const f = $("format").value, s = $("service").value;
   if (f) return price(f === "pilot" ? "pilot" : f);
   if (s === "fde") return price("fde");
-  if (["powerbi", "data", "apps", "web"].includes(s)) return price("quickwin");
+  if (["powerbi", "data", "apps", "web", "software", "automation", "site", "seo", "responder"].includes(s)) return price("quickwin");
   if (["forecast", "warning", "whatif", "assistant"].includes(s)) return price("pilot");
   return price("quote");
 }
