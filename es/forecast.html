@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo: previsión, alertas y simulación | 334 Services</title>
 <meta name="description" content="Pruebe un modelo de previsión en su navegador: las próximas 4 semanas con su margen de error, el porqué de cada variación, las anomalías y un simulador de escenarios.">
-<link rel="alternate" hreflang="en" href="https://soufianelachguer.github.io/334services/forecast.html"><link rel="alternate" hreflang="fr" href="https://soufianelachguer.github.io/334services/fr/forecast.html"><link rel="alternate" hreflang="es" href="https://soufianelachguer.github.io/334services/es/forecast.html"><link rel="alternate" hreflang="ar" href="https://soufianelachguer.github.io/334services/ar/forecast.html"><link rel="alternate" hreflang="x-default" href="https://soufianelachguer.github.io/334services/forecast.html">
+<link rel="alternate" hreflang="fr" href="https://soufianelachguer.github.io/334services/forecast.html"><link rel="alternate" hreflang="en" href="https://soufianelachguer.github.io/334services/en/forecast.html"><link rel="alternate" hreflang="es" href="https://soufianelachguer.github.io/334services/es/forecast.html"><link rel="alternate" hreflang="ar" href="https://soufianelachguer.github.io/334services/ar/forecast.html"><link rel="alternate" hreflang="x-default" href="https://soufianelachguer.github.io/334services/forecast.html">
 <link rel="canonical" href="https://soufianelachguer.github.io/334services/es/forecast.html">
+<meta property="og:url" content="https://soufianelachguer.github.io/334services/es/forecast.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="334 Services">
 <meta property="og:title" content="Demo: previsión, alertas y simulación | 334 Services">
 <meta property="og:description" content="Pruebe un modelo de previsión en su navegador: las próximas 4 semanas con su margen de error, el porqué de cada variación, las anomalías y un simulador de escenarios.">
-<meta property="og:url" content="https://soufianelachguer.github.io/334services/es/forecast.html">
 <meta property="og:image" content="https://soufianelachguer.github.io/334services/og.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
-:root{--navy:#172a39;--paper:#e9e4e0;--coral:#fc563c;--soft:#f7f5f3;--mute:#4c585d;--line:rgba(23,42,57,.14)}
+:root{--navy:#172a39;--paper:#e9e4e0;--coral:#fc563c;--soft:#f7f5f3;--mute:#3d494e;--line:rgba(23,42,57,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--navy);font:400 1rem/1.6 "Instrument Sans",system-ui,sans-serif;padding:1.5rem}
 a{color:var(--navy);font-weight:600}
@@ -53,13 +53,17 @@ ul{list-style:none}
 .lang ul{position:absolute;inset-inline-end:0;top:calc(100% + .4rem);background:#fff;border:1px solid var(--line);border-radius:.6rem;box-shadow:0 14px 30px rgba(23,42,57,.18);padding:.35rem;min-width:10rem;z-index:40;list-style:none}
 .lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
 .lang li a:hover{background:var(--paper)}
+.how{padding-inline-start:1.2rem}.how li{margin:.5rem 0}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:.5rem;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--coral);border-color:var(--coral);color:var(--navy)}
+@media (pointer:coarse),(max-width:40rem){.lang summary{min-height:44px}.pills button{min-height:44px}input[type=range]{height:44px}select{min-height:44px}.btn,.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="page">
   <header>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a href="./">Volver a 334 Services</a><details class="lang"><summary aria-label="Idioma: español"><img src="../flags/es.svg" alt="" width="22" height="15"> ES</summary><ul><li><a href="../forecast.html" hreflang="en" lang="en"><img src="../flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="../fr/forecast.html" hreflang="fr" lang="fr"><img src="../flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="../es/forecast.html" hreflang="es" lang="es"><img src="../flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="../ar/forecast.html" hreflang="ar" lang="ar"><img src="../flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a href="./">Volver a 334 Services</a><details class="lang"><summary aria-label="Idioma: Español"><img src="../flags/es.svg" alt="" width="22" height="15"> ES</summary><ul><li><a href="../forecast.html" hreflang="fr" lang="fr"><img src="../flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="../en/forecast.html" hreflang="en" lang="en"><img src="../flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="forecast.html" hreflang="es" lang="es"><img src="../flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="../ar/forecast.html" hreflang="ar" lang="ar"><img src="../flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details></div>
     <h1>Prever, alertar, simular</h1>
     <p>Una cadena ficticia de panaderías quiere saber cuántos pedidos preparar en las próximas cuatro semanas. Esta demo entrena un modelo de previsión real en su navegador con dos años de pedidos diarios <strong>simulados</strong>  y muestra lo que entrego a mis clientes: una previsión con su margen de error, una alerta sobre los días anómalos y un simulador de escenarios. Ningún dato sale de su navegador.</p>
   </header>
@@ -99,6 +103,21 @@ ul{list-style:none}
     <h2>3. Alertas: días anómalos</h2>
     <p class="note">Días en que los pedidos se alejaron claramente de lo que preveía el modelo (más de 3,5 veces el error habitual). En un proyecto real, cada alerta llega a la persona adecuada con su causa probable.</p>
     <ul class="alerts" id="alerts"></ul>
+  </section>
+
+  <section class="box" id="try">
+    <h2>¿Le gustaría verlo con sus propios datos?</h2>
+    <p>Puedo aplicar las mismas previsiones, alertas y simulaciones a sus cifras reales, en Excel, un ERP o una base de datos. Empiece con un diagnóstico de 2 días, descontado del piloto si continúa.</p>
+    <p style="margin-top:1rem"><a class="btn" href="quote.html?s=diagnostic" data-goatcounter-click="demo-try-my-data">Probarlo con mis datos</a></p>
+  </section>
+
+  <section class="box">
+    <h2>Cómo leer las cifras</h2>
+    <ul class="how">
+      <li><strong>Los pedidos previstos en las próximas 4 semanas</strong> es un total: todos los pedidos esperados en los próximos 28 días. Se actualiza al mover los controles de clima o promociones.</li>
+      <li><strong>La línea de escenario bajo los controles</strong> repite ese mismo total, junto con la diferencia respecto a la base (clima normal, sin promociones).</li>
+      <li><strong>El error medio diario</strong> no es un total: es la diferencia habitual, por día, entre la previsión y la realidad en las últimas 8 semanas, que el modelo no había visto.</li>
+    </ul>
   </section>
 
   <p class="note">Cómo funciona: una regresión lineal sobre efectos de calendario (día, estación), temperatura, festivos y promociones, entrenada con 22 meses y probada en las 8 últimas semanas, que nunca vio. Como los datos son simulados, estas cifras describen la demo, no un resultado de cliente. En proyectos reales comparo varios modelos (gradient boosting, ARIMA, LSTM) y me quedo con el más preciso para sus datos. <a href="index.html#contact">Hablar de sus datos</a></p>
@@ -240,6 +259,6 @@ $("alerts").innerHTML = anomalies.slice(-6).reverse().map(a => {
 }).join("") || "<li>" + TX.none + "</li>";
 update();
 </script>
-<script>document.querySelectorAll(".lang a").forEach(a=>a.addEventListener("click",()=>{try{localStorage.setItem("334lang",a.getAttribute("hreflang"))}catch(e){}}))</script>
+<script>(function(){var m=document.querySelector(".lang");if(!m)return;document.querySelectorAll(".lang a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("334lang",a.getAttribute("hreflang"))}catch(e){}})});function c(){m.removeAttribute("open")}document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.open){c();m.querySelector("summary").focus()}});document.addEventListener("click",function(e){if(m.open&&!m.contains(e.target))c()});addEventListener("scroll",function(){if(m.open)c()},{passive:true})})();</script>
 </body>
 </html>
