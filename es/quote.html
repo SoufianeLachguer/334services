@@ -87,6 +87,8 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 .lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
 .lang li a:hover{background:var(--paper)}
 @media (pointer:coarse),(max-width:40rem){.lang summary,.lang a{min-height:44px}.back,nav a,footer a,.brand,.top>a{display:inline-flex;align-items:center;min-height:44px}.pills button{min-height:44px}input[type=range]{height:44px}select{min-height:44px}.btn,.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -164,7 +166,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
           <div class="full"><label for="goal">¿Qué resultado haría que el proyecto fuera un éxito?</label><input id="goal"></div>
         <div><label for="start">Inicio deseado</label><select id="start"><option value="">Elegir</option><option>Lo antes posible</option><option>En el próximo mes</option><option>En 1 a 3 meses</option><option>Más adelante</option></select></div>
         <div><label for="mode">Modalidad de trabajo</label><select id="mode"><option value="">Elegir</option><option>En remoto</option><option>Híbrido</option><option>Presencial</option></select></div>
-        <div class="full"><label for="budget">Rango de presupuesto</label><select id="budget"><option value="">Aún sin definir</option><option>Menos de 3.000 €</option><option>De 3.000 a 8.000 €</option><option>De 8.000 a 20.000 €</option><option>Más de 20.000 €</option></select></div>
+        <div class="full"><label for="budget">Rango de presupuesto (sin IVA)</label><select id="budget"><option value="">Aún sin definir</option><option>Menos de 3.000 €</option><option>De 3.000 a 8.000 €</option><option>De 8.000 a 20.000 €</option><option>Más de 20.000 €</option></select></div>
         </div>
       </fieldset>
     </details>
@@ -193,6 +195,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
     <span data-t="subject">Solicitud de presupuesto</span>
     <span data-t="mailbody">Hola, le envío mi solicitud de presupuesto.</span>
     <span data-t="copied">Copiado. Péguelo en un correo a 334service@gmail.com.</span>
+    <span data-t="vat">sin IVA</span>
     <span data-t="none">Sin especificar</span>
     <span data-t="yes">Sí</span>
     <span data-t="no">No</span>
@@ -262,7 +265,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 <script>
 const $ = id => document.getElementById(id);
 const t = k => document.querySelector(`#tx [data-t="${k}"]`).textContent.trim();
-const price = k => document.querySelector(`#tx [data-p="${k}"]`).textContent.trim();
+const price = k => { const v = document.querySelector(`#tx [data-p="${k}"]`).textContent.trim(); return v.includes("€") ? v + " " + t("vat") : v; };
 const MAIL = "334service@gmail.com";
 const form = $("q");
 

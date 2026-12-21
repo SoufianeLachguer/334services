@@ -87,6 +87,8 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 .lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
 .lang li a:hover{background:var(--paper)}
 @media (pointer:coarse),(max-width:40rem){.lang summary,.lang a{min-height:44px}.back,nav a,footer a,.brand,.top>a{display:inline-flex;align-items:center;min-height:44px}.pills button{min-height:44px}input[type=range]{height:44px}select{min-height:44px}.btn,.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc strong,.qdoc b,.qdoc .stamp span:not([dir]){font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}
 .hero h1 span{box-shadow:none!important;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:.1em;text-underline-offset:.2em;text-decoration-skip-ink:none}
 .qdoc{font-size:11px;line-height:1.45}.qdoc td{padding:4px 8px}.qdoc h2{margin:16px 0 6px}.qdoc .stamp{right:auto!important;left:56px;bottom:52px}
@@ -168,7 +170,7 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc stro
           <div class="full"><label for="goal">ما النتيجة التي تجعل المشروع ناجحًا في نظرك؟</label><input id="goal"></div>
         <div><label for="start">موعد البدء المطلوب</label><select id="start"><option value="">اختر</option><option>في أقرب وقت</option><option>خلال شهر</option><option>خلال 1 إلى 3 أشهر</option><option>لاحقًا</option></select></div>
         <div><label for="mode">طريقة العمل</label><select id="mode"><option value="">اختر</option><option>عن بُعد</option><option>هجين</option><option>حضوريًا</option></select></div>
-        <div class="full"><label for="budget">نطاق الميزانية</label><select id="budget"><option value="">لم تُحدد بعد</option><option>أقل من 3,000 €</option><option>من 3,000 إلى 8,000 €</option><option>من 8,000 إلى 20,000 €</option><option>أكثر من 20,000 €</option></select></div>
+        <div class="full"><label for="budget">نطاق الميزانية (دون ضريبة القيمة المضافة)</label><select id="budget"><option value="">لم تُحدد بعد</option><option>أقل من 3,000 €</option><option>من 3,000 إلى 8,000 €</option><option>من 8,000 إلى 20,000 €</option><option>أكثر من 20,000 €</option></select></div>
         </div>
       </fieldset>
     </details>
@@ -197,6 +199,7 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc stro
     <span data-t="subject">طلب عرض سعر</span>
     <span data-t="mailbody">مرحبًا، هذا طلب عرض السعر الخاص بي.</span>
     <span data-t="copied">تم النسخ. الصقه في رسالة إلى 334service@gmail.com.</span>
+    <span data-t="vat">دون ضريبة القيمة المضافة</span>
     <span data-t="none">غير محدد</span>
     <span data-t="yes">نعم</span>
     <span data-t="no">لا</span>
@@ -266,7 +269,7 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc stro
 <script>
 const $ = id => document.getElementById(id);
 const t = k => document.querySelector(`#tx [data-t="${k}"]`).textContent.trim();
-const price = k => document.querySelector(`#tx [data-p="${k}"]`).textContent.trim();
+const price = k => { const v = document.querySelector(`#tx [data-p="${k}"]`).textContent.trim(); return v.includes("€") ? v + " " + t("vat") : v; };
 const MAIL = "334service@gmail.com";
 const form = $("q");
 

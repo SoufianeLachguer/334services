@@ -87,6 +87,8 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 .lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
 .lang li a:hover{background:var(--paper)}
 @media (pointer:coarse),(max-width:40rem){.lang summary,.lang a{min-height:44px}.back,nav a,footer a,.brand,.top>a{display:inline-flex;align-items:center;min-height:44px}.pills button{min-height:44px}input[type=range]{height:44px}select{min-height:44px}.btn,.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -164,7 +166,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
           <div class="full"><label for="goal">Quel résultat ferait de ce projet une réussite ?</label><input id="goal"></div>
         <div><label for="start">Démarrage souhaité</label><select id="start"><option value="">Choisir</option><option>Dès que possible</option><option>D'ici un mois</option><option>Dans 1 à 3 mois</option><option>Plus tard</option></select></div>
         <div><label for="mode">Mode de travail</label><select id="mode"><option value="">Choisir</option><option>À distance</option><option>Hybride</option><option>Sur site</option></select></div>
-        <div class="full"><label for="budget">Fourchette de budget</label><select id="budget"><option value="">Pas encore défini</option><option>Moins de 3 000 €</option><option>De 3 000 à 8 000 €</option><option>De 8 000 à 20 000 €</option><option>Plus de 20 000 €</option></select></div>
+        <div class="full"><label for="budget">Fourchette de budget (HT)</label><select id="budget"><option value="">Pas encore défini</option><option>Moins de 3 000 €</option><option>De 3 000 à 8 000 €</option><option>De 8 000 à 20 000 €</option><option>Plus de 20 000 €</option></select></div>
         </div>
       </fieldset>
     </details>
@@ -193,6 +195,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
     <span data-t="subject">Demande de devis</span>
     <span data-t="mailbody">Bonjour, voici ma demande de devis.</span>
     <span data-t="copied">Copié. Collez-le dans un email à 334service@gmail.com.</span>
+    <span data-t="vat">HT</span>
     <span data-t="none">Non précisé</span>
     <span data-t="yes">Oui</span>
     <span data-t="no">Non</span>
@@ -262,7 +265,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 <script>
 const $ = id => document.getElementById(id);
 const t = k => document.querySelector(`#tx [data-t="${k}"]`).textContent.trim();
-const price = k => document.querySelector(`#tx [data-p="${k}"]`).textContent.trim();
+const price = k => { const v = document.querySelector(`#tx [data-p="${k}"]`).textContent.trim(); return v.includes("€") ? v + " " + t("vat") : v; };
 const MAIL = "334service@gmail.com";
 const form = $("q");
 

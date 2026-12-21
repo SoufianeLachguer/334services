@@ -85,6 +85,8 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 .lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
 .lang li a:hover{background:var(--paper)}
 @media (pointer:coarse),(max-width:40rem){.lang summary,.lang a{min-height:44px}.back,nav a,footer a,.brand,.top>a{display:inline-flex;align-items:center;min-height:44px}.pills button{min-height:44px}input[type=range]{height:44px}select{min-height:44px}.btn,.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -162,7 +164,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
           <div class="full"><label for="goal">What result would make the project a success?</label><input id="goal"></div>
         <div><label for="start">Desired start</label><select id="start"><option value="">Choose</option><option>As soon as possible</option><option>Within a month</option><option>In 1 to 3 months</option><option>Later</option></select></div>
         <div><label for="mode">Way of working</label><select id="mode"><option value="">Choose</option><option>Remote</option><option>Hybrid</option><option>On site</option></select></div>
-        <div class="full"><label for="budget">Budget range</label><select id="budget"><option value="">Not defined yet</option><option>Less than €3,000</option><option>€3,000 to €8,000</option><option>€8,000 to €20,000</option><option>More than €20,000</option></select></div>
+        <div class="full"><label for="budget">Budget range (excl. VAT)</label><select id="budget"><option value="">Not defined yet</option><option>Less than €3,000</option><option>€3,000 to €8,000</option><option>€8,000 to €20,000</option><option>More than €20,000</option></select></div>
         </div>
       </fieldset>
     </details>
@@ -191,6 +193,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
     <span data-t="subject">Quote request</span>
     <span data-t="mailbody">Hello, here is my quote request.</span>
     <span data-t="copied">Copied. Paste it into an email to 334service@gmail.com.</span>
+    <span data-t="vat">excl. VAT</span>
     <span data-t="none">Not specified</span>
     <span data-t="yes">Yes</span>
     <span data-t="no">No</span>
@@ -260,7 +263,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 <script>
 const $ = id => document.getElementById(id);
 const t = k => document.querySelector(`#tx [data-t="${k}"]`).textContent.trim();
-const price = k => document.querySelector(`#tx [data-p="${k}"]`).textContent.trim();
+const price = k => { const v = document.querySelector(`#tx [data-p="${k}"]`).textContent.trim(); return v.includes("€") ? v + " " + t("vat") : v; };
 const MAIL = "334service@gmail.com";
 const form = $("q");
 

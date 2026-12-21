@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23172a39'/%3E%3Cpath d='M15 12l-8 8 8 8M25 12l8 8-8 8' fill='none' stroke='%23fc563c' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
+<script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
 <style>
 :root{--navy:#172a39;--paper:#e9e4e0;--coral:#fc563c;--slate:#6e7575;--soft:#f7f5f3;--mute:#3d494e;--line:rgba(23,42,57,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -234,8 +234,6 @@ html.anim .rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transf
 .faq summary{cursor:pointer;font-weight:600;padding:.7rem 0;min-height:44px}
 .faq p{padding-bottom:.8rem;color:var(--mute)}
 /* chatbot */
-#cb-open{position:fixed;inset-inline-end:1rem;bottom:1rem;z-index:40;background:var(--navy);color:#fff;border:0;border-radius:3rem;padding:0 1.1rem;display:flex;align-items:center;gap:.6rem;font:600 1rem "Instrument Sans",sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(23,42,57,.3);min-height:52px;transition:opacity .3s,padding .3s}#cb-open svg{width:1.5rem;height:1.5rem;flex:none}#cb-open.min{padding:0;width:52px;justify-content:center}#cb-open.min span{display:none}#cb-open.away{opacity:0;pointer-events:none}
-#cb-open:hover{background:var(--coral);color:var(--navy)}
 #cb{position:fixed;inset-inline-end:1rem;bottom:1rem;z-index:50;width:min(24rem,calc(100vw - 2rem));max-height:min(36rem,calc(100dvh - 2rem));display:none;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:1rem;box-shadow:0 20px 50px rgba(23,42,57,.3);overflow:hidden}
 #cb.open{display:flex}
 #cb header{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:.7rem 1rem}
@@ -248,21 +246,46 @@ html.anim .rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transf
 #cb form{display:flex;gap:.4rem;padding:.6rem;border-top:1px solid var(--line)}
 #cb input{flex:1;min-width:0;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.5rem;font:inherit;font-size:1rem}
 #cb form button{background:var(--coral);border:0;border-radius:.5rem;padding:0 1rem;font-weight:700;cursor:pointer;min-height:44px}
-.top #anim-t{display:none;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:.5rem;background:var(--soft);cursor:pointer;color:var(--navy)}
-html.anim .top #anim-t{display:grid}
-#anim-t svg{width:1.1rem;height:1.1rem;fill:currentColor}#anim-t .pl{display:none}html.paused #anim-t .pl{display:inline}html.paused #anim-t .pa{display:none}
 .pricestrip{margin-top:1.2rem;font-size:1rem;background:#fff;border:1px solid var(--line);border-radius:.7rem;padding:.7rem 1rem;color:var(--navy)}.pricestrip b{margin-inline-end:.3rem}.pricestrip .lnk{margin-inline-start:.5rem;display:inline-flex}
 .fl u{position:absolute;top:-1px;left:0;width:.5rem;height:4px;border-radius:2px;background:var(--coral);opacity:0}
 html.anim .fl u{animation:dot 1.8s linear infinite}html.anim .fl u:nth-child(2){animation-delay:.6s}html.anim .fl u:nth-child(3){animation-delay:1.2s}
 @keyframes dot{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(3rem);opacity:0}}
-.cyc{display:grid}.cyc em{grid-area:1/1;font-style:normal}
-html.anim .cyc em{opacity:0;animation:cyc 8.8s infinite}html.anim .cyc em:nth-child(2){animation-delay:2.2s}html.anim .cyc em:nth-child(3){animation-delay:4.4s}html.anim .cyc em:nth-child(4){animation-delay:6.6s}
-@keyframes cyc{0%{opacity:0;transform:translateY(6px)}5%,22%{opacity:1;transform:none}27%,100%{opacity:0}}
-html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 0 0 6px rgba(252,86,60,.28)}}
+.cyc{display:grid}.cyc em{grid-area:1/1;font-style:normal;opacity:0;transition:opacity .6s}.cyc:not([data-i]) em:first-child,.cyc em.cur{opacity:1}
 @media(min-width:53rem){.faqs{grid-template-columns:1fr 1fr;max-width:none;align-items:start}}
 .svc{padding:2.2rem 0}
+@media(max-width:40rem){.hero{padding-top:1.2rem;gap:1.5rem}.hero h1{font-size:1.85rem;margin-bottom:.8rem}.hero .lead{font-size:1rem}.hero .cta{margin-top:1.1rem}.pricestrip{font-size:.85rem;padding:.55rem .8rem;margin-top:.9rem}.eyebrow{font-size:.78rem;margin-bottom:.5rem}.proof{font-size:.85rem}}
 @media(max-width:52rem){.svc{grid-template-columns:1fr;gap:1.5rem}.svc.rev .demo{order:0}.demo{min-height:0}.flowband{grid-template-columns:1fr}.fl{width:2px;height:1.4rem;justify-self:center}.fl u{display:none}[dir=rtl] .fl{transform:none}#anim-t{bottom:4.8rem}}
+
+/* proof-first additions */
+@view-transition{navigation:auto}
+.scene[hidden]{display:none}
+html:not(.js) .ctl,html:not(.js) .rp{display:none}
+.ctl{display:flex;flex-wrap:wrap;gap:.4rem}
+.ctl button{font:600 .9rem "Instrument Sans",sans-serif;border:1.5px solid var(--navy);background:transparent;color:var(--navy);border-radius:2rem;padding:.35rem .9rem;cursor:pointer;min-height:44px;transition:background .2s,color .2s,translate .2s}
+.ctl button:hover{translate:0 -2px}
+.ctl button[aria-pressed=true]{background:var(--navy);color:#fff}
+.rp{margin-top:auto;padding-top:.3rem}
+.scene{display:flex;flex-direction:column;gap:.5rem}
+.ass .scene{display:block}
+.ass .scene[hidden]{display:none}
+.sl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:center;font-size:.92rem}
+.sl label{font-weight:600}
+.sl .axis{grid-column:2}
+.sl input[type=range]{width:100%;accent-color:var(--coral)}
+.entry{margin-top:.9rem;font-size:.95rem;color:var(--mute)}.entry b{color:var(--navy);font-size:1.05rem}
+.eyebrow{font:700 .95rem Archivo,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:#a8321f;margin-bottom:.8rem}
+.meth{counter-reset:m;display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.5rem;list-style:none}
+.meth li{counter-increment:m;background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:1rem;position:relative;font-size:.95rem;color:var(--mute)}
+.meth li::before{content:counter(m);display:block;font:800 1.4rem Archivo,sans-serif;color:var(--coral);margin-bottom:.2rem}
+.meth b{display:block;color:var(--navy);font-size:1rem}
+.price small{font:600 .8rem "Instrument Sans",sans-serif;color:var(--mute)}
+.fcta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.fnote{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}
+.fnote .lnk,.go .lnk[data-chat],.rp .lnk{background:none;border:0;font:inherit;font-weight:600;cursor:pointer;color:var(--navy);text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:.2em;text-decoration-thickness:2px}
+#anim-t{display:none}html.anim #anim-t{display:inline-flex}
+@media(max-width:60rem){.meth{grid-template-columns:1fr 1fr}}
+@media(max-width:34rem){.meth{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -274,16 +297,18 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#172a39"/><path d="M15 12l-8 8 8 8M25 12l8 8-8 8" fill="none" stroke="#fc563c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       334 Services
     </a>
-    <nav aria-label="Sections"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#work">Work</a><a class="opt" href="#about">About</a><a href="#contact">Contact</a></nav><button type="button" id="anim-t" aria-pressed="false" aria-label="Pause animations" title="Pause animations"><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="pa" x="5" y="4" width="3.4" height="12" rx="1"/><rect class="pa" x="11.6" y="4" width="3.4" height="12" rx="1"/><path class="pl" d="M6 4l9 6-9 6z"/></svg></button><!--LANGMENU-->
+    <nav aria-label="Sections"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a class="opt" href="#method">Method</a><a class="opt" href="support.html">Support</a><a href="#contact">Contact</a></nav><!--LANGMENU-->
   </div>
 </header>
 
 <main id="home">
 <div class="wrap hero">
   <div>
+    <p class="eyebrow">One AI agency, one senior engineer in your team</p>
     <h1>An AI engineer inside your team: AI agents, prediction and custom software, <span>until it works</span></h1>
     <p class="lead">A flexible AI agency. I join your teams, build on your real data, then deploy, train your people and hand over. Pick one service or combine several, from a quick win to a long mission.</p>
     <div class="cta"><a class="btn" href="https://cal.com/services-334-6i5db9/proposal-call" data-goatcounter-click="book-call-hero">Book the 30-minute call</a><a class="btn ghost" href="forecast.html">Try the live demo</a></div>
+    <p class="pricestrip"><b>Fixed prices, excl. VAT:</b> Diagnostic €490 · Quick win from €1,500 · Pilot from €4,500 · Engineer from €400/day · Run from €190/month <a class="lnk" href="#pricing">See what is included</a></p>
     <p class="proof">Railway operations 2024-2025 · AI agents in production in 2026 · Fixed price before we start</p>
   </div>
   <figure class="photo">
@@ -296,14 +321,12 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
   <div class="fn n1"><b>Your data</b><span>Excel, ERP, documents, e-mails</span></div><i class="fl" aria-hidden="true"><u></u><u></u><u></u></i>
   <div class="fn mid n2"><b>AI model or agent</b><span class="cyc"><em>Forecasts, answers, decisions</em><em>Answer with its sources</em><em>Lead qualified, visit booked</em><em>Alert before the drift</em></span></div><i class="fl" aria-hidden="true"><u></u><u></u><u></u></i>
   <div class="fn n3"><b>Software your team uses</b><span class="cyc"><em>Every day, in their own tools</em><em>Dashboard updated</em><em>Invoice and reminder sent</em><em>Appointment in the calendar</em></span></div>
-</div><p class="fnote">Everything in the animated demos below is simulated demo data.</p></div>
-<div class="wrap"><p class="pricestrip"><b>Fixed prices:</b> Diagnostic €490 · Quick win from €1,500 · Pilot from €4,500 · Engineer from €400/day · Run from €190/month <a class="lnk" href="#pricing">See what is included</a></p></div>
+</div><p class="fnote">Everything in the animated demos is simulated demo data. <button type="button" id="anim-t" class="lnk" aria-pressed="false"><span>Pause animations</span></button> <button type="button" class="lnk" data-chat>Ask the demo assistant</button> <a class="lnk" href="support.html">Support</a></p></div>
 <div class="wrap"><div class="for"><b>Built for small and mid-sized businesses</b><ul><li>Transport and logistics</li><li>Retail and food</li><li>Energy and utilities</li><li>Industry</li></ul><p>Small and mid-sized businesses, 5 to 250 people, with data in Excel, an ERP or a database and decisions that depend on volumes, stock or schedules.</p></div></div>
 
 <section id="services" class="wrap">
   <h2>Seven ways I put AI to work in your business</h2>
-  <p class="lead">Each service below plays a short demo, so you see it working before you read about it. All examples are simulated demo data.</p>
-
+  <p class="lead">Each service has a demo you can play with, before you read about it. All examples are simulated demo data.</p>
   <article class="svc" id="s-fde">
     <div class="txt">
       <p class="name">1 · Forward deployed engineer</p>
@@ -313,14 +336,14 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
       <ul class="dl"><li>An AI engineer inside your team, on your real work</li><li>AI agents and question-answering on your own documents (RAG), wired into your tools</li><li>Training for your people, then a clean handover</li></ul>
       <h4>How it works</h4>
       <ol class="steps"><li>I sit with your team and map the real work.</li><li>I build the agents and document Q&amp;A on your data.</li><li>We go live, I train your people and hand over.</li></ol>
-      <p class="go"><a class="btn" href="quote.html?s=fde" data-goatcounter-click="quote-svc-fde">Request a quote</a></p>
+      <p class="entry">Entry price: <b>from €400/day</b> excl. VAT, fixed before we start</p>
+      <p class="go"><a class="btn" href="quote.html?s=fde" data-goatcounter-click="quote-svc-fde">Quote: forward deployed engineer</a></p>
     </div>
-    <div class="demo" data-demo aria-label="Animated demo: a question answered with its sources">
+    <div class="demo" data-demo aria-label="Interactive demo: a question answered with its sources">
       <p class="sim">Demo · simulated data</p>
-      <p class="m me" data-s>What is the deadline to file a damage claim with a carrier?</p>
-      <p class="m dots" data-s data-w="900" aria-hidden="true"><span></span><span></span><span></span></p>
-      <p class="m" data-s>Claims must be filed within 14 days of delivery, with photos and the delivery note.</p>
-      <p class="chips" data-s><span>Source: Carrier contract, article 7</span><span>Source: Claims procedure, page 2</span></p>
+      <div class="ctl" role="group" aria-label="Pick a question"><button type="button" data-sc="0" aria-pressed="true">Carrier claim</button><button type="button" data-sc="1" aria-pressed="false">Returns</button><button type="button" data-sc="2" aria-pressed="false">Purchase approval</button></div>
+      <div class="scene"><p class="m me" data-s>What is the deadline to file a damage claim with a carrier?</p><p class="m dots" data-s data-w="800" aria-hidden="true"><span></span><span></span><span></span></p><p class="m" data-s>Claims must be filed within 14 days of delivery, with photos and the delivery note.</p><p class="chips" data-s><span>Source: Carrier contract, article 7</span><span>Source: Claims procedure, page 2</span></p></div><div class="scene"><p class="m me" data-s>Can a customer return an opened item?</p><p class="m dots" data-s data-w="800" aria-hidden="true"><span></span><span></span><span></span></p><p class="m" data-s>Yes, within 30 days with the receipt, if the item is unused.</p><p class="chips" data-s><span>Source: Returns policy, section 2</span></p></div><div class="scene"><p class="m me" data-s>Who must approve a purchase above €5,000?</p><p class="m dots" data-s data-w="800" aria-hidden="true"><span></span><span></span><span></span></p><p class="m" data-s>The department head, then finance. Two quotes are required.</p><p class="chips" data-s><span>Source: Purchasing procedure, section 4</span></p></div>
+      <p class="rp"><button type="button" class="lnk" data-replay>Replay the demo</button></p>
     </div>
   </article>
 
@@ -333,19 +356,24 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
       <ul class="dl"><li>A custom application for your team, on your data</li><li>An AI assistant and forecasts built into the software</li><li>Documentation and a handover to your team</li></ul>
       <h4>How it works</h4>
       <ol class="steps"><li>We define the workflow with the people who use it.</li><li>I build it and test it on real cases.</li><li>We launch, I train your team and stay available.</li></ol>
-      <p class="go"><a class="btn" href="quote.html?s=software" data-goatcounter-click="quote-svc-software">Request a quote</a></p>
+      <p class="entry">Entry price: <b>from €4,500</b> excl. VAT, fixed before we start</p>
+      <p class="go"><a class="btn" href="quote.html?s=software" data-goatcounter-click="quote-svc-software">Quote: custom software</a></p>
     </div>
-    <div class="demo" data-demo aria-label="Animated demo: a business application assembling itself">
+    <div class="demo" data-demo aria-label="Interactive demo: a business application assembling itself">
       <p class="sim">Demo · simulated data</p>
+      <div class="ctl" role="group" aria-label="Ask the assistant"><button type="button" data-sc="0" aria-pressed="true">Why is order 4821 late?</button><button type="button" data-sc="1" aria-pressed="false">What is next week's forecast?</button></div>
       <div class="app">
         <div class="appbar" data-s data-w="500"><b>Orders</b><span>Week 24</span></div>
         <div class="appgrid">
           <div class="side" data-s data-w="500"><i></i><i></i><i></i></div>
           <div class="kpis" data-s data-w="700"><div><small>Forecast, next week</small><b>1,240</b></div><div><small>Late orders</small><b>7</b></div></div>
           <div class="mini" data-s data-w="700"><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M0 32 L20 26 40 28 60 18 80 20 100 10 120 6" fill="none" stroke="#fc563c" stroke-width="3"/></svg></div>
-          <div class="ass" data-s><b>Assistant</b><span>Order 4821 is likely to be late: the supplier is two days behind.</span></div>
+          <div class="ass" data-s><b>Assistant</b>
+            <span class="scene">Order 4821 is likely to be late: the supplier is two days behind.</span>
+            <span class="scene">Next week: about 1,240 orders, 6% above this week. Plan one extra person on Friday.</span></div>
         </div>
       </div>
+      <p class="rp"><button type="button" class="lnk" data-replay>Replay the demo</button></p>
     </div>
   </article>
 
@@ -358,18 +386,14 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
       <ul class="dl"><li>A responder tuned to your sector, for example real estate agencies</li><li>It qualifies each lead and books the appointment in your calendar</li><li>A summary for your team, who take over when it matters</li></ul>
       <h4>How it works</h4>
       <ol class="steps"><li>We define your questions and qualification criteria.</li><li>I connect it to your calendar and contact tools.</li><li>We test on real conversations, then go live.</li></ol>
-      <p class="go"><a class="btn" href="quote.html?s=responder" data-goatcounter-click="quote-svc-responder">Request a quote</a></p>
+      <p class="entry">Entry price: <b>from €4,500</b> excl. VAT, fixed before we start</p>
+      <p class="go"><a class="btn" href="quote.html?s=responder" data-goatcounter-click="quote-svc-responder">Quote: AI responder</a></p>
     </div>
-    <div class="demo" data-demo aria-label="Animated demo: a real estate lead qualified and given an appointment">
+    <div class="demo" data-demo aria-label="Interactive demo: a real estate lead qualified and given an appointment">
       <p class="sim">Demo · simulated conversation</p>
-      <p class="m" data-s>Hello! Are you looking to buy or to rent?</p>
-      <p class="m me" data-s>Buy. A 3-room flat in Lyon.</p>
-      <p class="m" data-s>Great. What budget do you have in mind?</p>
-      <p class="m me" data-s>Around €350,000.</p>
-      <p class="m" data-s>Thanks. I can offer a viewing on Thursday at 10:00 or Friday at 16:00.</p>
-      <p class="m me" data-s>Thursday.</p>
-      <p class="m" data-s>Booked: Thursday, 10:00. A confirmation is on its way.</p>
-      <p class="lead-card" data-s><b>Qualified lead</b><span>Buy · 3 rooms · Lyon · €350k · viewing Thursday 10:00</span></p>
+      <div class="ctl" role="group" aria-label="Choose the lead"><button type="button" data-sc="0" aria-pressed="true">I want to buy</button><button type="button" data-sc="1" aria-pressed="false">I want to rent</button></div>
+      <div class="scene"><p class="m" data-s>Hello! Are you looking to buy or to rent?</p><p class="m me" data-s>Buy. A 3-room flat in Lyon.</p><p class="m" data-s>Great. What budget do you have in mind?</p><p class="m me" data-s>Around €350,000.</p><p class="m" data-s>Thanks. I can offer a viewing on Thursday at 10:00 or Friday at 16:00.</p><p class="m me" data-s>Thursday.</p><p class="m" data-s>Booked: Thursday, 10:00. A confirmation is on its way.</p><p class="lead-card" data-s><b>Qualified lead</b><span>Buy · 3 rooms · Lyon · €350k · viewing Thursday 10:00</span></p></div><div class="scene"><p class="m" data-s>Hello! Are you looking to buy or to rent?</p><p class="m me" data-s>Rent. A studio in Lyon.</p><p class="m" data-s>Great. What monthly budget do you have in mind?</p><p class="m me" data-s>Around €900 a month.</p><p class="m" data-s>Thanks. I can offer a viewing on Wednesday at 18:00 or Saturday at 11:00.</p><p class="m me" data-s>Saturday.</p><p class="m" data-s>Booked: Saturday, 11:00. A confirmation is on its way.</p><p class="lead-card" data-s><b>Qualified lead</b><span>Rent · studio · Lyon · €900/month · viewing Saturday 11:00</span></p></div>
+      <p class="rp"><button type="button" class="lnk" data-replay>Replay the demo</button></p>
     </div>
   </article>
 
@@ -382,20 +406,22 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
       <ul class="dl"><li>A forecasting or scoring model built on your history</li><li>A predictive dashboard that shows the error margin</li><li>Alerts when reality drifts from the forecast</li></ul>
       <h4>How it works</h4>
       <ol class="steps"><li>I audit and clean your history.</li><li>I build the model and compare it with your current method.</li><li>You get the dashboard and alerts, and I hand over.</li></ol>
-      <p class="go"><a class="btn" href="quote.html?s=forecast" data-goatcounter-click="quote-svc-forecast">Request a quote</a> <a class="lnk" href="forecast.html">Try the live demo</a></p>
+      <p class="entry">Entry price: <b>from €4,500</b> excl. VAT, fixed before we start</p>
+      <p class="go"><a class="btn" href="quote.html?s=forecast" data-goatcounter-click="quote-svc-forecast">Quote: prediction</a> <a class="lnk" href="forecast.html">Try the live demo</a></p>
     </div>
-    <div class="demo" data-demo aria-label="Animated demo: a forecast chart with an error margin and an alert">
+    <div class="demo" data-demo aria-label="Interactive demo: a forecast chart you can move with two sliders">
       <p class="sim">Demo · simulated data</p>
+      
       <div class="chart">
         <svg viewBox="0 0 300 130" role="img" aria-label="Forecast chart">
-          <path class="draw" data-s data-w="1300" d="M0 100 L30 92 60 96 90 80 120 84 150 70" fill="none" stroke="#172a39" stroke-width="3" stroke-linejoin="round"/>
-          <path class="draw" data-s data-w="1300" d="M150 70 L180 62 210 54 240 48 270 41 300 32" fill="none" stroke="#fc563c" stroke-width="3" stroke-linejoin="round"/>
-          <path class="band" data-s data-w="500" d="M150 70 L180 58 210 46 240 38 270 28 300 18 L300 46 270 54 240 58 210 62 180 66 150 70Z" fill="#fc563c" fill-opacity=".18"/>
-          <circle data-s cx="240" cy="48" r="6" fill="#fc563c"/>
+          <path class="draw" data-s data-w="1100" d="M0 100 L30 92 60 96 90 80 120 84 150 70" fill="none" stroke="#172a39" stroke-width="3" stroke-linejoin="round"/>
+          <g data-s data-w="900"><g id="fg"><path class="band" d="M150 70 L180 58 210 46 240 38 270 28 300 18 L300 46 270 54 240 58 210 62 180 66 150 70Z" fill="#fc563c" fill-opacity=".18"/><path d="M150 70 L180 62 210 54 240 48 270 41 300 32" fill="none" stroke="#fc563c" stroke-width="3" stroke-linejoin="round"/><circle cx="240" cy="48" r="6" fill="#fc563c"/></g></g>
         </svg>
         <p class="axis"><span>History</span><span>Next 4 weeks, with error margin</span></p>
       </div>
-      <p class="alert" data-s><b>Alert</b> Stock-out risk expected in week 3.</p>
+      <div class="sl"><label for="sl-p">Promotion</label><input id="sl-p" type="range" min="0" max="10" value="0"><label for="sl-w">Weather</label><input id="sl-w" type="range" min="-5" max="5" value="0"><span class="axis"><span>Cold</span><span>Warm</span></span></div>
+      <p class="alert" data-s><b>Forecast, next week</b> <span id="fc-n">1,240</span> <span id="fc-r">Stock-out risk expected in week 3.</span></p>
+      <p class="rp"><button type="button" class="lnk" data-replay>Replay the demo</button></p>
     </div>
   </article>
 
@@ -408,16 +434,14 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
       <ul class="dl"><li>Automatic flows: e-mail, invoice, reminder</li><li>Automated reporting, delivered on schedule</li><li>Human approval steps and alerts when something fails</li></ul>
       <h4>How it works</h4>
       <ol class="steps"><li>We map the repetitive tasks.</li><li>I build the flow and test it with approval steps.</li><li>I monitor it and adjust as your work changes.</li></ol>
-      <p class="go"><a class="btn" href="quote.html?s=automation" data-goatcounter-click="quote-svc-automation">Request a quote</a></p>
+      <p class="entry">Entry price: <b>from €1,500</b> excl. VAT, fixed before we start</p>
+      <p class="go"><a class="btn" href="quote.html?s=automation" data-goatcounter-click="quote-svc-automation">Quote: automation</a></p>
     </div>
-    <div class="demo" data-demo aria-label="Animated demo: an automatic flow from e-mail to invoice, reminder and report">
+    <div class="demo" data-demo aria-label="Interactive demo: an automatic flow from e-mail to invoice, reminder and report">
       <p class="sim">Demo · simulated data</p>
-      <ol class="flowy">
-        <li data-s><i>1</i><b>E-mail received</b><span>Order read and sorted</span></li>
-        <li data-s><i>2</i><b>Invoice drafted</b><span>Ready for approval</span></li>
-        <li data-s><i>3</i><b>Reminder sent</b><span>After 7 days without payment</span></li>
-        <li data-s><i>4</i><b>Report updated</b><span>Weekly summary for the manager</span></li>
-      </ol>
+      <div class="ctl" role="group" aria-label="Pick a flow"><button type="button" data-sc="0" aria-pressed="true">New order e-mail</button><button type="button" data-sc="1" aria-pressed="false">Late payment</button></div>
+      <div class="scene"><ol class="flowy"><li data-s><i>1</i><b>E-mail received</b><span>Order read and sorted</span></li><li data-s><i>2</i><b>Invoice drafted</b><span>Ready for approval</span></li><li data-s><i>3</i><b>Reminder sent</b><span>After 7 days without payment</span></li><li data-s><i>4</i><b>Report updated</b><span>Weekly summary for the manager</span></li></ol></div><div class="scene"><ol class="flowy"><li data-s><i>1</i><b>Late invoice detected</b><span>Invoice 0042 unpaid after 7 days</span></li><li data-s><i>2</i><b>Reminder drafted</b><span>Polite message, ready for approval</span></li><li data-s><i>3</i><b>Approved by a person</b><span>Then sent automatically</span></li><li data-s><i>4</i><b>Report updated</b><span>Overdue amounts for the manager</span></li></ol></div>
+      <p class="rp"><button type="button" class="lnk" data-replay>Replay the demo</button></p>
     </div>
   </article>
 
@@ -430,17 +454,14 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
       <ul class="dl"><li>An animated site, for example a full virtual tour of a property</li><li>An AI chatbot built into the site, answering from your content</li><li>Fast, accessible and available in several languages</li></ul>
       <h4>How it works</h4>
       <ol class="steps"><li>We choose the story and the content to show.</li><li>I design and build the animation and the chatbot.</li><li>We launch and measure what visitors do.</li></ol>
-      <p class="go"><a class="btn" href="quote.html?s=site" data-goatcounter-click="quote-svc-site">Request a quote</a></p>
+      <p class="entry">Entry price: <b>from €1,500</b> excl. VAT, fixed before we start</p>
+      <p class="go"><a class="btn" href="quote.html?s=site" data-goatcounter-click="quote-svc-site">Quote: animated website</a></p>
     </div>
-    <div class="demo" data-demo aria-label="Animated demo: a property tour with a chatbot">
+    <div class="demo" data-demo aria-label="Interactive demo: a property tour, room by room, with a chatbot">
       <p class="sim">Demo · simulated property</p>
-      <div class="tour">
-        <div class="room r1" data-s data-w="1500"><svg viewBox="0 0 200 100" aria-hidden="true"><rect width="200" height="100" fill="#d9e4ea"/><rect y="70" width="200" height="30" fill="#c9b9a6"/><rect x="130" y="14" width="46" height="40" fill="#fff" stroke="#172a39" stroke-width="2"/><rect x="24" y="48" width="70" height="26" rx="6" fill="#172a39"/></svg><span>Living room</span></div>
-        <div class="room r2" data-s data-w="1500"><svg viewBox="0 0 200 100" aria-hidden="true"><rect width="200" height="100" fill="#efe6da"/><rect y="70" width="200" height="30" fill="#b7a58f"/><rect x="20" y="30" width="80" height="40" fill="#fff" stroke="#172a39" stroke-width="2"/><circle cx="150" cy="52" r="16" fill="#fc563c"/></svg><span>Kitchen</span></div>
-        <div class="room r3" data-s data-w="1200"><svg viewBox="0 0 200 100" aria-hidden="true"><rect width="200" height="100" fill="#cfe3ef"/><rect y="64" width="200" height="36" fill="#a9b8a0"/><rect x="30" y="40" width="140" height="8" fill="#172a39"/></svg><span>Terrace, 8 m²</span></div>
-      </div>
-      <p class="m me" data-s>Is there a balcony?</p>
-      <p class="m" data-s>Yes, a terrace of 8 m². Would you like to book a viewing?</p>
+      <div class="ctl" role="group" aria-label="Visit a room"><button type="button" data-sc="0" aria-pressed="true">Living room</button><button type="button" data-sc="1" aria-pressed="false">Kitchen</button><button type="button" data-sc="2" aria-pressed="false">Terrace</button></div>
+      <div class="scene"><div class="tour"><div class="room" data-s data-w="1300"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#efe9e1"/><rect y="72" width="200" height="28" fill="#c9b08f"/><rect x="118" y="12" width="56" height="48" fill="#cfe7f5" stroke="#172a39" stroke-width="2"/><path d="M146 12v48M118 36h56" stroke="#172a39" stroke-width="2"/><rect x="20" y="46" width="78" height="30" rx="7" fill="#172a39"/><rect x="14" y="52" width="14" height="24" rx="5" fill="#2c4a63"/><rect x="92" y="52" width="14" height="24" rx="5" fill="#2c4a63"/><rect x="144" y="62" width="30" height="8" rx="2" fill="#8b6a46"/><path d="M182 74v-22" stroke="#172a39" stroke-width="2"/><circle cx="182" cy="48" r="7" fill="#fc563c"/></svg><span>Living room</span></div></div><p class="m me" data-s>How big is the living room?</p><p class="m" data-s>28 m², south facing, with a large window.</p></div><div class="scene"><div class="tour"><div class="room" data-s data-w="1300"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#f4efe8"/><rect y="74" width="200" height="26" fill="#b9a68c"/><rect x="10" y="46" width="120" height="30" fill="#172a39"/><rect x="10" y="40" width="120" height="8" fill="#e6e1da"/><circle cx="40" cy="43" r="4" fill="#fc563c"/><circle cx="58" cy="43" r="4" fill="#fc563c"/><rect x="14" y="8" width="112" height="20" fill="#2c4a63"/><rect x="146" y="14" width="40" height="62" rx="3" fill="#d9dee2" stroke="#172a39" stroke-width="2"/><path d="M146 40h40" stroke="#172a39" stroke-width="2"/></svg><span>Kitchen</span></div></div><p class="m me" data-s>Is the kitchen equipped?</p><p class="m" data-s>Yes: oven, hob and fridge are included.</p></div><div class="scene"><div class="tour"><div class="room" data-s data-w="1300"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#cfe7f5"/><circle cx="168" cy="20" r="10" fill="#ffd36b"/><rect y="64" width="200" height="36" fill="#b8a58d"/><path d="M0 62h200" stroke="#172a39" stroke-width="3"/><path d="M0 62v-20M25 62v-20M50 62v-20M75 62v-20M100 62v-20M125 62v-20M150 62v-20M175 62v-20M200 62v-20M0 42h200" stroke="#172a39" stroke-width="2" fill="none"/><rect x="40" y="70" width="34" height="8" rx="2" fill="#172a39"/><rect x="44" y="78" width="4" height="12" fill="#172a39"/><rect x="66" y="78" width="4" height="12" fill="#172a39"/><circle cx="140" cy="76" r="10" fill="#6aa36a"/><rect x="134" y="82" width="12" height="10" fill="#fc563c"/></svg><span>Terrace, 8 m²</span></div></div><p class="m me" data-s>Is there a balcony?</p><p class="m" data-s>Yes, a terrace of 8 m². Would you like to book a viewing?</p></div>
+      <p class="rp"><button type="button" class="lnk" data-replay>Replay the demo</button></p>
     </div>
   </article>
 
@@ -453,35 +474,18 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
       <ul class="dl"><li>An audit of your site, its content and its technical basics</li><li>Clear answer pages, structured data and FAQ</li><li>Optimisation for Google and for AI answers. No ranking or citation is guaranteed.</li></ul>
       <h4>How it works</h4>
       <ol class="steps"><li>I audit what exists today.</li><li>I fix the structure and write answer-first pages.</li><li>We track the results and adjust.</li></ol>
-      <p class="go"><a class="btn" href="quote.html?s=seo" data-goatcounter-click="quote-svc-seo">Request a quote</a></p>
+      <p class="entry">Entry price: <b>from €1,500</b> excl. VAT, fixed before we start</p>
+      <p class="go"><a class="btn" href="quote.html?s=seo" data-goatcounter-click="quote-svc-seo">Quote: SEO and AI answers</a></p>
     </div>
-    <div class="demo" data-demo aria-label="Animated demo: the same question in a search engine and in an AI assistant">
+    <div class="demo" data-demo aria-label="Interactive demo: the same question in a search engine and in an AI assistant">
       <p class="sim">Illustration only · no result promised</p>
-      <p class="m me" data-s>How do I heat an old house?</p>
-      <div class="two">
-        <div class="col" data-s data-w="1300"><b>Classic search</b><p><u>Page title, first result</u><small>example.com › page</small></p><p><u>Page title, second result</u><small>example.com › guide</small></p><p><u>Page title, third result</u><small>example.com › blog</small></p></div>
-        <div class="col ai" data-s data-w="1300"><b>AI assistant</b><p>Start with insulation, then compare a heat pump and a modern wood stove. An audit by a professional confirms the best option.</p><small>Sources: pages with clear, structured answers</small></div>
-      </div>
+      <div class="ctl" role="group" aria-label="Pick a question"><button type="button" data-sc="0" aria-pressed="true">Heating</button><button type="button" data-sc="1" aria-pressed="false">Invoicing software</button></div>
+      <div class="scene"><p class="m me" data-s>How do I heat an old house?</p><div class="two"><div class="col" data-s data-w="1200"><b>Classic search</b><p><u>Page title, first result</u><small>example.com › page</small></p><p><u>Page title, second result</u><small>example.com › guide</small></p><p><u>Page title, third result</u><small>example.com › blog</small></p></div><div class="col ai" data-s data-w="1200"><b>AI assistant</b><p>Start with insulation, then compare a heat pump and a modern wood stove. An audit by a professional confirms the best option.</p><small>Sources: pages with clear, structured answers</small></div></div></div><div class="scene"><p class="m me" data-s>Which invoicing software suits a small business?</p><div class="two"><div class="col" data-s data-w="1200"><b>Classic search</b><p><u>Page title, first result</u><small>example.com › page</small></p><p><u>Page title, second result</u><small>example.com › guide</small></p><p><u>Page title, third result</u><small>example.com › blog</small></p></div><div class="col ai" data-s data-w="1200"><b>AI assistant</b><p>Look for software that handles quotes, invoices and e-invoicing rules, then compare prices and support. A short trial confirms the best fit.</p><small>Sources: pages with clear, structured answers</small></div></div></div>
+      <p class="rp"><button type="button" class="lnk" data-replay>Replay the demo</button></p>
     </div>
   </article>
 </section>
 
-<section id="pricing" class="wrap">
-  <h2>Pricing</h2>
-  <p class="lead">Launch rates, fixed prices, no surprises. Start with a small step, see the result on your own data, then decide.</p>
-  <ul class="perks"><li>Free 30-minute call</li><li>Detailed quote within 48 hours</li><li>Fixed price agreed before we start</li><li>Payment in stages</li></ul>
-  <div class="cases plans">
-    <article class="case"><h3>Diagnostic</h3><p class="price">€490</p><p>2 days with your team: your data and processes reviewed, the use cases with the best return ranked, and a costed plan. <strong>Deducted in full from the pilot: free if you continue.</strong></p><p class="inc"><b>Included:</b> data and process review, ranked use cases, costed plan<br><b>Not included:</b> building the solution</p></article>
-    <article class="case"><h3>Quick win</h3><p class="price">from €1,500</p><p>One dashboard, one automation or one small app, live in about 2 weeks. <strong>The fastest way to see the value on your own data.</strong></p><p class="inc"><b>Included:</b> one deliverable tested on your data, handover<br><b>Not included:</b> licences and hosting of third-party tools</p></article>
-    <article class="case"><h3>Pilot</h3><p class="price">from €4,500</p><p>4 to 6 weeks to put one forecast, alert or assistant to work on your data, measured against your current method. <strong>Fixed price, paid in two instalments.</strong></p><p class="inc"><b>Included:</b> one use case, accuracy measured, documentation, handover<br><b>Not included:</b> licences and hosting of third-party tools</p></article>
-    <article class="case"><h3>Forward deployed engineer</h3><p class="price">from €400/day</p><p>I join your team to deploy, train and hand over. <strong>Full time, or a monthly package from 2 days a week.</strong></p><p class="inc"><b>Included:</b> work inside your team, training, documentation<br><b>Not included:</b> travel and expenses, quoted in advance</p></article>
-    <article class="case"><h3>Run</h3><p class="price">from €190/month</p><p>Retraining, accuracy tracking, alert tuning and support as your data changes. <strong>No minimum term, cancel any month.</strong></p><p class="inc"><b>Included:</b> retraining, accuracy tracking, alert tuning, support<br><b>Not included:</b> new features, quoted separately</p></article>
-  </div>
-  <p class="lead terms">Prices shown are starting rates in euros, before any applicable tax. Whether VAT applies, and at what rate, depends on your country and status, and is stated in the quote. The final price, billing currency and travel costs depend on the scope and on your country, and are fixed in the quote before we start.</p>
-  <ul class="perks trust"><li>Your data and code belong to you</li><li>NDA on request</li><li>A human approves before anything runs automatically</li><li>Documentation and handover included</li></ul>
-  <p class="lead terms">Every engagement includes the documented method, the accuracy measured on your data, and a handover to your team. Have a budget in mind? Tell me, and I will tell you honestly what it can buy. Free quote within 48 hours. Remote by default; on-site or hybrid work is discussed in the quote.</p>
-<p class="go"><a class="btn" href="quote.html" data-goatcounter-click="quote-pricing">Request a quote</a></p>
-</section>
 
 <section id="work" class="wrap">
   <h2>Work delivered</h2>
@@ -498,6 +502,37 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
     <article class="case"><p class="where">French rail operator, Île-de-France trains, 2024</p><h3>Finding the errors hidden in RER driver schedules</h3><p class="need">Thousands of duty days, where a single inconsistency is almost impossible to spot by hand.</p><ul class="did"><li>Extracted duty-day data in SQL</li><li>Automatic consistency checks in Python to flag anomalies</li><li>Monitoring indicators built with the business teams</li></ul><ul class="tools"><li>SQL</li><li>Python</li><li>Power BI</li></ul></article>
     <article class="case"><p class="where">Demo, try it now</p><h3>Forecast, warn, simulate</h3><p class="need">A forecasting model trained in your browser on simulated bakery orders.</p><ul class="did"><li>4-week forecast with its error margin, tested on 8 weeks it never saw</li><li>Each change broken down by driver: season, weekday, holidays, promotions</li><li>Unusual days flagged, and a what-if simulator</li></ul><p class="go"><a class="btn" href="forecast.html">Open the demo</a></p></article>
   </div>
+</section>
+
+<section id="pricing" class="wrap">
+  <h2>Pricing</h2>
+  <p class="lead">Fixed prices, no surprises. Start with a small step, see the result on your own data, then decide.</p>
+  <ul class="perks"><li>Free 30-minute call</li><li>Detailed quote within 48 hours</li><li>Fixed price agreed before we start</li><li>Payment in stages</li></ul>
+  <div class="cases plans">
+    <article class="case"><h3>Diagnostic</h3><p class="price">€490 <small>excl. VAT</small></p><p>2 days with your team: your data and processes reviewed, the use cases with the best return ranked, and a costed plan. <strong>Deducted in full from the pilot: free if you continue.</strong></p><p class="inc"><b>Included:</b> data and process review, ranked use cases, costed plan<br><b>Not included:</b> building the solution</p></article>
+    <article class="case"><h3>Quick win</h3><p class="price">from €1,500 <small>excl. VAT</small></p><p>One dashboard, one automation or one small app, live in about 2 weeks. <strong>The fastest way to see the value on your own data.</strong></p><p class="inc"><b>Included:</b> one deliverable tested on your data, handover<br><b>Not included:</b> licences and hosting of third-party tools</p></article>
+    <article class="case"><h3>Pilot</h3><p class="price">from €4,500 <small>excl. VAT</small></p><p>4 to 6 weeks to put one forecast, alert or assistant to work on your data, measured against your current method. <strong>Fixed price, paid in two instalments.</strong></p><p class="inc"><b>Included:</b> one use case, accuracy measured, documentation, handover<br><b>Not included:</b> licences and hosting of third-party tools</p></article>
+    <article class="case"><h3>Forward deployed engineer</h3><p class="price">from €400/day <small>excl. VAT</small></p><p>I join your team to deploy, train and hand over. <strong>Full time, or a monthly package from 2 days a week.</strong></p><p class="inc"><b>Included:</b> work inside your team, training, documentation<br><b>Not included:</b> travel and expenses, quoted in advance</p></article>
+    <article class="case"><h3>Run</h3><p class="price">from €190/month <small>excl. VAT</small></p><p>Retraining, accuracy tracking, alert tuning and support as your data changes. <strong>No minimum term, cancel any month.</strong></p><p class="inc"><b>Included:</b> retraining, accuracy tracking, alert tuning, support<br><b>Not included:</b> new features, quoted separately</p></article>
+  </div>
+  <p class="lead terms">Prices are starting rates in euros, excluding VAT. VAT, if it applies, depends on your country and status and is shown in the quote. The final price, billing currency and travel costs depend on the scope and on your country. Deposit, payment schedule, payment terms and third-party API or hosting costs are also set in the quote, never absorbed in silence.</p>
+    <p class="lead terms">Every engagement includes the documented method, the accuracy measured on your data, and a handover to your team. Have a budget in mind? Tell me, and I will tell you honestly what it can buy. Free quote within 48 hours. Remote by default; on-site or hybrid work is discussed in the quote.</p>
+<p class="go"><a class="btn" href="quote.html" data-goatcounter-click="quote-pricing">Request a quote</a> <button type="button" class="lnk" data-chat>Ask the demo assistant about prices</button></p>
+</section>
+
+<section id="method" class="wrap">
+  <h2>How every project runs</h2>
+  <p class="lead">The same method on all seven services, written down before we start.</p>
+  <ol class="meth">
+    <li><b>Test on your history</b>I try the approach on your own past data, not on a demo.</li>
+    <li><b>Compare with your method</b>The result is measured against what you do today.</li>
+    <li><b>State the margin of error</b>You see how wrong the model can be, in plain numbers.</li>
+    <li><b>Success criterion first</b>We write down what "it works" means before we start.</li>
+    <li><b>Training and handover</b>Your people are trained and receive the documentation.</li>
+    <li><b>Your data, your code</b>Both belong to you. An NDA is available on request.</li>
+    <li><b>A human approves</b>Nothing runs automatically without a person validating it.</li>
+    <li><b>Fixed price</b>The price is agreed in the quote before we start.</li>
+  </ol>
 </section>
 
 <section id="about" class="wrap">
@@ -517,7 +552,9 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
       <li><b>Languages</b>French, English, Arabic, basic Spanish</li>
     </ul>
   </div>
-</section><section id="faq" class="wrap">
+</section>
+
+<section id="faq" class="wrap">
   <h2>Questions clients ask</h2>
   <p class="lead">Short answers. For anything else, ask for a quote or book a call.</p>
   <div class="faqs">
@@ -527,7 +564,7 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
     <details class="faq"><summary>What can a prediction project predict?</summary><p>Demand, volumes, staffing needs or risk, from your own history. The error margin is stated and measured against your current method.</p></details>
     <details class="faq"><summary>What can be automated?</summary><p>Flows such as e-mail to invoice to reminder to report, with human approval steps and alerts when something fails.</p></details>
     <details class="faq"><summary>Can you guarantee a Google ranking or a citation by ChatGPT?</summary><p>No. SEO work improves structure, clarity and content so that your pages are easier to find and to quote. No ranking and no citation can be guaranteed.</p></details>
-    <details class="faq"><summary>How much does it cost?</summary><p>Prices are before any applicable tax (VAT depends on your country and status and is stated in the quote). They start at €490 for a diagnostic, from €1,500 for a quick win, from €4,500 for a pilot, from €400 per day for a forward deployed engineer and from €190 per month to keep it running. The final price, billing currency, taxes and travel costs depend on your country and are fixed in the quote.</p></details>
+    <details class="faq"><summary>How much does it cost?</summary><p>Prices exclude VAT (VAT, if it applies, depends on your country and status and is shown in the quote). They start at €490 for a diagnostic, from €1,500 for a quick win, from €4,500 for a pilot, from €400 per day for a forward deployed engineer and from €190 per month to keep it running. The final price, billing currency and travel costs depend on your country and are fixed in the quote.</p></details>
     <details class="faq"><summary>How do we start?</summary><p>Book a free 30-minute call or request a quote. You receive a detailed quote within 48 hours, with a fixed price agreed before we start.</p></details>
     <details class="faq"><summary>Who owns the data and the code?</summary><p>You do. An NDA is available on request, and a human approves before anything runs automatically.</p></details>
   </div>
@@ -546,17 +583,11 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
     <div class="two">
       <div>
         <h2>Tell me where your team loses time</h2>
-        <p>A few lines are enough. Free quote within 48 hours, no commitment.</p>
+        <p>A few lines in the quote form are enough. Free quote within 48 hours, no commitment.</p>
         <p class="cta"><a href="mailto:334service@gmail.com">334service@gmail.com</a> <a href="https://www.linkedin.com/company/334-services/">LinkedIn</a> <button type="button" class="btn ghost" data-book data-goatcounter-click="book-call">Book a call</button></p>
         <p class="langs">I work in French, English and Arabic (basic Spanish).</p>
       </div>
-      <form class="form" novalidate>
-        <label for="nom">Your name</label><input id="nom" autocomplete="name" required><span class="err" id="e-nom" aria-live="polite"></span>
-        <label for="org">Company name</label><input id="org" autocomplete="organization"><span class="err" aria-hidden="true"></span>
-        <label for="msg">Your need</label><textarea id="msg" rows="4" required></textarea><span class="err" id="e-msg" aria-live="polite"></span>
-        <div class="cta" style="margin-top:0"><button class="btn">Prepare the email</button><button type="button" class="btn ghost" id="copy">Copy my address</button></div>
-        <p id="etat" role="status"></p>
-      </form>
+      <div class="fcta"><a class="btn" href="quote.html" data-goatcounter-click="quote-footer">Request a quote</a> <button type="button" class="btn ghost" data-chat>Ask the demo assistant</button></div>
     </div>
     <small>334 Services, by Soufiane Lachguer · Paris, France · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></small>
   </div>
@@ -564,38 +595,6 @@ html.anim .fn.n2{animation:glow 2.2s ease-in-out infinite}
 
 <script>
 const MAIL = "334service@gmail.com";
-const form = document.querySelector(".form"), etat = document.getElementById("etat");
-const help = {nom: "Please enter your name.", msg: "Describe your need in at least 20 characters."};
-const fields = [document.getElementById("nom"), document.getElementById("msg")], org = document.getElementById("org");
-function check(el) {
-  const ok = el.value.trim().length >= (el.id === "msg" ? 20 : 1);
-  el.setAttribute("aria-invalid", !ok);
-  document.getElementById("e-" + el.id).textContent = ok ? "" : help[el.id];
-  return ok;
-}
-fields.forEach(el => {
-  el.addEventListener("blur", () => check(el));
-  el.addEventListener("input", () => el.getAttribute("aria-invalid") === "true" && check(el));
-});
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  const bad = fields.filter(el => !check(el));
-  if (bad.length) return bad[0].focus();
-  etat.textContent = "Your mail app is opening. Just press send.";
-  location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Project: " + fields[0].value.trim() + (org.value.trim() ? " (" + org.value.trim() + ")" : ""))}&body=${encodeURIComponent(fields[1].value.trim())}`;
-});
-document.getElementById("copy").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(MAIL); etat.textContent = "Address copied."; }
-  catch { etat.textContent = "Copy failed. The address is " + MAIL; }
-});
-
-// préremplit le besoin sans écraser un texte tapé par le visiteur
-let auto = "";
-document.querySelectorAll("[data-need]").forEach(a => a.addEventListener("click", () => {
-  const m = fields[1];
-  if (m.value === auto || !m.value.trim()) m.value = auto = a.dataset.need;
-}));
-
 // Colle ici les liens de réservation Google Agenda ; vide = un e-mail prérempli prend le relais
 const BOOK = {
   15: "https://cal.com/services-334-6i5db9/quick-call",
@@ -631,7 +630,6 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll("main h2, .case, .about li").forEach(el => { el.classList.add("reveal"); seen.observe(el); });
 }
 </script>
-<button type="button" id="cb-open" aria-haspopup="dialog" aria-label="Ask the demo assistant" title="Ask the demo assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Ask the demo assistant</span></button>
 <div id="cb" role="dialog" aria-label="Demo assistant">
   <header><b>Demo assistant</b><button type="button" id="cb-close" aria-label="Close">×</button></header>
   <p class="note">Demo assistant. It answers only from the content of this site. Nothing you type is stored or sent.</p>
@@ -642,48 +640,71 @@ if ("IntersectionObserver" in window) {
 <script>
 (function(){
 var root=document.documentElement;
-if(root.classList.contains("anim")){
-  var demos=[].slice.call(document.querySelectorAll("[data-demo]"));
-  demos.forEach(function(d){
-    var st=[].slice.call(d.querySelectorAll("[data-s]")),i=0,vis=false;
-    function reset(){st.forEach(function(e,k){e.classList.toggle("on",k<2)});i=2}
-    function tick(){
-      if(!vis||root.classList.contains("paused")){setTimeout(tick,400);return}
-      if(i<st.length){st[i].classList.add("on");var w=+st[i].getAttribute("data-w")||1200;i++;setTimeout(tick,w)}
-      else{setTimeout(function(){reset();tick()},4000)}
-    }
-    new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.35}).observe(d);
-    reset();tick();
-  });
-  var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");rv.unobserve(e.target)}})},{threshold:.12});
-  [].forEach.call(document.querySelectorAll(".svc,.faqs"),function(e){e.classList.add("rv");rv.observe(e)});
+var anim=root.classList.contains("anim");
+function setOn(list,on){list.forEach(function(e){e.classList.toggle("on",on)})}
+[].forEach.call(document.querySelectorAll("[data-demo]"),function(d){
+  var scenes=[].slice.call(d.querySelectorAll(".scene")),btns=[].slice.call(d.querySelectorAll(".ctl [data-sc]")),cur=0,timer=null,started=false;
+  var all=[].slice.call(d.querySelectorAll("[data-s]")),common=all.filter(function(e){return !e.closest(".scene")});
+  function steps(i){return scenes[i]?[].slice.call(scenes[i].querySelectorAll("[data-s]")):[]}
+  function showScene(i){cur=i;scenes.forEach(function(sc,k){sc.hidden=(k!==i)});btns.forEach(function(b,k){b.setAttribute("aria-pressed",k===i)})}
+  function play(list){
+    clearTimeout(timer);setOn(list,false);
+    if(!anim){setOn(list,true);return}
+    var i=0;(function n(){
+      if(root.classList.contains("paused")){timer=setTimeout(n,400);return}
+      if(i>=list.length)return;
+      var e=list[i++];e.classList.add("on");timer=setTimeout(n,+e.getAttribute("data-w")||1100)
+    })()
+  }
+  function replay(){started=true;play(common.concat(steps(cur)))}
+  showScene(0);
+  /* before the demo is seen, show a short preview, never an empty box */
+  if(anim){setOn(all,false);setOn(common.concat(steps(0)).slice(0,2),true)}else setOn(all,true);
+  btns.forEach(function(b,k){b.addEventListener("click",function(){started=true;showScene(k);var st=steps(k);if(st.length)play(st);else setOn(all,true)})});
+  var rp=d.querySelector("[data-replay]");if(rp)rp.addEventListener("click",replay);
+  if(anim){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){replay();io.disconnect()}},{threshold:.4});io.observe(d)}
+  var sp=d.querySelector("#sl-p");
+  if(sp){var sw=d.querySelector("#sl-w"),fg=d.querySelector("#fg"),fn=d.querySelector("#fc-n"),fr=d.querySelector("#fc-r");
+    var RISK=["No stock-out risk expected.","Stock-out risk expected in week 3.","Stock-out risk expected in week 2."];
+    var up=function(){var p=+sp.value/10,w=+sw.value/5,sc=p+w*.5;fg.setAttribute("transform","translate(0,"+(-(p*16+w*8)).toFixed(1)+")");fn.textContent=Math.round(1240*(1+.18*p+.07*w)).toLocaleString(root.lang||"en");fr.textContent=sc>.6?RISK[2]:(sc>-.3?RISK[1]:RISK[0])};
+    sp.addEventListener("input",up);sw.addEventListener("input",up);up()}
+});
+/* hero schema: one piece of text changes at a time, every 4.5 s */
+var nodes=[].slice.call(document.querySelectorAll(".cyc")),ci=0;
+nodes.forEach(function(n){n.setAttribute("data-i","0");n.children[0].classList.add("cur")});
+if(anim&&nodes.length)setInterval(function(){if(root.classList.contains("paused"))return;var n=nodes[ci++%nodes.length],a=+n.getAttribute("data-i"),k=(a+1)%n.children.length;n.children[a].classList.remove("cur");n.children[k].classList.add("cur");n.setAttribute("data-i",k)},4500);
+if(anim){
+  var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");rv.unobserve(e.target)}})},{threshold:.08});
+  [].forEach.call(document.querySelectorAll(".svc,.faqs,.meth"),function(e){e.classList.add("rv");rv.observe(e)});
   var ph=document.querySelector(".photo"),tk=false;
   if(ph&&matchMedia("(min-width:53rem)").matches)addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){ph.style.transform="translateY("+Math.min(scrollY*.06,40)+"px)";tk=false})},{passive:true});
-  var t=document.getElementById("anim-t");
-  t.addEventListener("click",function(){var p=root.classList.toggle("paused");var l=p?"Play animations":"Pause animations";t.setAttribute("aria-label",l);t.title=l;t.setAttribute("aria-pressed",p)});
 }
+var t=document.getElementById("anim-t");
+if(t)t.addEventListener("click",function(){var p=root.classList.toggle("paused");var l=p?"Play animations":"Pause animations";t.querySelector("span").textContent=l;t.setAttribute("aria-pressed",p)});
 /* demo assistant: answers only from this site's content, runs in the browser, stores nothing */
 var KB=[
 {k:"service services offer sell what do you do build",a:"I build seven things: an embedded AI engineer (forward deployed), custom software, specialised AI responders, prediction and data projects, AI automation and reporting, animated websites with a chatbot, and SEO for Google and AI answers.",s:"Services",h:"#services"},
-{k:"forward deployed fde engineer rag agents documents inside team",a:"A forward deployed engineer works inside your team to build AI agents and document question-answering (RAG) on your own data, then deploys, trains your people and hands over.",s:"Service 1, Forward deployed engineer",h:"#s-fde",q:"fde",p:"A forward deployed engineer starts from €400 per day, or a monthly package from 2 days a week. The final price depends on your country and is fixed in the quote."},
+{k:"forward deployed fde engineer rag agents documents inside team",a:"A forward deployed engineer works inside your team to build AI agents and document question-answering (RAG) on your own data, then deploys, trains your people and hands over.",s:"Service 1, Forward deployed engineer",h:"#s-fde",q:"fde",p:"A forward deployed engineer starts from €400 per day excluding VAT, or a monthly package from 2 days a week. The final price depends on your country and is fixed in the quote."},
 {k:"software application app custom business",a:"I build custom business applications around your process, with an AI assistant and forecasts embedded in the software.",s:"Service 2, Custom software",h:"#s-software",q:"software"},
 {k:"responder lead leads appointment appointments real estate agency agencies qualify",a:"A specialised responder is tuned to your sector, for example real estate agencies. It qualifies each lead and books the appointment in your calendar.",s:"Service 3, Specialised AI responder",h:"#s-responder",q:"responder"},
 {k:"prediction predict forecast forecasting data scoring dashboard model",a:"I build forecasting and scoring models on your history, with a predictive dashboard that shows the error margin and alerts when reality drifts.",s:"Service 4, Prediction and data",h:"#s-predict",q:"forecast"},
 {k:"automation automate automatic invoice invoices reminder reminders reporting email emails",a:"I automate flows such as e-mail, invoice, reminder and report, with human approval steps and alerts when something fails.",s:"Service 5, AI automation and reporting",h:"#s-auto",q:"automation"},
 {k:"website websites site animated chatbot tour virtual",a:"I build animated websites, for example a full virtual tour of a property, with an AI chatbot built into the site that answers from your content.",s:"Service 6, Animated websites",h:"#s-site",q:"site"},
 {k:"seo google chatgpt perplexity ranking rank citation cited visibility",a:"SEO work improves structure, clarity and content for Google and for AI answers. No ranking and no citation can be guaranteed.",s:"Service 7, SEO and AI answers",h:"#s-seo",q:"seo"},
-{k:"price prices pricing cost costs how much rate rates fee tarif euro",a:"Diagnostic €490 (deducted from the pilot), quick win from €1,500, pilot from €4,500, forward deployed engineer from €400 per day, run from €190 per month. The final price, billing currency, taxes and travel costs depend on your country and are fixed in the quote.",s:"Pricing",h:"#pricing"},
+{k:"price prices pricing cost costs how much rate rates fee tarif euro",a:"Diagnostic €490 (deducted from the pilot), quick win from €1,500, pilot from €4,500, forward deployed engineer from €400 per day, run from €190 per month. All prices exclude VAT. The final price, billing currency and travel costs depend on your country and are fixed in the quote.",s:"Pricing",h:"#pricing"},
 {k:"demo try test example forecast",a:"You can try a live forecasting demo, trained in your browser on simulated bakery data.",s:"Live demo",h:"forecast.html"},
 {k:"contact email call book meeting talk reach phone quote request get started start",a:"You can book a free 30-minute call or request a quote by e-mail at 334service@gmail.com. A detailed quote comes within 48 hours.",s:"Contact",h:"#contact"},
 {k:"language languages french english arabic spanish",a:"The site is available in English, French, Spanish and Arabic. I work in French, English, Arabic and basic Spanish.",s:"About",h:"#about"},
-{k:"country countries remote site hybrid travel where location",a:"Work is remote by default. On-site or hybrid work is discussed in the quote, and billing currency, taxes and travel costs depend on your country.",s:"Pricing",h:"#pricing"},
 {k:"who you about soufiane experience background",a:"I am Soufiane Lachguer, a data and AI engineer. I worked on railway operations in 2024-2025 and built AI agents for clients in 2026.",s:"About",h:"#about"},
 {k:"data code own nda confidential privacy security",a:"Your data and code belong to you, an NDA is available on request, and a human approves before anything runs automatically.",s:"Pricing",h:"#pricing"},
+{k:"method how works process test history margin error success criterion handover training",a:"Every project follows the same method: tested on your own history, compared with your current method, margin of error stated, success criterion written before we start, training and handover, and a human approving before anything runs automatically.",s:"Method",h:"#method"},
+{k:"vat tax taxes ht ttc excluding deposit payment schedule invoice terms currency",a:"Prices exclude VAT. VAT, if it applies, depends on your country and status and is shown in the quote. Deposit, payment schedule, payment terms, billing currency, travel costs and third-party API or hosting costs are set in the quote.",s:"Pricing",h:"#pricing"},
+{k:"countries country remote hybrid travel location france spain belgium switzerland uk denmark norway sweden finland saudi qatar emirates bahrain jordan usa canada where",a:"I work with companies in France, Spain, Belgium, Luxembourg, Switzerland, the United Kingdom, Denmark, Norway, Sweden, Finland, Saudi Arabia, Qatar, the United Arab Emirates, Bahrain, Jordan, the United States and Canada. Work is remote by default; on-site or hybrid is discussed in the quote.",s:"Pricing",h:"#pricing"},
 {k:"support help after maintenance run",a:"The run plan, from €190 per month, covers retraining, accuracy tracking, alert tuning and support. See the support page for details.",s:"Support",h:"support.html"}
 ];
-var PRICEANS="There is no fixed price list for this service: the price depends on the scope, and it is fixed in a quote before we start. As a guide, a small deliverable starts at the quick win (from €1,500) and a full use case at the pilot (from €4,500). Prices are before any applicable tax.";
+var PRICEANS="There is no fixed price list for this service: the price depends on the scope, and it is fixed in a quote before we start. As a guide, a small deliverable starts at the quick win (from €1,500) and a full use case at the pilot (from €4,500). Prices exclude VAT.";
 var NOANS="I cannot answer that from the content of this site. The best next step is a short call or a quote.";
-var open=document.getElementById("cb-open"),box=document.getElementById("cb"),log=document.getElementById("cb-log"),form=document.getElementById("cb-form"),inp=document.getElementById("cb-in");
+var last=null,box=document.getElementById("cb"),log=document.getElementById("cb-log"),form=document.getElementById("cb-form"),inp=document.getElementById("cb-in");
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function add(t,me,link){var p=document.createElement("p");p.className="m"+(me?" me":"");p.textContent=t;if(link){p.appendChild(document.createElement("br"));var a=document.createElement("a");a.href=link.h;a.textContent=link.s;var b=document.createElement("small");b.textContent="Source: ";p.appendChild(b);p.appendChild(a)}log.appendChild(p);log.scrollTop=log.scrollHeight;return p}
 function ask(q){
@@ -693,10 +714,8 @@ function ask(q){
   if(best&&best.q&&pw){var pa=add(best.p||PRICEANS,false);pa.appendChild(document.createElement("br"));var qa=document.createElement("a");qa.href="quote.html?s="+best.q;qa.textContent="Request a quote for this service";pa.appendChild(qa);pa.appendChild(document.createTextNode(" · "));var ca=document.createElement("a");ca.href="https://cal.com/services-334-6i5db9/proposal-call";ca.textContent="Book a call";pa.appendChild(ca)}
   else if(best)add(best.a,false,best);else{var p=add(NOANS,false);p.appendChild(document.createElement("br"));[["Request a quote","quote.html"],["Book a call","https://cal.com/services-334-6i5db9/proposal-call"]].forEach(function(l,i){var a=document.createElement("a");a.href=l[1];a.textContent=l[0];if(i)p.appendChild(document.createTextNode(" · "));p.appendChild(a)})}
 }
-function show(v){box.classList.toggle("open",v);open.style.display=v?"none":"block";if(v){if(!log.children.length)add("Hello! I am a demo assistant. Ask me about the services, the prices, the demo or how to get in touch.",false);inp.focus()}else open.focus()}
-open.addEventListener("click",function(){show(true)});
-setTimeout(function(){open.classList.add("min")},5000);
-var aw;addEventListener("scroll",function(){open.classList.add("min","away");clearTimeout(aw);aw=setTimeout(function(){open.classList.remove("away")},700)},{passive:true});
+function show(v){box.classList.toggle("open",v);if(v){if(!log.children.length)add("Hello! I am a demo assistant. Ask me about the services, the prices, the demo or how to get in touch.",false);inp.focus()}else if(last)last.focus()}
+[].forEach.call(document.querySelectorAll("[data-chat]"),function(b){b.addEventListener("click",function(){last=b;show(true)})});
 document.getElementById("cb-close").addEventListener("click",function(){show(false)});
 box.addEventListener("keydown",function(e){if(e.key==="Escape")show(false)});
 form.addEventListener("submit",function(e){e.preventDefault();var q=inp.value.trim();if(q){ask(q);inp.value=""}});
