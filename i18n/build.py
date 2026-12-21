@@ -33,6 +33,7 @@ def tr_text(s, d):
 def build(lang, page):
     t = json.load(open(os.path.join(ROOT, "i18n", lang + ".json"), encoding="utf-8"))
     s = open(os.path.join(ROOT, page), encoding="utf-8").read()
+    s = re.sub(r"<!--redir-->.*?<!--/redir-->\n?", "", s, flags=re.S)
     s = tr_text(s, t["text"])
     for en, x in t["js"].items():
         s = s.replace(en, x)

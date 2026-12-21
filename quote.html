@@ -122,7 +122,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
             <option value="web">Websites and SEO</option>
           </select></div>
         <div class="full"><label for="format">Preferred format</label>
-          <select id="format"><option value="">Not sure yet</option><option value="diagnostic">Diagnostic (2 days)</option><option value="pilot">Pilot (4 to 6 weeks)</option><option value="mission">Forward deployed mission</option><option value="run">Run (monthly)</option></select></div>
+          <select id="format"><option value="">Not sure yet</option><option value="diagnostic">Diagnostic (2 days)</option><option value="quickwin">Quick win (about 2 weeks)</option><option value="pilot">Pilot (4 to 6 weeks)</option><option value="mission">Forward deployed mission</option><option value="run">Run (monthly)</option></select></div>
         <div class="full"><label for="problem">What problem do you want to solve? <i>*</i></label><textarea id="problem" rows="4" required></textarea><span class="hint">For example: we overstock every month, our team spends 2 hours a day sorting emails, our reports are rebuilt by hand.</span></div>
       </div>
     </fieldset>
@@ -197,6 +197,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
     <span data-t="yes">Yes</span>
     <span data-t="no">No</span>
     <span data-p="fde">from €400/day</span>
+    <span data-p="quickwin">from €1,500</span>
     <span data-p="pilot">Pilot from €4,500</span>
     <span data-p="diagnostic">€490, deducted from the pilot</span>
     <span data-p="run">from €190/month</span>
@@ -274,6 +275,7 @@ function indicative() {
   const f = $("format").value, s = $("service").value;
   if (f) return price(f === "pilot" ? "pilot" : f);
   if (s === "fde") return price("fde");
+  if (["powerbi", "data", "apps", "web"].includes(s)) return price("quickwin");
   if (["forecast", "warning", "whatif", "assistant"].includes(s)) return price("pilot");
   return price("quote");
 }
@@ -324,5 +326,6 @@ $("copy").addEventListener("click", async () => {
 });
 $("again").addEventListener("click", () => pdfOpts && html2pdf().set(pdfOpts).from($("doc").firstElementChild).save());
 </script>
+<script>document.querySelectorAll(".lang a").forEach(a=>a.addEventListener("click",()=>{try{localStorage.setItem("334lang",a.getAttribute("hreflang"))}catch(e){}}))</script>
 </body>
 </html>

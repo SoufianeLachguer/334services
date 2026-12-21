@@ -122,7 +122,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
             <option value="web">Sitios web y SEO</option>
           </select></div>
         <div class="full"><label for="format">Formato preferido</label>
-          <select id="format"><option value="">Aún no lo sé</option><option value="diagnostic">Diagnóstico (2 días)</option><option value="pilot">Piloto (4 a 6 semanas)</option><option value="mission">Misión de Forward Deployed Engineer</option><option value="run">Mantenimiento (mensual)</option></select></div>
+          <select id="format"><option value="">Aún no lo sé</option><option value="diagnostic">Diagnóstico (2 días)</option><option value="quickwin">Resultado rápido (unas 2 semanas)</option><option value="pilot">Piloto (4 a 6 semanas)</option><option value="mission">Misión de Forward Deployed Engineer</option><option value="run">Mantenimiento (mensual)</option></select></div>
         <div class="full"><label for="problem">¿Qué problema quiere resolver? <i>*</i></label><textarea id="problem" rows="4" required></textarea><span class="hint">Por ejemplo: cada mes tenemos exceso de stock, el equipo dedica 2 horas al día a clasificar correos, los informes se rehacen a mano.</span></div>
       </div>
     </fieldset>
@@ -197,6 +197,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
     <span data-t="yes">Sí</span>
     <span data-t="no">No</span>
     <span data-p="fde">desde 400 €/día</span>
+    <span data-p="quickwin">desde 1.500 €</span>
     <span data-p="pilot">Piloto desde 4.500 €</span>
     <span data-p="diagnostic">490 €, descontados del piloto</span>
     <span data-p="run">desde 190 €/mes</span>
@@ -274,6 +275,7 @@ function indicative() {
   const f = $("format").value, s = $("service").value;
   if (f) return price(f === "pilot" ? "pilot" : f);
   if (s === "fde") return price("fde");
+  if (["powerbi", "data", "apps", "web"].includes(s)) return price("quickwin");
   if (["forecast", "warning", "whatif", "assistant"].includes(s)) return price("pilot");
   return price("quote");
 }
@@ -324,5 +326,6 @@ $("copy").addEventListener("click", async () => {
 });
 $("again").addEventListener("click", () => pdfOpts && html2pdf().set(pdfOpts).from($("doc").firstElementChild).save());
 </script>
+<script>document.querySelectorAll(".lang a").forEach(a=>a.addEventListener("click",()=>{try{localStorage.setItem("334lang",a.getAttribute("hreflang"))}catch(e){}}))</script>
 </body>
 </html>

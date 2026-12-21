@@ -240,5 +240,6 @@ $("alerts").innerHTML = anomalies.slice(-6).reverse().map(a => {
 }).join("") || "<li>" + TX.none + "</li>";
 update();
 </script>
+<script>document.querySelectorAll(".lang a").forEach(a=>a.addEventListener("click",()=>{try{localStorage.setItem("334lang",a.getAttribute("hreflang"))}catch(e){}}))</script>
 </body>
 </html>
