@@ -327,16 +327,21 @@ function indicative() {
 }
 
 let pdfOpts, summary = "";
+const GO = $("go"), GO_TXT = GO.textContent;
+function shake(els){ els.forEach(el => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); setTimeout(() => el.classList.remove("shake"), 600); }); }
+function fail(msg, els){ $("err").textContent = msg; shake([GO].concat(els || [])); }
+function busy(on){ if (on) { GO.disabled = true; GO.dataset.state = "loading"; } else { GO.disabled = false; delete GO.dataset.state; } }
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const req = [...form.querySelectorAll("[required]")];
   let bad = req.filter(el => el.type === "checkbox" ? !el.checked : !el.value.trim());
   req.forEach(el => el.setAttribute("aria-invalid", bad.includes(el)));
-  if (bad.length) { $("err").textContent = t("required"); return bad[0].focus(); }
-  if (!$("service").value) { $("err").textContent = t("service_req"); return $("chips").querySelector("button").focus(); }
-  if ($("hp").value || Date.now() - T0 < 3000) { if (Date.now() - T0 < 3000 && !$("hp").value) { $("err").textContent = t("slow"); return; } $("done").classList.add("on"); return; }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("email").value.trim())) { $("email").setAttribute("aria-invalid", true); $("err").textContent = t("email"); return $("email").focus(); }
+  if (bad.length) { fail(t("required"), bad.filter(el => el.type !== "checkbox")); return bad[0].focus(); }
+  if (!$("service").value) { fail(t("service_req"), [$("chips")]); return $("chips").querySelector("button").focus(); }
+  if ($("hp").value || Date.now() - T0 < 3000) { if (Date.now() - T0 < 3000 && !$("hp").value) { fail(t("slow")); return; } $("done").classList.add("on"); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("email").value.trim())) { $("email").setAttribute("aria-invalid", true); fail(t("email"), [$("email")]); return $("email").focus(); }
   $("err").textContent = "";
+  busy(true);
 
   const now = new Date();
   const ref = "Q-" + now.toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
@@ -375,6 +380,7 @@ form.addEventListener("submit", async e => {
   }
   if (sent) { $("done-h").textContent = t("sent_h"); $("done-p").textContent = t("sent_p") + " " + ref; $("done").querySelector(".actions").style.display = "none"; $("done").querySelector(".hint").style.display = "none"; }
   if (window.goatcounter && goatcounter.count) goatcounter.count({path: "quote-prepared-" + ($("service").value || "none"), title: "Quote prepared", event: true});
+  GO.disabled = true; GO.dataset.state = "ok"; GO.insertAdjacentHTML("afterbegin",'<svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'); GO.setAttribute("aria-label", GO_TXT);
   $("done").classList.add("on");
   $("done").scrollIntoView({behavior: "smooth"});
 });

@@ -818,7 +818,13 @@
   "One second, please, then send again.": "لحظة من فضلك، ثم أعد الإرسال.",
   "Please choose a service.": "اختر خدمة.",
   "Send my request": "أرسل طلبي",
-  "Demo assistant: a simulated AI chatbot, not a real person. It answers only from the content of this site. Nothing you type is stored or sent. Do not enter confidential data.": "مساعد تجريبي: روبوت دردشة ذكاء اصطناعي محاكى وليس شخصًا حقيقيًا. يجيب فقط من محتوى هذا الموقع. لا يُخزَّن ولا يُرسَل شيء مما تكتبه. لا تُدخل بيانات سرية."
+  "Demo assistant: a simulated AI chatbot, not a real person. It answers only from the content of this site. Nothing you type is stored or sent. Do not enter confidential data.": "مساعد تجريبي: روبوت دردشة ذكاء اصطناعي محاكى وليس شخصًا حقيقيًا. يجيب فقط من محتوى هذا الموقع. لا يُخزَّن ولا يُرسَل شيء مما تكتبه. لا تُدخل بيانات سرية.",
+  "Details": "التفاصيل",
+  "Next service": "الخدمة التالية",
+  "Pause rotation": "إيقاف التدوير مؤقتًا",
+  "Play rotation": "تشغيل التدوير",
+  "Previous service": "الخدمة السابقة",
+  "Services carousel": "عرض الخدمات"
  },
  "js": {
   "Please enter your name.": "يرجى كتابة اسمك.",

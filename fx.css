@@ -1,0 +1,60 @@
+/* shared look: pill buttons, rounded cards, click feedback. Loaded by every page. */
+:root{--r-card:24px;--r-in:14px}
+.btn,button.lnk,.ctl button,.thm,#cb form button,#cb .sug button,#cb header button,#mbar .btn,.lang summary,.svc-chips button,.rail-ui button,#totop,.skip,.dlg-x{border-radius:999px}
+.btn,.ctl button,#cb form button,#cb .sug button,.svc-chips button,.rail-ui button,#totop,.thm,.lang summary,button.lnk{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:transform .38s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,background-color .25s,color .25s,border-color .25s;transform:translate(var(--mx,0px),var(--my,0px))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.9rem 1.7rem;min-height:48px;font-weight:600;border-width:1.5px;border-style:solid}
+.btn:not(.ghost)::before{content:"\2192";order:2;display:inline-block;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+[dir=rtl] .btn:not(.ghost)::before{content:"\2190"}
+.btn:not(.ghost):hover::before{transform:translateX(5px)}
+[dir=rtl] .btn:not(.ghost):hover::before{transform:translateX(-5px)}
+.btn::after,.ctl button::after,.svc-chips button::after,.rail-ui button::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s ease;pointer-events:none}
+.btn:hover::after,.ctl button:hover::after,.svc-chips button:hover::after,.rail-ui button:hover::after{transform:translateX(130%)}
+.btn:hover{transform:translate(var(--mx,0px),calc(var(--my,0px) - 3px));box-shadow:0 12px 28px rgba(0,0,0,.38),0 0 0 1px rgba(252,86,60,.45)}
+.ctl button:hover,.svc-chips button:hover,.rail-ui button:hover,#cb .sug button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.btn:active,.ctl button:active,#cb form button:active,.svc-chips button:active,.rail-ui button:active,#cb .sug button:active,#totop:active,.thm:active,button.lnk:active,.pressed{transform:scale(.94)!important;transition-duration:.08s}
+.fx-rip{position:absolute;border-radius:50%;background:currentColor;opacity:.3;transform:scale(0);animation:rip .42s ease-out forwards;pointer-events:none;z-index:-1}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{box-shadow:0 12px 28px rgba(0,0,0,.3),0 0 0 1px currentColor}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box-shadow:0 0 0 3px #172a39,0 0 0 6px #fc563c,0 0 22px 6px rgba(252,86,60,.45)}
+button.lnk{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem 1rem;min-height:44px;border:1px solid rgba(233,228,224,.32);text-decoration:none;background:rgba(233,228,224,.05);align-self:center;font-weight:600}
+button.lnk:hover{background:rgba(252,86,60,.18);border-color:var(--coral,#fc563c)}
+/* form button states */
+.btn[data-state]{pointer-events:none}
+.btn[data-state=loading]::before{content:"";width:1.05em;height:1.05em;border:2.5px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:spin .7s linear infinite;order:0;transform:none!important}
+.btn[data-state=ok]::before{content:none}
+.btn .chk{width:1.2em;height:1.2em;order:0}.btn .chk path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;animation:draw .45s .05s ease-out forwards}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{to{stroke-dashoffset:0}}
+.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.fe{display:block;color:#ff8a76;font-size:.88rem;font-weight:600;margin-top:.3rem}
+@media(prefers-reduced-motion:reduce){.btn,.ctl button,.svc-chips button,.rail-ui button{transition:none}.btn::after,.ctl button::after,.svc-chips button::after,.rail-ui button::after{display:none}.fx-rip,.btn[data-state=loading]::before,.shake,.btn .chk path{animation-duration:.01s}}
+@media(pointer:coarse){.btn,.ctl button,.svc-chips button{min-height:48px}}
+/* rounded cards everywhere */
+.demo,.case,.case.big,.glass,.app,.chart,.done,fieldset,.more>summary,dialog,#cb,.lang ul,.qdoc .box{border-radius:var(--r-card)}
+.demo{border-radius:26px}
+.col,.alert,.lead-card,.kpis div,.mini,.ass,.flowy li,.fn,.tour,.m,.room span,.chips span,.tools li,.faq,.todo{border-radius:var(--r-in)}
+.chips span,.tools li,.room span{border-radius:999px}
+.m{border-radius:18px}.lang li a{border-radius:12px}
+input,select,textarea{border-radius:14px!important}
+.hd .lang summary,.lang summary{border-radius:999px}
+
+/* one dark identity on the secondary pages (quote, forecast, legal) */
+html.dk:not(.ix){color-scheme:dark}
+html.dk:not(.ix):root,html.dk:not(.ix) :root{--paper:#172a39;--navy:#e9e4e0;--soft:#233b4f;--mute:#bfc4c6;--line:rgba(233,228,224,.22)}
+html.dk:not(.ix) body{background:#172a39;color:#e9e4e0}
+html.dk:not(.ix) input,html.dk:not(.ix) select,html.dk:not(.ix) textarea{background:#1f3548;color:#e9e4e0;border-color:rgba(233,228,224,.3)}
+html.dk:not(.ix) input::placeholder,html.dk:not(.ix) textarea::placeholder{color:#9aa5ab}
+html.dk:not(.ix) .btn{background:var(--coral);border-color:var(--coral);color:#172a39}
+html.dk:not(.ix) .btn.ghost,html.dk:not(.ix) .btn.sec{background:transparent;color:#e9e4e0;border-color:rgba(233,228,224,.5)}
+html.dk:not(.ix) .svc-chips button{background:#1f3548;color:#e9e4e0;border-color:rgba(233,228,224,.3)}
+html.dk:not(.ix) .svc-chips button[aria-checked=true]{background:var(--coral);color:#172a39;border-color:var(--coral)}
+html.dk:not(.ix) .done,html.dk:not(.ix) .lang ul{background:#1f3548;color:#e9e4e0}
+html.dk:not(.ix) .lang li a{color:#e9e4e0}
+html.dk:not(.ix) .lang li a:hover{background:#172a39}
+html.dk:not(.ix) .hd{background:#101f2b}
+html.dk:not(.ix) a{color:#e9e4e0}
+html.dk:not(.ix) .qdoc,html.dk:not(.ix) .qdoc *{color-scheme:light}
+html.dk:not(.ix) .err{color:#ff9b8a}
+html.dk:not(.ix) .hd,html.dk:not(.ix) .hd h1,html.dk:not(.ix) .hd p,html.dk:not(.ix) .hd a,html.dk:not(.ix) .brand,html.dk:not(.ix) .lang summary{color:#e9e4e0}
+html.dk:not(.ix) .lang summary{background:#1f3548;border-color:rgba(233,228,224,.35)}

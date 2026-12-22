@@ -816,7 +816,13 @@
   "One second, please, then send again.": "Un segundo, por favor, y vuelva a enviar.",
   "Please choose a service.": "Elija un servicio.",
   "Send my request": "Enviar mi solicitud",
-  "Demo assistant: a simulated AI chatbot, not a real person. It answers only from the content of this site. Nothing you type is stored or sent. Do not enter confidential data.": "Asistente de demostración: un chatbot de IA simulado, no una persona real. Responde solo con el contenido de este sitio. Nada de lo que escriba se guarda ni se envía. No introduzca datos confidenciales."
+  "Demo assistant: a simulated AI chatbot, not a real person. It answers only from the content of this site. Nothing you type is stored or sent. Do not enter confidential data.": "Asistente de demostración: un chatbot de IA simulado, no una persona real. Responde solo con el contenido de este sitio. Nada de lo que escriba se guarda ni se envía. No introduzca datos confidenciales.",
+  "Details": "Detalles",
+  "Next service": "Servicio siguiente",
+  "Pause rotation": "Pausar rotación",
+  "Play rotation": "Reanudar rotación",
+  "Previous service": "Servicio anterior",
+  "Services carousel": "Carrusel de servicios"
  },
  "js": {
   "Please enter your name.": "Indique su nombre.",
