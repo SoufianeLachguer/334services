@@ -128,7 +128,7 @@ SKIP = {"fr": "Aller au contenu", "en": "Skip to content", "es": "Saltar al cont
 def footer_nav(lang, current):
     links = "".join(f'<a href="{p}">{textpages2.NAV[p][lang]}</a>' for p in textpages2.NAV if p != current)
     return f'<nav class="legal" aria-label="Legal">{links}</nav>'
-CSS += "\n.legal{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}.legal a{font-weight:500}\n.skip{position:absolute;top:-4rem;left:.5rem;background:#fc563c;color:#172a39;padding:.6rem 1rem;z-index:9}.skip:focus{top:.5rem}\n@media(prefers-color-scheme:dark){:root{--paper:#172a39;--navy:#e9e4e0;--soft:#233b4f;--mute:#bfc4c6;--line:rgba(233,228,224,.25)}.lang ul{background:#233b4f}}\n@media print{.top,.legal{display:none}body{background:#fff;color:#000}}"
+CSS += "\n.legal{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}.legal a{font-weight:500}\n.skip{position:absolute;top:-4rem;left:.5rem;background:#fc563c;color:#172a39;padding:.6rem 1rem;z-index:9}.skip:focus{top:.5rem}\n\n@media print{.top,.legal{display:none}body{background:#fff;color:#000}}"
 
 CSS += """
 body{padding:0}
