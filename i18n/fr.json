@@ -774,7 +774,14 @@
   "Pick a question": "Choisir une question",
   "Visit a room": "Visiter une pièce",
   "excl. VAT": "HT",
-  "excl. VAT, fixed before we start": "HT, fixé avant de commencer"
+  "excl. VAT, fixed before we start": "HT, fixé avant de commencer",
+  "Railway operations 2024-2025": "Exploitation ferroviaire 2024-2025",
+  "AI agents in production in 2026": "Agents IA en production en 2026",
+  "Fixed price before we start": "Prix fixe avant de commencer",
+  "Fixed prices, excl. VAT.": "Prix fixes, HT.",
+  "One AI agency, one senior engineer in your team.": "Une AI Agency, un ingénieur senior dans votre équipe.",
+  "I join your teams, build on your real data, then deploy, train your people and hand over. Pick one service or combine several, from a quick win to a long mission.": "Je rejoins vos équipes, je construis sur vos données réelles, puis je déploie, je forme vos équipes et je passe la main. Un seul service ou plusieurs, du quick win à la mission longue.",
+  "An AI engineer inside your team: AI agents, prediction and custom software, until it works": "Un ingénieur IA dans votre équipe : agents IA, prédiction et logiciels sur mesure, jusqu'à l'usage terrain"
  },
  "js": {
   "Please enter your name.": "Merci d'indiquer votre nom.",

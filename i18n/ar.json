@@ -773,7 +773,14 @@
   "Pick a question": "اختر سؤالًا",
   "Visit a room": "زر غرفة",
   "excl. VAT": "دون ضريبة القيمة المضافة",
-  "excl. VAT, fixed before we start": "دون ضريبة القيمة المضافة، ويُحدَّد قبل البدء"
+  "excl. VAT, fixed before we start": "دون ضريبة القيمة المضافة، ويُحدَّد قبل البدء",
+  "Railway operations 2024-2025": "التشغيل السككي 2024-2025",
+  "AI agents in production in 2026": "وكلاء ذكاء اصطناعي قيد التشغيل في 2026",
+  "Fixed price before we start": "سعر ثابت قبل البدء",
+  "Fixed prices, excl. VAT.": "أسعار ثابتة، دون ضريبة القيمة المضافة.",
+  "One AI agency, one senior engineer in your team.": "وكالة ذكاء اصطناعي، ومهندس خبير داخل فريقك.",
+  "I join your teams, build on your real data, then deploy, train your people and hand over. Pick one service or combine several, from a quick win to a long mission.": "أنضم إلى فرقك وأبني على بياناتك الفعلية، ثم أنشر وأدرّب فريقك وأسلّم المشروع. خدمة واحدة أو عدة خدمات، من نتيجة سريعة إلى مهمة طويلة.",
+  "An AI engineer inside your team: AI agents, prediction and custom software, until it works": "مهندس ذكاء اصطناعي داخل فريقك: وكلاء ذكاء اصطناعي وتنبؤ وبرمجيات مخصصة، حتى تعمل الحلول فعليًا"
  },
  "js": {
   "Please enter your name.": "يرجى كتابة اسمك.",
