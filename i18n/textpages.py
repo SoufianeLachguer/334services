@@ -10,7 +10,7 @@ PAGES = {
   "sections": [
    ("How to reach me", [("ul", [f"Email: {MAIL}", f"A call: choose 15, 30 or 60 minutes at {CAL}", f'<a href="{LI}">LinkedIn company page</a>'])]),
    ("Quotes", ["Every quote request receives a detailed quote within 48 hours."]),
-   ("What the Run plan covers", ["Retraining, accuracy tracking, alert tuning and support as your data changes. From €190/month, no minimum term, cancel any month."]),
+   ("What the Run plan covers", ["Retraining, accuracy tracking, alert tuning and support as your data changes. From €90/month, no minimum term, cancel any month."]),
    ("What is not covered", ["New features and new data sources are quoted separately before any work starts."]),
    ("Time zone", ["Booking times are shown in your own time zone. My reference time zone is Europe/Paris."]),
   ]},
@@ -18,7 +18,7 @@ PAGES = {
   "sections": [
    ("Comment me joindre", [("ul", [f"E-mail : {MAIL}", f"Un appel : choisissez 15, 30 ou 60 minutes sur {CAL}", f'<a href="{LI}">Page LinkedIn de l\'entreprise</a>'])]),
    ("Devis", ["Chaque demande de devis reçoit un devis détaillé sous 48 heures."]),
-   ("Ce que couvre le suivi (Run)", ["Réentraînement, suivi de la précision, réglage des alertes et support à mesure que vos données évoluent. À partir de 190 €/mois, sans engagement, résiliable chaque mois."]),
+   ("Ce que couvre le suivi (Run)", ["Réentraînement, suivi de la précision, réglage des alertes et support à mesure que vos données évoluent. À partir de 90 €/mois, sans engagement, résiliable chaque mois."]),
    ("Ce qui n'est pas couvert", ["Les nouvelles fonctionnalités et les nouvelles sources de données font l'objet d'un devis séparé avant tout travail."]),
    ("Fuseau horaire", ["Les créneaux de rendez-vous s'affichent dans votre fuseau horaire. Mon fuseau de référence est Europe/Paris."]),
   ]},
@@ -26,7 +26,7 @@ PAGES = {
   "sections": [
    ("Cómo contactarme", [("ul", [f"Correo: {MAIL}", f"Una llamada: elija 15, 30 o 60 minutos en {CAL}", f'<a href="{LI}">Página de LinkedIn de la empresa</a>'])]),
    ("Presupuestos", ["Cada solicitud de presupuesto recibe un presupuesto detallado en 48 horas."]),
-   ("Qué cubre el seguimiento (Run)", ["Reentrenamiento, seguimiento de la precisión, ajuste de alertas y soporte a medida que cambian sus datos. Desde 190 €/mes, sin permanencia, cancelable cada mes."]),
+   ("Qué cubre el seguimiento (Run)", ["Reentrenamiento, seguimiento de la precisión, ajuste de alertas y soporte a medida que cambian sus datos. Desde 90 €/mes, sin permanencia, cancelable cada mes."]),
    ("Qué no está cubierto", ["Las nuevas funcionalidades y las nuevas fuentes de datos se presupuestan aparte antes de empezar cualquier trabajo."]),
    ("Zona horaria", ["Los horarios de reserva se muestran en su zona horaria. Mi zona horaria de referencia es Europe/Paris."]),
   ]},
@@ -34,7 +34,7 @@ PAGES = {
   "sections": [
    ("كيف تتواصل معي", [("ul", [f"البريد الإلكتروني: {MAIL}", f"مكالمة: اختر 15 أو 30 أو 60 دقيقة عبر {CAL}", f'<a href="{LI}">صفحة الشركة على LinkedIn</a>'])]),
    ("عروض الأسعار", ["يصلك عرض سعر مفصل خلال 48 ساعة من كل طلب."]),
-   ("ما الذي تغطيه المتابعة (Run)", ["إعادة التدريب، ومتابعة الدقة، وضبط التنبيهات، والدعم مع تطور بياناتك. ابتداءً من 190 € شهريًا، دون حد أدنى للمدة، ويمكن الإلغاء في أي شهر."]),
+   ("ما الذي تغطيه المتابعة (Run)", ["إعادة التدريب، ومتابعة الدقة، وضبط التنبيهات، والدعم مع تطور بياناتك. ابتداءً من 90 € شهريًا، دون حد أدنى للمدة، ويمكن الإلغاء في أي شهر."]),
    ("ما لا تشمله", ["تُسعَّر الميزات الجديدة ومصادر البيانات الجديدة بشكل منفصل قبل بدء أي عمل."]),
    ("المنطقة الزمنية", ["تظهر مواعيد الحجز بحسب منطقتك الزمنية. منطقتي الزمنية المرجعية هي Europe/Paris."]),
   ]},
