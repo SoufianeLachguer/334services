@@ -895,7 +895,14 @@
   "Automation": "Automatización",
   "View service": "Ver el servicio",
   "View project": "Ver el proyecto",
-  "Manifesto": "Manifiesto"
+  "Manifesto": "Manifiesto",
+  "Region": "Región",
+  "Europe (EU)": "Europa (UE)",
+  "Middle East (Gulf)": "Oriente Medio (Golfo)",
+  "North America": "Norteamérica",
+  "Prices for your region are being set. Describe your need and I send you a quote.": "Las tarifas de su región se están definiendo. Describa su necesidad y le envío un presupuesto.",
+  "One engineer, from your business question to a working tool. Each service has a demo you can play with; all examples are simulated demo data.": "Un solo ingeniero, de su pregunta de negocio a una herramienta que funciona. Cada servicio tiene una demo que puede probar; todos los ejemplos son datos de demostración simulados.",
+  "Portfolio project, not a client engagement": "Proyecto de portfolio, no un encargo de cliente"
  },
  "js": {
   "Please enter your name.": "Indique su nombre.",

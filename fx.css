@@ -65,3 +65,4 @@ html.dk:not(.ix) .lang summary{background:#1f3548;border-color:rgba(233,228,224,
 .rail-modes button:focus-visible{outline:3px solid #fc563c;outline-offset:3px}
 dialog .dlg-x{border-radius:50%}
 html:not(.js) #hud{display:none!important}
+.region-sel:focus-visible{outline:3px solid #fc563c;outline-offset:3px}

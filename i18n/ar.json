@@ -897,7 +897,14 @@
   "Automation": "أتمتة",
   "View service": "عرض الخدمة",
   "View project": "عرض المشروع",
-  "Manifesto": "بيان"
+  "Manifesto": "بيان",
+  "Region": "المنطقة",
+  "Europe (EU)": "أوروبا (الاتحاد الأوروبي)",
+  "Middle East (Gulf)": "الشرق الأوسط (الخليج)",
+  "North America": "أمريكا الشمالية",
+  "Prices for your region are being set. Describe your need and I send you a quote.": "أسعار منطقتك قيد التحديد. صف لي حاجتك وسأرسل لك عرض سعر.",
+  "One engineer, from your business question to a working tool. Each service has a demo you can play with; all examples are simulated demo data.": "مهندس واحد، من سؤال عملك إلى أداة تعمل. لكل خدمة عرض تجريبي يمكنك تجربته؛ جميع الأمثلة بيانات تجريبية محاكاة.",
+  "Portfolio project, not a client engagement": "مشروع ضمن الأعمال الشخصية وليس مهمة لعميل"
  },
  "js": {
   "Please enter your name.": "يرجى كتابة اسمك.",
