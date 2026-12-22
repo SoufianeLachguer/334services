@@ -3,7 +3,7 @@ import re
   en -> racine (langue par défaut, x-default), fr -> fr/, es -> es/, ar -> ar/
 Usage : python3 i18n/build.py   (depuis la racine du dépôt)
 Les traductions sont dans i18n/<langue>.json, indexées par le texte anglais."""
-import html, json, re, os, sys
+import hashlib, html, json, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textpages
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,6 +62,9 @@ def tr_text(s, d):
     out.append(s[pos:])
     return "".join(out)
 
+def ver(f): return hashlib.sha1(open(os.path.join(ROOT, f), "rb").read()).hexdigest()[:8]
+# browsers keep files 10 minutes: a content hash in the address stops a new page from loading an old style or script
+VER = {f: ver(f) for f in ("app.js", "sub.js", "imm.css", "fx.css", "fx.js", "fonts/fonts.css")}
 def finish(s, lang, page, pdir):
     """Étapes communes : chemins, menu, SEO, langue, police arabe."""
     P = prefix(lang)
@@ -89,6 +92,7 @@ def finish(s, lang, page, pdir):
     s = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com[^>]*>', _font, s)
     for k, dv in DEFAULTS.items():
         if CFG[k] != dv: s = s.replace(dv, CFG[k])
+    for f, v in VER.items(): s = s.replace(f'"{P}{f}"', f'"{P}{f}?v={v}"')
     d = ROOT if lang == "en" else os.path.join(ROOT, lang)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, page), "w", encoding="utf-8").write(s)

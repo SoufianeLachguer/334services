@@ -277,7 +277,7 @@ function init() {
     const lv = (1 - sstep(0, vh * 0.7, y)) + sstep(T3 - vh * 0.5, T3 - vh * 0.05, y) * (mb ? 0 : 1);
     const L = clamp(lv);
     logo.visible = L > 0.01; logo.scale.setScalar((mb ? 0.36 : 0.56) * (0.3 + 0.7 * L));
-    logo.position.set(mb ? 0 : SG * 4.05, mb ? 1.5 : 0, 0.3);
+    logo.position.set(mb ? 0 : SG * Math.max(4.05, halfW - 2.05), mb ? 1.5 : 0, 0.3);
     logo.rotation.y = Math.sin(tt * 0.6) * 0.5 + Math.min(y * 0.00002, 0.15) + mouseS.x * 0.5; logo.rotation.x = mouseS.y * -0.4 + Math.sin(tt * 0.6) * 0.1;
     /* devices */
     const vis = sstep(T1 - vh * 0.9, T1 - vh * 0.15, y) * (1 - sstep(T1 + vh * 0.15, T1 + vh * 0.85, y));
