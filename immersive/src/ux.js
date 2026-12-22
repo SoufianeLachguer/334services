@@ -117,6 +117,8 @@ function portrait() {
 function beforeAfter() {
   const b = $(".ba"); if (!b) return; const i = $("input", b); let touched = false;
   const set = () => b.style.setProperty("--x", i.value + "%");
+  /* the two windows are drawn at a fixed size, then scaled to the frame */
+  const fit = () => b.style.setProperty("--k", b.clientWidth / (b.clientWidth < 700 ? 600 : 1200)); fit(); new ResizeObserver(fit).observe(b);
   i.addEventListener("input", () => { touched = true; set(); }); set();
   if (RM) return;
   /* one short sweep on first view shows that it can be dragged */

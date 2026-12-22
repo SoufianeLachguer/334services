@@ -64,7 +64,7 @@ def tr_text(s, d):
 
 def ver(f): return hashlib.sha1(open(os.path.join(ROOT, f), "rb").read()).hexdigest()[:8]
 # browsers keep files 10 minutes: a content hash in the address stops a new page from loading an old style or script
-VER = {f: ver(f) for f in ("app.js", "sub.js", "imm.css", "fx.css", "fx.js", "fonts/fonts.css")}
+VER = {f: ver(f) for f in ("app.js", "sub.js", "imm.css", "fx.css", "fx.js", "fonts/fonts.css", "fonts/imm.css")}
 def finish(s, lang, page, pdir):
     """Étapes communes : chemins, menu, SEO, langue, police arabe."""
     P = prefix(lang)
@@ -73,7 +73,7 @@ def finish(s, lang, page, pdir):
         s = s.replace('srcset="img/', f'srcset="{P}img/').replace('src="img/', f'src="{P}img/').replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"')
     IM = page in IMMP
     if IM and lang != "en":
-        for f in ("app.js", "sub.js", "imm.css", "fonts/fonts.css"): s = s.replace(f'"{f}"', f'"{P}{f}"')
+        for f in ("app.js", "sub.js", "imm.css", "fonts/fonts.css", "fonts/imm.css", "fonts/mona-latin.woff2"): s = s.replace(f'"{f}"', f'"{P}{f}"')
     if page != "index.html": s = s.replace('href="index.html#', 'href="classic.html#')
     if IM and page != "index.html": s = re.sub(r"(<title>[^<]*)</title>", r"\1 | 334 Services</title>", s, count=1)
     s = s.replace('href="index.html"', 'href="./"')
@@ -173,6 +173,6 @@ for page in FULL + SMALL:
 out.append("</urlset>")
 open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(out).replace(DEFAULTS["base"], BASE) + "\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
-skip = {"#N/A", "#REF!", "Lille", "Lyon", "Nantes", "Nice", "Paris", "report_v3_FINAL_final2.xlsx", "[attr] Soufiane Lachguer", "334 Services", "EN", "English", "Français", "Español", "SL", "Soufiane Lachguer", "Soufiane LACHGUER", "Python", "SQL", "Scala", "LightGBM", "LLM/RAG", "Power BI", "n8n", "LLM", "RAG", "Random Forest", "LSTM", "ARIMA", "334service@gmail.com", "LinkedIn", "ERP", "CRM", "Data & AI", "334 Services · Soufiane Lachguer", "334service@gmail.com · soufianelachguer.github.io/334services", "NDA", "Budget", "Format", "Service", "Client", "Date:", "Email", "Sector", "Phone", "City", "Country", "Company", "Size", "History", "Forward deployed engineering", "Forward Deployed Engineer", "Forecast", "0 °C"}
+skip = {"+0.5 %", "+1.0 %", "+1.6 %", "+3.0 %", "+3.3 %", "-4.0 %", "-7.8 %", "0.5K", "0K", "1.5K", "1K", "2.5K", "2K", "C", "D", "E", "F", "G", "H", "v", "Aptos Narrow", "Power BI", "Gmail", "Facebook", "Instagram", "TikTok", "Rennes", "fx", "G10", "B", "I", "U", "A", "X", "SL", "#N/A", "#REF!", "Lille", "Lyon", "Nantes", "Nice", "Paris", "report_v3_FINAL_final2.xlsx", "[attr] Soufiane Lachguer", "334 Services", "EN", "English", "Français", "Español", "SL", "Soufiane Lachguer", "Soufiane LACHGUER", "Python", "SQL", "Scala", "LightGBM", "LLM/RAG", "Power BI", "n8n", "LLM", "RAG", "Random Forest", "LSTM", "ARIMA", "334service@gmail.com", "LinkedIn", "ERP", "CRM", "Data & AI", "334 Services · Soufiane Lachguer", "334service@gmail.com · soufianelachguer.github.io/334services", "NDA", "Budget", "Format", "Service", "Client", "Date:", "Email", "Sector", "Phone", "City", "Country", "Company", "Size", "History", "Forward deployed engineering", "Forward Deployed Engineer", "Forecast", "0 °C"}
 left = sorted(m for m in missing if m not in skip)
 print("Untranslated:", left if left else "none")

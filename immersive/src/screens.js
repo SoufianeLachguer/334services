@@ -9,7 +9,7 @@ function rr(c, x, y, w, h, r, fill, stroke) {
   if (fill) { c.fillStyle = fill; c.fill(); }
   if (stroke) { c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); }
 }
-function font(c, px, w = 500, f = "Public Sans") { c.font = `${w} ${px}px "${f}", system-ui, sans-serif`; }
+function font(c, px, w = 500, f = "Mona Sans") { c.font = `${w} ${px}px "${f}", system-ui, sans-serif`; }
 function wrap(c, text, x, y, maxW, lh, limit = 99) {
   const words = text.split(" "); let line = "", n = 0;
   for (const w of words) {
@@ -67,7 +67,7 @@ const D = [
       c.globalAlpha = a; c.fillStyle = late ? CO : IV; c.beginPath(); c.arc(335, 200 + i * 62, 12, 0, 6.3); c.fill();
       font(c, 24, 600); c.fillText(s, 365, 209 + i * 62); c.globalAlpha = 1;
     });
-    const n = Math.round(7 * ease(seg(t, 1, 1.6))); font(c, 190, 800, "Bricolage Grotesque"); c.fillStyle = CO; c.fillText(String(n), 790, 330);
+    const n = Math.round(7 * ease(seg(t, 1, 1.6))); font(c, 190, 800, "Mona Sans"); c.fillStyle = CO; c.fillText(String(n), 790, 330);
     font(c, 24, 600); c.fillStyle = GR; c.fillText(T("a_late"), 790, 372);
     for (let i = 0; i < 10; i++) { const h = (40 + (i * 37) % 120) * ease(seg(t, 2 + i * 0.12, 0.8)); rr(c, 790 + i * 42, 640 - h, 30, h, 8, i === 6 ? CO : "rgba(233,228,224,.5)") }
     rr(c, 310, 470, 400, 110, 26, "#2c4a63"); font(c, 22, 600); c.fillStyle = IV; wrap(c, T("a_al"), 340, 515, 340, 30, 2);
@@ -138,7 +138,7 @@ const D = [
 /* ---- phone 390x844 ---- */
 const M = [
   (c, W, H, t, T) => { frame(c, W, H, T("d_title"), T, true); font(c, 20, 600); let y = 150; rr(c, 30, y, W - 60, 90, 28, CO); c.fillStyle = BG; wrap(c, typed(T("d_q"), t, 0.4, 36), 52, y + 34, W - 100, 26, 3); const a = ease(seg(t, 4, 0.5)); y = 270; if (a > 0) { c.globalAlpha = a; rr(c, 20, y, W - 60, 230, 26, "#2c4a63"); c.fillStyle = IV; font(c, 21, 500); wrap(c, typed(T("d_a"), t, 4.2, 36), 42, y + 40, W - 104, 29, 6); c.globalAlpha = 1 } chip(c, T("d_s1"), 24, 540, 17, seg(t, 7.4, 0.4), true) },
-  (c, W, H, t, T) => { frame(c, W, H, T("a_title"), T, true); font(c, 24, 700); c.fillStyle = IV; c.fillText(T("a_q"), 28, 160); [T("a_s1"), T("a_s2"), T("a_s3"), T("a_s4")].forEach((s, i) => { const a = ease(seg(t, 0.5 + i * 0.9, 0.5)); c.globalAlpha = a; c.fillStyle = i === 2 ? CO : IV; c.beginPath(); c.arc(40, 220 + i * 56, 10, 0, 6.3); c.fill(); font(c, 21, 600); c.fillText(s, 66, 227 + i * 56); c.globalAlpha = 1 }); font(c, 130, 800, "Bricolage Grotesque"); c.fillStyle = CO; c.fillText(String(Math.round(7 * ease(seg(t, 1, 1.6)))), 28, 560); font(c, 20, 600); c.fillStyle = GR; c.fillText(T("a_late"), 28, 596) },
+  (c, W, H, t, T) => { frame(c, W, H, T("a_title"), T, true); font(c, 24, 700); c.fillStyle = IV; c.fillText(T("a_q"), 28, 160); [T("a_s1"), T("a_s2"), T("a_s3"), T("a_s4")].forEach((s, i) => { const a = ease(seg(t, 0.5 + i * 0.9, 0.5)); c.globalAlpha = a; c.fillStyle = i === 2 ? CO : IV; c.beginPath(); c.arc(40, 220 + i * 56, 10, 0, 6.3); c.fill(); font(c, 21, 600); c.fillText(s, 66, 227 + i * 56); c.globalAlpha = 1 }); font(c, 130, 800, "Mona Sans"); c.fillStyle = CO; c.fillText(String(Math.round(7 * ease(seg(t, 1, 1.6)))), 28, 560); font(c, 20, 600); c.fillStyle = GR; c.fillText(T("a_late"), 28, 596) },
   (c, W, H, t, T) => { frame(c, W, H, "AI", T, true); let y = 130; y += bubble(c, T("c_b1"), 20, y, 290, true, ease(seg(t, 0.4, 0.5)), 20, 370); y += bubble(c, T("c_b2"), 20, y, 300, false, ease(seg(t, 2, 0.5)), 20, 370); y += bubble(c, T("c_b3"), 20, y, 250, true, ease(seg(t, 3.8, 0.5)), 20, 370); y += bubble(c, T("c_b4"), 20, y, 300, false, ease(seg(t, 5.6, 0.5)), 20, 370); chip(c, T("c_chip"), 24, y + 8, 18, ease(seg(t, 7.2, 0.5)), true) },
   (c, W, H, t, T) => { frame(c, W, H, T("f_title"), T, true); const x0 = 24, y0 = 520, gw = 340, gh = 260, f = (i) => .45 + .18 * Math.sin(i * .5) + .08 * Math.sin(i * 1.9) + i * .004, nh = 40, nf = 18, tot = nh + nf, px = (i) => x0 + i / tot * gw, py = (v) => y0 - v * gh * 1.2; c.strokeStyle = IV; c.lineWidth = 3; c.beginPath(); for (let i = 0; i <= seg(t, .4, 3) * nh; i++) { i ? c.lineTo(px(i), py(f(i))) : c.moveTo(px(i), py(f(i))) } c.stroke(); const fa = seg(t, 3.6, 2.4); if (fa > 0) { c.setLineDash([10, 8]); c.strokeStyle = CO; c.lineWidth = 4; c.beginPath(); for (let i = 0; i <= nf * fa; i++) { const k = nh + i; i ? c.lineTo(px(k), py(f(k))) : c.moveTo(px(k), py(f(k))) } c.stroke(); c.setLineDash([]) } font(c, 18, 600); c.fillStyle = CO; c.fillText(T("f_next"), x0, y0 + 36) },
   (c, W, H, t, T) => { frame(c, W, H, "n8n", T, true); [T("u1"), T("u2"), T("u3"), T("u4")].forEach((s, i) => { const a = ease(seg(t, .5 + i * 1.1, .7)); c.globalAlpha = a; rr(c, 30, 150 + i * 150 + (1 - a) * 50, W - 60, 116, 28, "#2c4a63", i === 3 ? CO : "rgba(233,228,224,.25)"); c.fillStyle = IV; font(c, 24, 700); c.fillText(s, 56, 218 + i * 150 + (1 - a) * 50); c.globalAlpha = 1 }) },

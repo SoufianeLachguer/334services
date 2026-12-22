@@ -141,12 +141,12 @@ function init() {
   g.setAttribute("position", new THREE.BufferAttribute(p0, 3));
   g.setAttribute("aR", new THREE.BufferAttribute(p1, 3)); g.setAttribute("aW", new THREE.BufferAttribute(p2, 3));
   g.setAttribute("aX", new THREE.BufferAttribute(rnd, 4));
-  const U = { uB: { value: 0 }, uT: { value: 0 }, uM: { value: 0 }, uMouse: { value: new THREE.Vector2(99, 99) }, uPx: { value: renderer.getPixelRatio() }, uSv: { value: 0 }, uMob: { value: 0 }, uMa: { value: 0 } };
+  const U = { uA: { value: 0 }, uB: { value: 0 }, uT: { value: 0 }, uM: { value: 0 }, uMouse: { value: new THREE.Vector2(99, 99) }, uPx: { value: renderer.getPixelRatio() }, uSv: { value: 0 }, uMob: { value: 0 }, uMa: { value: 0 } };
   const pmat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: `
       attribute vec3 aR; attribute vec3 aW; attribute vec4 aX;
-      uniform float uT,uM,uPx,uSv,uMob,uMa,uB; uniform vec2 uMouse;
+      uniform float uA,uT,uM,uPx,uSv,uMob,uMa,uB; uniform vec2 uMouse;
       varying float vF; varying float vC;
       void main(){
         float br = 1.0 + 0.045*sin(uT*1.1 + aX.x*6.28);
@@ -165,7 +165,7 @@ function init() {
         vec4 cp = projectionMatrix * viewMatrix * wp;
         float nx = cp.x/cp.w, ny = cp.y/cp.w;
         float side = mix(smoothstep(-0.55, 0.05, nx), smoothstep(-0.3, 0.2, ny), uMob);
-        vF = (1.0 - 0.7*uSv*(1.0-side)) * (1.0 - 0.45*smoothstep(1.0,1.6,uM)*(1.0-smoothstep(2.4,3.0,uM)));
+        vF = uA * (1.0 - 0.7*uSv*(1.0-side)) * (1.0 - 0.45*smoothstep(1.0,1.6,uM)*(1.0-smoothstep(2.4,3.0,uM)));
         vC = max(aX.w, f);
         gl_PointSize = (1.6 + 1.6*aX.x + f*5.0) * uPx * (9.0 / cp.w) ;
         gl_Position = cp;
@@ -193,8 +193,8 @@ function init() {
   const coral = new THREE.Mesh(chevron(true), new THREE.MeshStandardMaterial({ color: 0xfc563c, metalness: 0.7, roughness: 0.25 }));
   chrome.position.x = -1.75; coral.position.x = 1.75; logo.add(chrome, coral); scene.add(logo);
   const lc = document.createElement("canvas"); lc.width = 512; lc.height = 256; const lx = lc.getContext("2d"), ltex = new THREE.CanvasTexture(lc); ltex.colorSpace = THREE.SRGBColorSpace;
-  const drawNum = () => { lx.clearRect(0, 0, 512, 256); lx.fillStyle = "#e9e4e0"; lx.textAlign = "center"; lx.textBaseline = "middle"; lx.font = '800 190px "Bricolage Grotesque", system-ui, sans-serif'; lx.fillText("334", 256, 138); ltex.needsUpdate = true; };
-  drawNum(); document.fonts && document.fonts.load('800 190px "Bricolage Grotesque"').then(drawNum);
+  const drawNum = () => { lx.clearRect(0, 0, 512, 256); lx.fillStyle = "#e9e4e0"; lx.textAlign = "center"; lx.textBaseline = "middle"; lx.font = '800 190px "Mona Sans", system-ui, sans-serif'; lx.fillText("334", 256, 138); ltex.needsUpdate = true; };
+  drawNum(); document.fonts && document.fonts.load('800 190px "Mona Sans"').then(drawNum);
   const num = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.6), new THREE.MeshBasicMaterial({ map: ltex, transparent: true, toneMapped: false, depthWrite: false })); num.position.z = 0.1; logo.add(num);
 
   /* --- screens --- */
@@ -276,6 +276,8 @@ function init() {
     const yy = y + vh * 0.35;
     const m = sstep(T1 - vh * 0.9, T1, yy) + sstep(T2 - vh * 0.9, T2, yy) + sstep(T3 - vh * 1.0, T3 - vh * 0.1, yy);
     U.uM.value = RM ? Math.round(m) : m; U.uT.value = tt;
+    /* dots only behind the services, the other sections stay calm */
+    const pa = sstep(T1 - vh * 0.9, T1 - vh * 0.3, y) * (1 - sstep(T1 + vh * 0.1, T1 + vh * 0.7, y)); U.uA.value = pa * 0.75; pts.visible = pa > 0.01;
     const inSvc = Math.abs(y - T1) < vh * 0.65;
     U.uSv.value += ((inSvc ? 1 : 0) - U.uSv.value) * 0.12;
     if (cur < 0) { setItem(0); tScr = RM ? 12 : 0; }

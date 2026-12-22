@@ -1,7 +1,9 @@
 """Generates src/index.html (home), src/about.html and src/service-*.html from the content of src/classic.html.
 Run:  python3 immersive/gen_pages.py   then   python3 i18n/build.py
 No text is invented here: every sentence comes from classic.html or is a new string translated in i18n/*.json."""
-import re, os
+import re, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import report
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 src = open(R + "src/classic.html", encoding="utf-8").read()
 TX = open(R + "immersive/tx.html", encoding="utf-8").read()
@@ -37,7 +39,7 @@ LEFT, RIGHT = ARW("M15 5l-7 7 7 7"), ARW("M9 5l7 7-7 7")
 
 def nav(home):
     p = "" if home else "./"
-    items = [("svc", "Services"), ("work", "Projects"), ("pricing", "Pricing"), ("contact", "Contact")]
+    items = [("svc", "Services"), ("work", "Projects"), ("pricing", "Pricing"), ("contact", "Contact"), ("about", "About")]
     return '<nav class="nv" aria-label="Sections">' + "".join('<a href="%s#%s" data-s="%s"%s>%s</a>' % (p, k, k, ' aria-current="true"' if (not home and k == "svc" and PAGE_SVC) else "", t) for k, t in items) + "</nav>"
 
 PAGE_SVC = False
@@ -51,7 +53,8 @@ def head(title, desc, extra="", og=True):
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#172a39">
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" href="fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/imm.css">
 <link rel="stylesheet" href="imm.css">
 <!--SEO-->
 {extra}
@@ -113,12 +116,17 @@ for i, (img, alt, t) in enumerate(projs):
     q = (re.search(r"\?s=([a-z]+)", go2.group(1)) if go2 else None); rel = {"auto": "automation"}.get(q.group(1), q.group(1)) if q else "predict"
     cta = f'<p class="pj-cta"><a class="pill solid" href="service-{rel}.html">See the related service</a></p>'
     PD.append(f'<div class="pj-data" data-i="{i}" hidden><div class="pj-img"><img src="{img}" alt="{alt}" width="1600" height="1000">{cta}</div><div class="pj-body"><p class="where">{where.group(1) if where else ""}</p><h3>{h3}</h3><h4>The need</h4><p>{need}</p><h4>What was done</h4><ul class="did">{did.group(1) if did else ""}</ul><h4>The result</h4><p class="ph">{{Result to add: figures, time saved, client feedback}}</p><ul class="tools">{"".join("<li>"+x+"</li>" for x in tools)}</ul><p class="proves">{prv.group(1) if prv else ""}</p></div></div>')
+def LOGO(name, fill, defs=""):
+    d = re.search(r' d="([^"]+)"', open(R + "immersive/logos/%s.svg" % name, encoding="utf-8").read()).group(1)
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{defs}<path fill="{fill}" d="{d}"/></svg>'
 CK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 # estimated starting prices, asked for by Soufix on 2026-12-22 (to be adjusted by him)
 PLANS = [("Standard", "Automate one repetitive task", "€1,500", "then €190/month for follow-up", ["Automated reporting, or a chatbot on your website", "Connected to 2 of your tools", "Live in about 2 weeks", "Training and documentation for your team"], "service-automation.html"),
          ("Plus", "Put AI to work across a department", "€4,500", "then €390/month for follow-up", ["Everything in Standard", "AI assistant on your documents, or lead and appointment responder", "Forecasts and alerts on your data", "Connected to 5 of your tools", "A person approves the sensitive steps"], "service-responder.html"),
          ("Ultra", "Audit, design and build the whole system", "€12,000", "then €690/month for follow-up", ["Everything in Plus", "Full audit of your processes and data", "Futuristic animated website with its chatbot", "Custom business application", "Visibility on Google and in AI answers"], "service-software.html")]
+ABUL = re.findall(r"<ul>(.*?)</ul>", re.search(r'<section id="about" class="wrap">.*?<div class="about">(.*?)</div>\s*</section>', src, re.S).group(1), re.S)[0]
 PL = [f'<article class="pl{" hot" if i == 1 else ""}" data-tilt><h3>{n}</h3><p class="pl-d">{d}</p><p class="pl-p"><small>from</small><b>{p}</b><span>{m}</span></p><ul>{"".join("<li>" + CK + "<span>" + x + "</span></li>" for x in li)}</ul><p class="pl-go"><a class="pill" href="{u}">See what is included</a></p></article>' for i, (n, d, p, m, li, u) in enumerate(PLANS)]
+XRAY2 = re.sub(r'\s*<p class="h-cta">.*?</p>', '', XRAY, flags=re.S)  # shown on the AI assistant page
 # hero: full-screen pictures (rendered for 334 in Blender, screens show the site's own demos)
 SHOTS = [("a", "Prediction and data", "service-predict.html"), ("d", "Specialised AI responder", "service-responder.html"), ("b", "AI automation and reporting", "service-automation.html"), ("c", "SEO and AI answers", "service-seo.html")]
 CAPS = "".join(f'<a class="hc{" on" if i == 0 else ""}" data-i="{i}" href="{u}">{t}</a>' for i, (k, t, u) in enumerate(SHOTS))
@@ -126,32 +134,34 @@ CHV = lambda d: '<svg viewBox="0 0 40 70" aria-hidden="true"><path d="%s" fill="
 # advisor: the four steps, one picture each
 STEPS = [("b", "First exchange", "Your advisor listens, asks questions and frames the need."), ("c", "Design and build", "The right speciality builds it, tested on your real cases."), ("d", "Deployment", "Installed in your tools, with your team trained."), ("a", "Follow-up", "Results tracked and adjusted as your work changes.")]
 ACC = "".join(f'<li class="ac{" on" if i == 0 else ""}"><button type="button" aria-expanded="{"true" if i == 0 else "false"}"><img src="img/step-{k}.webp" alt="" width="760" height="860" loading="lazy"><span class="ac-n">{i+1}</span><span class="ac-t"><b>{t}</b><span>{x}</span></span></button></li>' for i, (k, t, x) in enumerate(STEPS))
-ROWS = [("Lyon", "1 204", "#REF!"), ("Lille", "?", "987"), ("Nice", "1 118", "1 811"), ("Paris", "2 340", "#N/A"), ("Nantes", "", "640")]
 BA = f'''<section id="before" class="blk ba-s">
-  <h2>The same Monday report</h2>
-  <p class="wk-sub">Drag the handle: by hand on one side, automated on the other.</p>
+  <h2>Your Monday Excel, turned into a live report</h2>
+  <p class="wk-sub">Drag the handle to compare.</p>
   <div class="ba" style="--x:50%">
-    <div class="ba-p ba-a"><p class="ba-h">After</p><div class="ba-k"><p><b>08:00</b><span>Report sent to the team</span></p><p><b>0</b><span>cell copied by hand</span></p></div>
-      <div class="ba-c" aria-hidden="true">{"".join(f'<i style="height:{h}%"{" class=hot" if h == 92 else ""}></i>' for h in (38, 52, 47, 61, 58, 74, 69, 92, 80, 86))}</div><p class="ba-f">One alert: unusual volume on Thursday</p></div>
-    <div class="ba-p ba-b"><p class="ba-h">Before</p><p class="ba-file" dir="ltr">report_v3_FINAL_final2.xlsx</p><table aria-hidden="true" dir="ltr">{"".join("<tr>" + "".join(f'<td{" class=er" if "#" in c or c in ("?", "") else ""}>{c}</td>' for c in r) + "</tr>" for r in ROWS)}</table><p class="ba-n">Three files to merge, two versions, one missing figure</p></div>
+    <div class="ba-p ba-a" aria-hidden="true">{report.pbi()}</div>
+    <div class="ba-p ba-b" aria-hidden="true">{report.excel()}</div>
     <span class="ba-l" aria-hidden="true"><i></i></span>
-    <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+    <input type="range" min="0" max="100" value="50" aria-label="Compare the Excel file with the automated report">
   </div>
-  <p class="ba-note">Illustration with simulated data</p>
+  <p class="tiny">Simulated data. Excel and Power BI are trademarks of Microsoft.</p>
 </section>
 '''
-
+# contact: direct links, each with its logo
+SOC = [("Gmail", "mailto:334service@gmail.com", '<svg viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.320 2.690 6 6 6"/><path fill="#34a853" d="M120 108h14c3.320 0 6-2.690 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.420-8.470-11.650-14.400-7.200"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.600-4.200c-5.940-4.450-14.400-.220-14.400 7.200"/></svg>'),
+       ("Facebook", "https://www.facebook.com/people/334-Services/61597856373382/", LOGO("facebook", "#0866FF")), ("Instagram", "https://www.instagram.com/334.services/", LOGO("instagram", "url(#ig)", '<defs><radialGradient id="ig" cx=".3" cy="1.05" r="1.2"><stop offset="0" stop-color="#fd5"/><stop offset=".25" stop-color="#ff7a3c"/><stop offset=".5" stop-color="#ff2e63"/><stop offset=".75" stop-color="#c837ab"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs>')),
+       ("TikTok", "https://www.tiktok.com/@334.services?lang=fr", LOGO("tiktok", "#010101")), ("LinkedIn", "https://www.linkedin.com/company/334-services/", LOGO("linkedin", "#0A66C2"))]
+SOCS = "".join(f'<li><a href="{u}"' + ("" if u.startswith("mailto") else ' target="_blank" rel="noopener"') + f'><span>{l}</span>{t}</a></li>' for t, u, l in SOC)
 HEAD_SEO = "\n".join(filter(None, [g(r'<meta property="og:type"[^>]*>'), g(r'<meta property="og:site_name"[^>]*>'), g(r'<meta property="og:title"[^>]*>'), g(r'<meta property="og:description"[^>]*>'), g(r'<meta property="og:image"[^>]*>'), g(r'<meta name="twitter:card"[^>]*>'), g(r'<!--redir-->.*?<!--/redir-->'), g(r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@type":"ProfessionalService".*?</script>'), GCS]))
 home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta name="description" content="([^"]*)"', src).group(1), HEAD_SEO + LDJS) + LOADER + header(True) + PROG + '<canvas id="gl" aria-hidden="true"></canvas>\n<main id="main">\n' + f'''<section class="hy" id="hero">
   <picture class="hy-bg"><source media="(max-aspect-ratio:3/4)" srcset="img/hero-a-m.webp"><img src="img/hero-a.webp" alt="" width="1760" height="990" fetchpriority="high"></picture>
   <canvas class="hy-gl" aria-hidden="true"></canvas>
   <div class="hy-top">
-    <h1><span class="ln"><span>Your AI agency,</span></span><span class="ln"><span>inside your team</span></span></h1>
-    <div class="hy-r"><p>Seven specialities, one advisor in charge of your project: from the first exchange to deployment and follow-up.</p>
+    <h1><span class="ln"><span>Your repetitive work</span></span><span class="ln"><span>ends here.</span></span></h1>
+    <div class="hy-r"><p>334 Services is an AI agency. Seven specialities, one advisor from the first exchange to follow-up.</p>
       <p class="h-cta"><a class="pill solid" href="#svc">See the services</a> <a class="pill" href="#pricing">See the pricing</a></p></div>
   </div>
-  <div class="hy-m"><p class="hy-c"><span class="hy-k" dir="ltr"><b>1</b> / {len(SHOTS)}</span>{CAPS}</p><p class="hy-p">Demo screens use simulated data</p></div>
   <div class="hy-w" dir="ltr"><button type="button" class="hb hb-p" aria-label="Previous picture"><span>{CHV("M35 5L10 35l25 30")}</span></button><span class="hb"><span>3</span></span><span class="hb"><span>3</span></span><span class="hb"><span>4</span></span><button type="button" class="hb hb-n" aria-label="Next picture"><span>{CHV("M5 5l25 30L5 65")}</span></button></div>
+  <div class="hy-m"><p class="hy-c"><span class="hy-k" dir="ltr"><b>1</b> / {len(SHOTS)}</span>{CAPS}</p><p class="hy-p">Demo screens use simulated data</p></div>
 </section>
 <section id="svc">
   <div class="sv-stick">
@@ -160,7 +170,7 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
     <p class="sv-note">Demo screens use simulated data</p>
   </div>
 </section>
-{XRAY}{BA}<section id="work" class="blk">
+{BA}<section id="work" class="blk">
   <h2>Work delivered</h2>
   <p class="wk-sub">Click a project to see the need, what was built and the result.</p>
   <div class="cyl" role="group" aria-roledescription="carousel" aria-label="Projects"><div class="cyl-stage"><div class="cyl-ring">{"".join(CC)}</div></div></div>
@@ -175,19 +185,19 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
   <p class="pr-vat">Estimated starting prices, excl. VAT. The final price is fixed before we start. Follow-up is optional, with no minimum term.</p>
   <p class="pr-vat">France: add 20% VAT. Other countries: VAT shown in the quote.</p>
 </div></section>
-<section id="about" class="blk">
-  <h2>One advisor in charge of your project</h2>
-  <p class="ab-p">From the first exchange to deployment and follow-up, the same advisor follows your topic and brings in the speciality it needs.</p>
-  <ol class="acc">{ACC}</ol>
-  <a class="h-who" href="about.html"><img src="photo.jpg" alt="" width="112" height="112" loading="lazy"><span><b>Meet your advisor</b>Listens, frames, deploys and follows up</span></a>
-</section>
 <section id="contact" class="blk">
   <h2>Tell us where your team loses time</h2>
-  <p class="c-p">A few lines by e-mail are enough. Your advisor answers you personally.</p>
-  <p class="c-mail"><a href="mailto:334service@gmail.com">334service@gmail.com</a></p>
-  <p class="h-cta"><a class="pill" href="https://www.linkedin.com/company/334-services/">LinkedIn</a></p>
-  {FOOT}
+  <p class="c-p">A few lines are enough. Your advisor answers you personally.</p>
+  <ul class="soc">{SOCS}</ul>
 </section>
+<section id="about" class="cream"><div class="blk ab2">
+  <div class="ab2-t"><h2>A young AI startup, small on purpose</h2>
+    <p class="ab-p">334 Services covers seven specialities, from AI agents to websites. One advisor follows your project from the first exchange to deployment and follow-up.</p>
+    <p class="ab-p">Projects already delivered in rail transport, forecasting and AI automation. <a href="#work">See the projects</a></p></div>
+  <div class="ab2-c"><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195" loading="lazy">
+    <div><h3>Soufiane LACHGUER</h3><p class="ab2-r">CEO of 334 Services</p><p class="ab2-j">Data and AI engineer, forward deployed engineer</p><ul class="ab-ul">{ABUL}</ul><p><a class="pill" href="about.html">Full profile</a></p></div></div>
+  {FOOT}
+</div></section>
 </main>
 {TX}
 <script src="app.js" defer></script>
@@ -206,7 +216,7 @@ about = head("Soufiane Lachguer, your contact", "Data and AI engineer and forwar
     <figure class="ab-ph" data-pp><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195"></figure>
     <div class="ab-tx">
       <h1>Soufiane Lachguer</h1>
-      <p class="ab-name">Your advisor at 334 Services. Data and AI engineer, forward deployed engineer</p>
+      <p class="ab-name">CEO of 334 Services. Data and AI engineer, forward deployed engineer</p>
       <p class="ab-p">From the first exchange to deployment and follow-up, the same advisor is in charge of your project.</p>
       <ul class="ab-ul">{uls[0]}</ul>
       <h2 class="h3like">Tools and languages</h2>
@@ -215,6 +225,9 @@ about = head("Soufiane Lachguer, your contact", "Data and AI engineer and forwar
     </div>
   </div>
 </section>
+<section class="blk" id="steps"><h2>One advisor in charge of your project</h2>
+  <p class="ab-p">From the first exchange to deployment and follow-up, the same advisor follows your topic and brings in the speciality it needs.</p>
+  <ol class="acc">{ACC}</ol></section>
 <section class="blk"><p class="foot2">{FOOT}</p></section>
 </main>
 {TX}
@@ -246,10 +259,10 @@ for d in SV:
 </div></section>
 <section class="blk sp-demo" data-demo="{d["i"]}">
   <h2>See it run</h2>
-  <p class="sv-note2">Demo screens use simulated data</p>
+  <p class="sv-note2 tiny">Demo screens use simulated data</p>
   <div class="dm" aria-hidden="true"><div class="mb"><div class="mb-s"><canvas class="dm-d" width="1280" height="800"></canvas></div><div class="mb-b"></div></div><div class="ip"><canvas class="dm-m" width="390" height="844"></canvas></div></div>
 </section>
-<section class="blk"><h2>Prototype</h2><p class="ph">{{Prototype to add: live demo, video or screenshots for this service}}</p></section>
+{XRAY2 if d["slug"] == "responder" else ""}<section class="blk"><h2>Prototype</h2><p class="ph">{{Prototype to add: live demo, video or screenshots for this service}}</p></section>
 <section class="blk"><h2>Other services</h2><div class="oc-grid">{more}</div></section>
 <section class="blk"><h2>Tell me where your team loses time</h2><p class="h-cta"><a class="pill solid" href="quote.html">Request a quote</a> <a class="pill" href="{CAL}">Book a call</a></p>{FOOT}</section>
 </main>
