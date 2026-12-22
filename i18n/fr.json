@@ -941,7 +941,11 @@
   "Animated websites": "Sites web animés",
   "See the details": "Voir le détail",
   "Next project": "Projet suivant",
-  "Previous project": "Projet précédent"
+  "Previous project": "Projet précédent",
+  "What I did": "Ce que j’ai fait",
+  "The result": "Le résultat",
+  "{Result to add: figures, time saved, client feedback}": "{Résultat à ajouter : chiffres, temps gagné, retour du client}",
+  "Click a project to see the need, what I built and the result.": "Cliquez sur un projet pour voir le besoin, ce que j’ai construit et le résultat."
  },
  "js": {
   "Please enter your name.": "Merci d'indiquer votre nom.",

@@ -24,6 +24,19 @@ if (!RM && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: 0.15 });
   $$(".blk h2, .pr, .c-mail, .c-p").forEach((e) => { e.classList.add("rv"); io.observe(e) });
 }
+/* ---------- project detail dialog ---------- */
+const pjDlg = document.createElement("dialog"); pjDlg.className = "pj"; pjDlg.setAttribute("data-lenis-prevent", ""); document.body.appendChild(pjDlg);
+const pjClose = () => pjDlg.close();
+function openPj(i) {
+  const src = $$(".pj-data")[i]; if (!src) return;
+  pjDlg.innerHTML = '<button type="button" class="pj-x" aria-label="' + (TX.close || "Close") + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>' + src.innerHTML;
+  $(".pj-x", pjDlg).addEventListener("click", pjClose);
+  pjDlg.showModal(); pjDlg.scrollTop = 0; root.classList.add("modal");
+}
+pjDlg.addEventListener("click", (e) => { if (e.target === pjDlg) pjClose(); });
+pjDlg.addEventListener("close", () => root.classList.remove("modal"));
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openPj(+b.dataset.open); });
+
 /* ---------- projects cylinder (CSS 3D, works without WebGL) ---------- */
 (function cylinder() {
   const stage = $(".cyl"), ring = $(".cyl-ring"); if (!stage || !ring) return;
@@ -47,9 +60,9 @@ if (!RM && "IntersectionObserver" in window) {
   const start = () => { if (!running && vis && !document.hidden) { running = true; requestAnimationFrame(tick) } };
   const go = (d) => { idle = performance.now(); tgt = Math.round(tgt / step) * step + d * -step; start(); };
   $(".cyl-prev").addEventListener("click", () => go(-1)); $(".cyl-next").addEventListener("click", () => go(1));
-  stage.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, t: tgt }; stage.classList.add("drag"); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointerdown", (e) => { const hit = e.target.closest(".cc"); drag = { x: e.clientX, t: tgt, hit }; stage.classList.add("drag"); stage.setPointerCapture(e.pointerId); });
   stage.addEventListener("pointermove", (e) => { if (drag) { tgt = drag.t + (e.clientX - drag.x) * 0.3; idle = performance.now(); } });
-  const up = () => { if (!drag) return; drag = null; stage.classList.remove("drag"); tgt = Math.round(tgt / step) * step; idle = performance.now(); };
+  const up = (e) => { if (!drag) return; if (e && e.type === "pointerup" && drag.hit && Math.abs(e.clientX - drag.x) < 7) openPj(+drag.hit.dataset.i); drag = null; stage.classList.remove("drag"); tgt = Math.round(tgt / step) * step; idle = performance.now(); };
   stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
   stage.addEventListener("mouseenter", () => (hov = true)); stage.addEventListener("mouseleave", () => (hov = false));
   stage.setAttribute("tabindex", "0");
@@ -74,7 +87,7 @@ let cur = -1;
 const prevB = $(".sv-prev"), nextB = $(".sv-next");
 function setItem(i) {
   if (i === cur) return; cur = i;
-  items.forEach((el, k) => { el.classList.toggle("on", k === i); el.classList.toggle("nx", Math.abs(k - i) === 1); el.style.setProperty("--o", k - i); });
+  items.forEach((el, k) => { el.classList.toggle("on", k === i); el.classList.toggle("nx", Math.abs(k - i) === 1); el.classList.toggle("fx", Math.abs(k - i) === 2); el.style.setProperty("--o", Math.max(-2, Math.min(2, k - i))); el.style.setProperty("--ao", Math.min(2, Math.abs(k - i))); });
   if (prevB) prevB.disabled = i <= 0; if (nextB) nextB.disabled = i >= items.length - 1;
 }
 
@@ -205,8 +218,8 @@ function init() {
   const stick = $(".sv-stick");
   const hero = $("#hero"), svc = $("#svc"), work = $("#work"), contact = $("#contact");
   const top = (el) => el.getBoundingClientRect().top + scrollY;
-  let T1 = 0, T2 = 0, T3 = 0, svcH = 0;
-  function measure() { T1 = top(svc); T2 = top(work); T3 = top(contact); svcH = svc.offsetHeight - H; }
+  let T1 = 0, T2 = 0, T3 = 0;
+  function measure() { T1 = top(svc); T2 = top(work); T3 = top(contact); }
   addEventListener("load", () => { measure(); needs = true });
   new ResizeObserver(() => { measure(); needs = true }).observe(document.body);
 
@@ -214,7 +227,7 @@ function init() {
   if (!RM) { lenis = new Lenis({ lerp: 0.09, smoothWheel: true }); lenis.on("scroll", () => { needs = true }) }
   addEventListener("scroll", () => { needs = true }, { passive: true });
 
-  let lockUntil = 0, lockTo = 0, kick = 0, needs = true, tScr = 0, lastDraw = 0, last = performance.now(), run = true, tt = 0, hidden = false;
+  let kick = 0, needs = true, tScr = 0, lastDraw = 0, last = performance.now(), run = true, tt = 0, hidden = false;
   document.addEventListener("visibilitychange", () => { hidden = document.hidden; if (!hidden) { last = performance.now(); loop() } });
   resize(); measure();
 
@@ -226,13 +239,11 @@ function init() {
     const yy = y + vh * 0.35;
     const m = sstep(T1 - vh * 0.9, T1, yy) + sstep(T2 - vh * 0.9, T2, yy) + sstep(T3 - vh * 1.0, T3 - vh * 0.1, yy);
     U.uM.value = RM ? Math.round(m) : m; U.uT.value = tt;
-    const inSvc = y > T1 - vh * 0.5 && y < T1 + svcH + vh * 0.5;
-    const sp = clamp((y - T1) / Math.max(1, svcH));
+    const inSvc = Math.abs(y - T1) < vh * 0.65;
     U.uSv.value += ((inSvc ? 1 : 0) - U.uSv.value) * 0.12;
-    let idx = Math.min(6, Math.max(0, Math.floor(sp * 7 - 0.0001)));
-    if (now < lockUntil) idx = lockTo;
-    if (idx !== cur) { if (cur >= 0 && !RM) kick = 1; setItem(idx); tScr = RM ? 12 : 0; }
-    else if (!RM) tScr += dt;
+    if (cur < 0) { setItem(0); tScr = RM ? 12 : 0; }
+    const idx = Math.max(0, cur);
+    if (!RM) tScr += dt;
     kick *= Math.exp(-dt * 2.6); U.uB.value = kick * 0.55; pl.intensity = 90 + kick * 520; cam.position.z = 9 - kick * 0.5;
     /* mouse */
     mouseS.lerp(mouse, RM ? 1 : 0.08);
@@ -250,23 +261,24 @@ function init() {
     logo.position.set(mb ? 0 : SG * 2.7, mb ? 1.5 : 0, 0.3);
     logo.rotation.y = tt * 0.5 + y * 0.002 + mouseS.x * 0.6; logo.rotation.x = mouseS.y * -0.4 + Math.sin(tt * 0.6) * 0.1;
     /* devices */
-    const vis = sstep(T1 - vh * 0.9, T1 - vh * 0.1, y) * (1 - sstep(T1 + svcH + vh * 0.05, T1 + svcH + vh * 0.8, y));
+    const vis = sstep(T1 - vh * 0.9, T1 - vh * 0.15, y) * (1 - sstep(T1 + vh * 0.15, T1 + vh * 0.85, y));
     dev.visible = vis > 0.001;
     const rise = (1 - ease3(vis));
-    const dy = mb ? 1.25 : 0.6, dx = mb ? -0.15 : 0.5;
-    const ds = mb ? 0.66 : 0.92;
-    dev.position.set(SG * dx, dy - rise * 6, 0); dev.scale.setScalar(ds);
-    const open = sstep(T1 - vh * 0.5, T1 + vh * 0.25, y);
+    /* fit the devices into the free area above the band, measured from the real layout */
+    const topPx = mb ? 66 : 76, bt = band.getBoundingClientRect().top, availPx = Math.max(110, bt - topPx - 10), p2w = (2 * halfH) / H;
+    const ds = Math.max(0.28, Math.min(availPx * p2w / 3.05, (2 * halfW * 0.9) / 4.6, 1.1));
+    const cyPx = topPx + availPx / 2, worldY = (1 - 2 * cyPx / H) * halfH;
+    dev.position.set(SG * (mb ? -0.05 : 0.45) * ds, worldY - 1.15 * ds - rise * 6, 0); dev.scale.setScalar(ds);
+    const open = sstep(T1 - vh * 0.7, T1 - vh * 0.2, y);
     lid.rotation.x = 1.55 - (1.55 + 0.2) * (RM ? 1 : open);
     lap.rotation.y = SG * -0.38 + mouseS.x * 0.18 + (RM ? 0 : Math.sin(tt * 0.5) * 0.04); lap.rotation.x = 0.2 + mouseS.y * -0.05 - kick * 0.12; lap.scale.setScalar(1 + kick * 0.05); lid.rotation.x -= kick * 0.1;
     lap.position.set(mb ? -0.15 : -0.3, 0, 0);
-    const pin = sstep(T1 - vh * 0.6, T1 + vh * 0.1, y);
+    const pin = sstep(T1 - vh * 0.7, T1 - vh * 0.1, y);
     ph.position.set(SG * (mb ? 1.5 : 1.8), (mb ? 0.1 : -0.05) + (RM ? 0 : Math.sin(tt * 1.1) * 0.06) + 0.1, 0.9);
     ph.rotation.y = -0.2 + mouseS.x * 0.2 + (RM ? 0 : (1 - pin) * 6.28 + kick * kick * 6.28); ph.rotation.x = 0.05 + mouseS.y * -0.05;
     ph.scale.setScalar(mb ? 0.85 : 1);
     /* screens: redraw at 30fps when visible */
     if (dev.visible && (now - lastDraw > 33 || needs)) { sc.draw(Math.max(0, idx), tScr); tl.needsUpdate = true; tp.needsUpdate = true; lastDraw = now }
-    stick.style.opacity = String(1 - sstep(T1 + svcH, T1 + svcH + vh * 0.6, y));
     updProg();
     renderer.render(scene, cam);
   }
@@ -278,17 +290,18 @@ function init() {
     if (!RM) requestAnimationFrame(loop);
     else requestAnimationFrame(() => { if (needs) loop() ; else setTimeout(loop, 120) });
   }
-  const goTo = (k) => {
+  let userActed = false;
+  const select = (k, user) => {
     k = clamp(k, 0, items.length - 1); if (k === cur) return;
-    lockTo = k; lockUntil = performance.now() + 1500; /* respond at once, then bring the page scroll into line */
-    const y = T1 + svcH * ((k + 0.5) / items.length);
-    lenis ? lenis.scrollTo(y, { duration: 1.1, force: true }) : scrollTo({ top: y, behavior: RM ? "auto" : "smooth" });
-    needs = true;
+    if (user) userActed = true;
+    if (cur >= 0 && !RM) kick = 1;
+    setItem(k); tScr = RM ? 12 : 0; needs = true;
   };
-  prevB && prevB.addEventListener("click", () => goTo(cur - 1)); nextB && nextB.addEventListener("click", () => goTo(cur + 1));
+  prevB && prevB.addEventListener("click", () => select(cur - 1, true)); nextB && nextB.addEventListener("click", () => select(cur + 1, true));
   let sx = null; const band = $(".sv-band");
-  band.addEventListener("pointerdown", (e) => { sx = e.clientX }); band.addEventListener("pointerup", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) goTo(cur + (e.clientX < sx ? 1 : -1)); sx = null });
-  addEventListener("keydown", (e) => { if (U.uSv.value < 0.5 || /input|textarea|select/i.test(e.target.tagName)) return; if (e.key === "ArrowRight") goTo(cur + SG); if (e.key === "ArrowLeft") goTo(cur - SG); });
+  band.addEventListener("pointerdown", (e) => { sx = e.clientX }); band.addEventListener("pointerup", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) select(cur + (e.clientX < sx ? 1 : -1) * SG, true); sx = null });
+  addEventListener("keydown", (e) => { if (U.uSv.value < 0.5 || document.querySelector("dialog[open]") || /input|textarea|select/i.test(e.target.tagName)) return; if (e.key === "ArrowRight") select(cur + SG, true); if (e.key === "ArrowLeft") select(cur - SG, true); });
+  if (!RM) setInterval(() => { if (!userActed && !document.hidden && U.uSv.value > 0.5) select(cur >= items.length - 1 ? 0 : cur + 1); }, 6500);
   addEventListener("pagehide", () => { run = false });
   loop();
   window.__imm = { scene, renderer, get cur() { return cur } };

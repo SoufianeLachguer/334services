@@ -940,7 +940,11 @@
   "Animated websites": "مواقع ويب متحركة",
   "See the details": "عرض التفاصيل",
   "Next project": "المشروع التالي",
-  "Previous project": "المشروع السابق"
+  "Previous project": "المشروع السابق",
+  "What I did": "ما قمت به",
+  "The result": "النتيجة",
+  "{Result to add: figures, time saved, client feedback}": "{النتيجة المراد إضافتها: أرقام، وقت موفَّر، رأي العميل}",
+  "Click a project to see the need, what I built and the result.": "انقر على مشروع لترى الحاجة وما أنجزته والنتيجة."
  },
  "js": {
   "Please enter your name.": "يرجى كتابة اسمك.",
