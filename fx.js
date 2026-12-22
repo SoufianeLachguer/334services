@@ -1,6 +1,6 @@
 /* click feedback (ripple), magnetic pull on desktop. Never delays an action. */
 (function () {
-  var SEL = ".btn,.ctl button,#cb form button,#cb .sug button,.svc-chips button,.rail-ui button,#totop,.thm,button.lnk,.lang summary";
+  var SEL = ".btn,.ctl button,#cb form button,#cb .sug button,.svc-chips button,.rail-ui button,.pv-re,#totop,.thm,button.lnk,.lang summary";
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.addEventListener("pointerdown", function (e) {
     var b = e.target.closest && e.target.closest(SEL);

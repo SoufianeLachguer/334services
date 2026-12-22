@@ -58,3 +58,4 @@ html.dk:not(.ix) .qdoc,html.dk:not(.ix) .qdoc *{color-scheme:light}
 html.dk:not(.ix) .err{color:#ff9b8a}
 html.dk:not(.ix) .hd,html.dk:not(.ix) .hd h1,html.dk:not(.ix) .hd p,html.dk:not(.ix) .hd a,html.dk:not(.ix) .brand,html.dk:not(.ix) .lang summary{color:#e9e4e0}
 html.dk:not(.ix) .lang summary{background:#1f3548;border-color:rgba(233,228,224,.35)}
+.pv-re{border-radius:999px;transition:transform .38s cubic-bezier(.34,1.56,.64,1),background-color .2s}.pv-re:hover{transform:translateY(-2px)}.pv-re:active{transform:scale(.94)}.pv-re:focus-visible{outline:3px solid #fc563c;outline-offset:3px}
