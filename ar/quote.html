@@ -337,7 +337,8 @@ let pdfOpts, summary = "";
 const GO = $("go"), GO_TXT = GO.textContent;
 function shake(els){ els.forEach(el => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); setTimeout(() => el.classList.remove("shake"), 600); }); }
 function fail(msg, els){ $("err").textContent = msg; shake([GO].concat(els || [])); }
-function busy(on){ if (on) { GO.disabled = true; GO.dataset.state = "loading"; } else { GO.disabled = false; delete GO.dataset.state; } }
+const step = p => new Promise(r => { GO.style.setProperty("--p", p); setTimeout(r, p === 1 ? 420 : 160); });
+function busy(on){ if (on) { GO.disabled = true; GO.style.setProperty("--p", 0); GO.setAttribute("aria-busy", "true"); GO.dataset.state = "loading"; } else { GO.disabled = false; delete GO.dataset.state; } }
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const req = [...form.querySelectorAll("[required]")];
@@ -365,7 +366,11 @@ form.addEventListener("submit", async e => {
   const slug = txt("company").normalize("NFD").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const file = [t("file"), slug, ref].filter(Boolean).join("-") + ".pdf";
   pdfOpts = {margin: 0, filename: file, image: {type: "jpeg", quality: 0.95}, html2canvas: {scale: 2, useCORS: true}, jsPDF: {unit: "px", format: [794, 1123], hotfixes: ["px_scaling"]}};
-  if (!ENDPOINT) await html2pdf().set(pdfOpts).from($("doc").firstElementChild).save();
+  if (!ENDPOINT) {
+    // the button is the progress bar: each step below is a real step of the PDF creation
+    const w = html2pdf().set(pdfOpts).from($("doc").firstElementChild);
+    await step(.15); await w.toContainer(); await step(.35); await w.toCanvas(); await step(.7); await w.toPdf(); await step(.9); await w.save(); await step(1);
+  } else await step(.4);
 
   // résumé complet en texte, construit à partir du PDF (déjà traduit)
   const doc = $("doc").firstElementChild, lines = [];
@@ -385,9 +390,10 @@ form.addEventListener("submit", async e => {
       const r = await fetch(ENDPOINT, {method: "POST", body: fd, headers: {Accept: "application/json"}}); sent = r.ok;
     } catch (_) {}
   }
+  if (ENDPOINT) await step(1);
   if (sent) { $("done-h").textContent = t("sent_h"); $("done-p").textContent = t("sent_p") + " " + ref; $("done").querySelector(".actions").style.display = "none"; $("done").querySelector(".hint").style.display = "none"; }
   if (window.goatcounter && goatcounter.count) goatcounter.count({path: "quote-prepared-" + ($("service").value || "none"), title: "Quote prepared", event: true});
-  GO.disabled = true; GO.dataset.state = "ok"; GO.insertAdjacentHTML("afterbegin",'<svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'); GO.setAttribute("aria-label", GO_TXT);
+  GO.disabled = true; GO.removeAttribute("aria-busy"); GO.dataset.state = "ok"; GO.insertAdjacentHTML("afterbegin",'<svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'); GO.setAttribute("aria-label", GO_TXT);
   $("done").classList.add("on");
   $("done").scrollIntoView({behavior: "smooth"});
 });

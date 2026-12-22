@@ -3,6 +3,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import Lenis from "lenis";
 import { makeScreens } from "./screens.js";
+import { initUX } from "./ux.js";
 
 const root = document.documentElement;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -34,6 +35,7 @@ if (!RM && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: 0.15 });
   $$(".blk h2, .pr, .c-mail, .c-p").forEach((e) => { e.classList.add("rv"); io.observe(e) });
 }
+initUX();
 /* ---------- project detail dialog ---------- */
 const pjDlg = document.createElement("dialog"); pjDlg.className = "pj"; pjDlg.setAttribute("data-lenis-prevent", ""); document.body.appendChild(pjDlg);
 const pjClose = () => pjDlg.close();
@@ -51,6 +53,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-op
 (function cylinder() {
   const stage = $(".cyl"), ring = $(".cyl-ring"); if (!stage || !ring) return;
   const cards = $$(".cc", ring), caps = $$(".cap"), N = cards.length, step = 360 / N;
+  const tilt = $(".cyl-stage"); let lean = 0;
   let R = 400, ang = 0, tgt = 0, act = -1, vis = false, idle = 0, drag = null, hov = false;
   function layout() {
     const w = stage.clientWidth, cw = clamp(w * (innerWidth < 800 ? 0.62 : 0.34), 210, 440);
@@ -63,6 +66,8 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-op
     if (!RM && !drag && !hov && performance.now() - idle > 3500) tgt -= 0.11;
     ang += (tgt - ang) * (RM ? 1 : 0.09);
     ring.style.transform = "translateZ(" + -R + "px) rotateY(" + ang + "deg)";
+    /* the whole cylinder leans with its speed, then settles */
+    if (!RM) { lean += (clamp((tgt - ang) * 0.16, -7, 7) - lean) * 0.12; tilt.style.transform = "rotateX(-5deg) rotateZ(" + lean.toFixed(2) + "deg)"; }
     show(((Math.round(-ang / step) % N) + N) % N);
     requestAnimationFrame(tick);
   }

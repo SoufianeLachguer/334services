@@ -963,7 +963,22 @@
   "Tools and languages": "الأدوات واللغات",
   "About Soufiane Lachguer: your contact at 334 Services | 334 Services": "عن سفيان لشقر: محاورك في 334 Services | 334 Services",
   "Data and AI engineer and forward deployed engineer. The person who builds your AI project, from first call to handover.": "مهندس بيانات وذكاء اصطناعي، مهندس ينتشر لدى العميل. من يبني مشروعك من أول اتصال حتى التسليم.",
-  "Soufiane Lachguer, your contact": "سفيان لشقر، محاورك"
+  "Soufiane Lachguer, your contact": "سفيان لشقر، محاورك",
+  "What is inside an AI assistant": "ماذا يوجد داخل مساعد الذكاء الاصطناعي",
+  "Six parts, built and tested one by one. Scroll to take it apart and put it back together.": "ستة أجزاء تُبنى وتُختبر واحدًا تلو الآخر. مرّر الصفحة لتفكيكه ثم إعادة تجميعه.",
+  "See AI assistants": "اكتشف مساعدي الذكاء الاصطناعي",
+  "Conversation": "المحادثة",
+  "Your team or your clients ask in plain words": "يسأل فريقك أو عملاؤك بكلمات بسيطة",
+  "Rules": "القواعد",
+  "What it may answer, and when a person takes over": "ما يُسمح له بالإجابة عنه، ومتى يتولى شخصٌ الأمر",
+  "AI model": "نموذج الذكاء الاصطناعي",
+  "Chosen for the task, and replaceable later": "يُختار حسب المهمة ويمكن استبداله لاحقًا",
+  "Your documents": "مستنداتك",
+  "It answers from your files and shows the source": "يجيب من ملفاتك ويعرض المصدر",
+  "Connections": "الاتصالات",
+  "Email, calendar, CRM or ERP": "البريد أو التقويم أو CRM أو ERP",
+  "Monitoring": "المتابعة",
+  "Answers, errors and costs you can check": "إجابات وأخطاء وتكاليف يمكنك التحقق منها"
  },
  "js": {
   "Please enter your name.": "يرجى كتابة اسمك.",

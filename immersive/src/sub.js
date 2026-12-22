@@ -1,4 +1,5 @@
 import { makeScreens } from "./screens.js";
+import { initUX } from "./ux.js";
 const $ = (s, r = document) => r.querySelector(s);
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const root = document.documentElement;
@@ -7,6 +8,7 @@ const T = (k) => TX[k] || k;
 const prog = $("#prog"), pi = $("i", prog), pb = $("b", prog);
 function upd() { const max = Math.max(1, root.scrollHeight - innerHeight), k = Math.min(1, Math.max(0, scrollY / max)); pi.style.transform = "scaleX(" + k.toFixed(3) + ")"; pb.textContent = Math.round(k * 100) + "%"; }
 addEventListener("scroll", upd, { passive: true }); upd();
+initUX();
 const wrap = $(".sp-demo");
 if (wrap) {
   const idx = +wrap.dataset.demo, sc = makeScreens(T), a = $(".dm-d", wrap).getContext("2d"), b = $(".dm-m", wrap).getContext("2d");

@@ -961,7 +961,22 @@
   "Tools and languages": "Herramientas e idiomas",
   "About Soufiane Lachguer: your contact at 334 Services | 334 Services": "Sobre Soufiane Lachguer: tu interlocutor en 334 Services | 334 Services",
   "Data and AI engineer and forward deployed engineer. The person who builds your AI project, from first call to handover.": "Ingeniero de datos e IA, ingeniero desplegado en el cliente. La persona que construye tu proyecto de IA, de la primera llamada a la entrega.",
-  "Soufiane Lachguer, your contact": "Soufiane Lachguer, tu interlocutor"
+  "Soufiane Lachguer, your contact": "Soufiane Lachguer, tu interlocutor",
+  "What is inside an AI assistant": "Qué hay dentro de un asistente de IA",
+  "Six parts, built and tested one by one. Scroll to take it apart and put it back together.": "Seis piezas, construidas y probadas una a una. Desplázate para desmontarlo y volver a montarlo.",
+  "See AI assistants": "Ver los asistentes de IA",
+  "Conversation": "Conversación",
+  "Your team or your clients ask in plain words": "Tu equipo o tus clientes preguntan con sus palabras",
+  "Rules": "Reglas",
+  "What it may answer, and when a person takes over": "Qué puede responder y cuándo interviene una persona",
+  "AI model": "Modelo de IA",
+  "Chosen for the task, and replaceable later": "Elegido para la tarea y reemplazable después",
+  "Your documents": "Tus documentos",
+  "It answers from your files and shows the source": "Responde a partir de tus archivos e indica la fuente",
+  "Connections": "Conexiones",
+  "Email, calendar, CRM or ERP": "Correo, calendario, CRM o ERP",
+  "Monitoring": "Seguimiento",
+  "Answers, errors and costs you can check": "Respuestas, errores y costes que puedes comprobar"
  },
  "js": {
   "Please enter your name.": "Indique su nombre.",

@@ -69,6 +69,27 @@ GCS = g(r'<script data-goatcounter[^>]*></script>')
 PROFILE_ALT = "Soufiane Lachguer"
 
 # ------------------------------------------------------------------ HOME
+# opening screen: once per visit, CSS only (it always ends, even if app.js fails)
+LDJS = '<script>try{if(sessionStorage.getItem("334ld"))document.documentElement.className+=" nl";sessionStorage.setItem("334ld","1")}catch(e){}</script>'
+CH = lambda d: '<svg viewBox="0 0 34 56" aria-hidden="true"><path d="%s" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>' % d
+LOADER = '<div id="ld" aria-hidden="true"><div class="ld-l" dir="ltr"><span class="ld-a">' + CH("M28 6L6 28l22 22") + '</span><span class="ld-n"><b>334</b><b>334</b></span><span class="ld-b">' + CH("M6 6l22 22L6 50") + '</span></div></div>\n'
+# exploded view: what an AI assistant is made of, top layer first
+I = lambda d: '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">%s</g></svg>' % d
+LAY = [("Conversation", "Your team or your clients ask in plain words", I('<path d="M8 10h32v22H22l-8 7v-7H8z"/><path d="M16 18h16M16 24h10"/>')),
+       ("Rules", "What it may answer, and when a person takes over", I('<path d="M24 6l15 6v11c0 9-6 15-15 19-9-4-15-10-15-19V12z"/><path d="M17 24l5 5 9-10"/>')),
+       ("AI model", "Chosen for the task, and replaceable later", I('<rect x="14" y="14" width="20" height="20" rx="4"/><path d="M20 6v8M28 6v8M20 34v8M28 34v8M6 20h8M6 28h8M34 20h8M34 28h8"/>')),
+       ("Your documents", "It answers from your files and shows the source", I('<path d="M12 6h16l8 8v28H12z"/><path d="M28 6v8h8M18 24h12M18 31h12"/>')),
+       ("Connections", "Email, calendar, CRM or ERP", I('<circle cx="12" cy="24" r="5"/><circle cx="36" cy="12" r="5"/><circle cx="36" cy="36" r="5"/><path d="M17 22l14-8M17 26l14 8"/>')),
+       ("Monitoring", "Answers, errors and costs you can check", I('<path d="M6 40h36M12 40V26M21 40V14M30 40V22M39 40V8"/>'))]
+XR = "".join(f'<li style="--i:{i}"><b>{a}</b><span>{b}</span></li>' for i, (a, b, c) in enumerate(LAY))
+XL = "".join(f'<span class="xl{" hot" if i == 2 else ""}" style="--i:{i}">{c}</span>' for i, (a, b, c) in enumerate(LAY))
+XRAY = f'''<section id="inside" class="cream"><div class="blk xr-g">
+  <div class="xr-t"><h2>What is inside an AI assistant</h2>
+    <p class="ab-p">Six parts, built and tested one by one. Scroll to take it apart and put it back together.</p>
+    <p class="h-cta"><a class="pill solid" href="service-responder.html">See AI assistants</a></p></div>
+  <div class="xr"><div class="xr-s" aria-hidden="true"><div class="xr-i">{XL}</div></div><ol class="xr-l">{XR}</ol></div>
+</div></section>
+'''
 S, CC, CP, PD = [], [], [], []
 for d in SV:
     S.append(f'<article class="sv-item" data-i="{d["i"]}" id="{d["sid"]}"><p class="sv-n">{d["name"]}</p><h3>{d["h3"]}</h3><p class="sv-pb">{d["pb"]}</p><p class="sv-pr">{d["entry"]}</p><p class="sv-go"><a class="pill" href="{d["page"]}">Discover this service</a></p></article>')
@@ -84,7 +105,7 @@ for i, (img, alt, t) in enumerate(projs):
 PL = [f'<div class="pr"><h3>{a}</h3><p class="pp">{b}</p><p class="pd">{c}</p><p class="pi">{d}</p></div>' for a, b, c, d in plans]
 
 HEAD_SEO = "\n".join(filter(None, [g(r'<meta property="og:type"[^>]*>'), g(r'<meta property="og:site_name"[^>]*>'), g(r'<meta property="og:title"[^>]*>'), g(r'<meta property="og:description"[^>]*>'), g(r'<meta property="og:image"[^>]*>'), g(r'<meta name="twitter:card"[^>]*>'), g(r'<!--redir-->.*?<!--/redir-->'), g(r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@type":"ProfessionalService".*?</script>'), GCS]))
-home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta name="description" content="([^"]*)"', src).group(1), HEAD_SEO) + header(True) + PROG + '<canvas id="gl" aria-hidden="true"></canvas>\n<main id="main">\n' + f'''<section class="h" id="hero">
+home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta name="description" content="([^"]*)"', src).group(1), HEAD_SEO + LDJS) + LOADER + header(True) + PROG + '<canvas id="gl" aria-hidden="true"></canvas>\n<main id="main">\n' + f'''<section class="h" id="hero">
   <div class="h-in">
     <h1><span class="ln"><span>An AI engineer</span></span><span class="ln"><span>inside your team</span></span></h1>
     <p class="h-sub"><strong>One AI agency, one senior engineer.</strong> AI agents, prediction and custom software, until it works.</p>
@@ -99,7 +120,7 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
     <p class="sv-note">Demo screens use simulated data</p>
   </div>
 </section>
-<section id="work" class="blk">
+{XRAY}<section id="work" class="blk">
   <h2>Work delivered</h2>
   <p class="wk-sub">Click a project to see the need, what I built and the result.</p>
   <div class="cyl" role="group" aria-roledescription="carousel" aria-label="Projects"><div class="cyl-stage"><div class="cyl-ring">{"".join(CC)}</div></div></div>
@@ -142,7 +163,7 @@ PAGE_SVC = False
 about = head("Soufiane Lachguer, your contact", "Data and AI engineer and forward deployed engineer. The person who builds your AI project, from first call to handover.", GCS) + header(False) + PROG + '<main id="main" class="sp">\n' + f'''<section class="blk ab-page">
   <a class="back" href="./">All services</a>
   <div class="ab-grid">
-    <figure class="ab-ph"><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195"></figure>
+    <figure class="ab-ph" data-pp><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195"></figure>
     <div class="ab-tx">
       <h1>Soufiane Lachguer</h1>
       <p class="ab-name">Data and AI engineer, forward deployed engineer</p>
