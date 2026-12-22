@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="fr" href="https://soufianelachguer.github.io/334services/fr/support.html"><link rel="alternate" hreflang="fr-FR" href="https://soufianelachguer.github.io/334services/fr/support.html"><link rel="alternate" hreflang="fr-BE" href="https://soufianelachguer.github.io/334services/fr/support.html"><link rel="alternate" hreflang="fr-LU" href="https://soufianelachguer.github.io/334services/fr/support.html"><link rel="alternate" hreflang="fr-CH" href="https://soufianelachguer.github.io/334services/fr/support.html"><link rel="alternate" hreflang="fr-CA" href="https://soufianelachguer.github.io/334services/fr/support.html"><link rel="alternate" hreflang="en" href="https://soufianelachguer.github.io/334services/support.html"><link rel="alternate" hreflang="en-GB" href="https://soufianelachguer.github.io/334services/support.html"><link rel="alternate" hreflang="en-US" href="https://soufianelachguer.github.io/334services/support.html"><link rel="alternate" hreflang="en-CA" href="https://soufianelachguer.github.io/334services/support.html"><link rel="alternate" hreflang="es" href="https://soufianelachguer.github.io/334services/es/support.html"><link rel="alternate" hreflang="es-ES" href="https://soufianelachguer.github.io/334services/es/support.html"><link rel="alternate" hreflang="ar" href="https://soufianelachguer.github.io/334services/ar/support.html"><link rel="alternate" hreflang="ar-SA" href="https://soufianelachguer.github.io/334services/ar/support.html"><link rel="alternate" hreflang="ar-QA" href="https://soufianelachguer.github.io/334services/ar/support.html"><link rel="alternate" hreflang="ar-AE" href="https://soufianelachguer.github.io/334services/ar/support.html"><link rel="alternate" hreflang="ar-BH" href="https://soufianelachguer.github.io/334services/ar/support.html"><link rel="alternate" hreflang="ar-JO" href="https://soufianelachguer.github.io/334services/ar/support.html"><link rel="alternate" hreflang="x-default" href="https://soufianelachguer.github.io/334services/support.html">
 <link rel="canonical" href="https://soufianelachguer.github.io/334services/fr/support.html">
 <meta property="og:url" content="https://soufianelachguer.github.io/334services/fr/support.html">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{--navy:#172a39;--paper:#e9e4e0;--coral:#fc563c;--soft:#f7f5f3;--mute:#3d494e;--line:rgba(23,42,57,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -35,6 +35,10 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1.25rem}dt{font
 .lang li{margin:0}.lang li a{display:flex;align-items:center;gap:.55rem;padding:.45rem .6rem;border-radius:.4rem;text-decoration:none;color:var(--navy)}
 .lang li a:hover{background:var(--paper)}
 @media (pointer:coarse),(max-width:40rem){.lang summary,.lang a{min-height:44px}.back,nav a,footer a,.brand,.top>a{display:inline-flex;align-items:center;min-height:44px}}
+.legal{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}.legal a{font-weight:500}
+.skip{position:absolute;top:-4rem;left:.5rem;background:#fc563c;color:#172a39;padding:.6rem 1rem;z-index:9}.skip:focus{top:.5rem}
+@media(prefers-color-scheme:dark){:root{--paper:#172a39;--navy:#e9e4e0;--soft:#233b4f;--mute:#bfc4c6;--line:rgba(233,228,224,.25)}.lang ul{background:#233b4f}}
+@media print{.top,.legal{display:none}body{background:#fff;color:#000}}
 </style>
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -53,6 +57,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1.25rem}dt{font
 <p>Les nouvelles fonctionnalités et les nouvelles sources de données font l'objet d'un devis séparé avant tout travail.</p>
 <h2>Fuseau horaire</h2>
 <p>Les créneaux de rendez-vous s'affichent dans votre fuseau horaire. Mon fuseau de référence est Europe/Paris.</p>
+  <nav class="legal" aria-label="Legal"><a href="legal.html">Mentions légales</a><a href="terms.html">Conditions</a><a href="privacy.html">Confidentialité</a><a href="cookies.html">Cookies</a></nav>
 </div>
 <script>(function(){var m=document.querySelector(".lang");if(!m)return;document.querySelectorAll(".lang a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("334lang",a.getAttribute("hreflang"))}catch(e){}})});function c(){m.removeAttribute("open")}document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.open){c();m.querySelector("summary").focus()}});document.addEventListener("click",function(e){if(m.open&&!m.contains(e.target))c()});addEventListener("scroll",function(){if(m.open)c()},{passive:true})})();</script>
 </body>

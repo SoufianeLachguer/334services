@@ -47,7 +47,7 @@ PAGES = {
    ("Forms", ["The quote and contact forms work inside your browser. Nothing is sent until you send the email yourself, and the email contains only what you typed. I use it to answer your request, and I delete it on request."]),
    ("Audience measurement", ["The site uses GoatCounter, which sets no cookies and stores no personal identifier. It counts visits, pages, referring sites, countries, and clicks on the main buttons."]),
    ("Booking a call", ["Calls are booked on Cal.com, which collects the name and email you enter there, under its own privacy policy."]),
-   ("Fonts", ["The site loads its fonts from Google Fonts, so your browser contacts Google servers when a page loads."]),
+   ("Fonts", ["The fonts are hosted on this site, so loading a page does not contact Google."]),
    ("Cookies and storage", ["This site sets no cookies. It remembers your language choice in your browser (local storage)."]),
    ("Your rights", ["You can ask for access, correction or deletion of your data at any time by writing to the address above. You can also complain to the CNIL (cnil.fr)."]),
   ]},
@@ -57,7 +57,7 @@ PAGES = {
    ("Formulaires", ["Les formulaires de devis et de contact fonctionnent dans votre navigateur. Rien n'est envoyé tant que vous n'envoyez pas vous-même l'e-mail, et il ne contient que ce que vous avez saisi. Je l'utilise pour répondre à votre demande et je le supprime sur demande."]),
    ("Mesure d'audience", ["Le site utilise GoatCounter, qui ne dépose aucun cookie et ne stocke aucun identifiant personnel. L'outil compte les visites, les pages, les sites d'origine, les pays et les clics sur les boutons principaux."]),
    ("Prise de rendez-vous", ["Les appels se réservent sur Cal.com, qui collecte le nom et l'e-mail que vous y saisissez, selon sa propre politique de confidentialité."]),
-   ("Polices", ["Le site charge ses polices depuis Google Fonts : votre navigateur contacte donc les serveurs de Google à l'ouverture d'une page."]),
+   ("Polices", ["Les polices sont hébergées sur ce site : l'ouverture d'une page ne contacte pas Google."]),
    ("Cookies et stockage", ["Ce site ne dépose aucun cookie. Il mémorise votre choix de langue dans votre navigateur (stockage local)."]),
    ("Vos droits", ["Vous pouvez demander à tout moment l'accès, la rectification ou la suppression de vos données en écrivant à l'adresse ci-dessus. Vous pouvez aussi saisir la CNIL (cnil.fr)."]),
   ]},
@@ -67,7 +67,7 @@ PAGES = {
    ("Formularios", ["Los formularios de presupuesto y de contacto funcionan dentro de su navegador. No se envía nada hasta que usted mismo envía el correo, y este solo contiene lo que usted ha escrito. Lo uso para responder a su solicitud y lo elimino si me lo pide."]),
    ("Medición de audiencia", ["El sitio usa GoatCounter, que no instala cookies ni guarda ningún identificador personal. Cuenta visitas, páginas, sitios de origen, países y clics en los botones principales."]),
    ("Reserva de llamadas", ["Las llamadas se reservan en Cal.com, que recoge el nombre y el correo que usted introduce allí, según su propia política de privacidad."]),
-   ("Tipografías", ["El sitio carga sus tipografías desde Google Fonts, por lo que su navegador contacta con los servidores de Google al abrir una página."]),
+   ("Tipografías", ["Las tipografías están alojadas en este sitio: abrir una página no contacta con Google."]),
    ("Cookies y almacenamiento", ["Este sitio no instala cookies. Recuerda su elección de idioma en su navegador (almacenamiento local)."]),
    ("Sus derechos", ["Puede solicitar en cualquier momento el acceso, la rectificación o la supresión de sus datos escribiendo a la dirección indicada arriba. También puede presentar una reclamación ante la CNIL (cnil.fr)."]),
   ]},
@@ -77,7 +77,7 @@ PAGES = {
    ("النماذج", ["تعمل نماذج طلب السعر والتواصل داخل متصفحك. لا يُرسَل أي شيء قبل أن ترسل الرسالة بنفسك، ولا تحتوي إلا على ما كتبته. أستخدمها للرد على طلبك، وأحذفها إذا طلبت ذلك."]),
    ("قياس الزيارات", ["يستخدم الموقع أداة GoatCounter التي لا تضع ملفات تعريف الارتباط ولا تحفظ أي معرّف شخصي. وهي تحصي الزيارات والصفحات والمواقع المُحيلة والدول والنقرات على الأزرار الرئيسية."]),
    ("حجز المكالمات", ["تُحجز المكالمات عبر Cal.com الذي يجمع الاسم والبريد الإلكتروني اللذين تدخلهما هناك وفق سياسة الخصوصية الخاصة به."]),
-   ("الخطوط", ["يحمّل الموقع خطوطه من Google Fonts، لذلك يتصل متصفحك بخوادم Google عند فتح أي صفحة."]),
+   ("الخطوط", ["الخطوط مستضافة على هذا الموقع، لذلك لا يتصل متصفحك بـ Google عند فتح الصفحة."]),
    ("ملفات تعريف الارتباط والتخزين", ["لا يضع هذا الموقع أي ملفات تعريف ارتباط. ويحفظ اختيارك للغة في متصفحك (التخزين المحلي)."]),
    ("حقوقك", ["يمكنك في أي وقت طلب الاطلاع على بياناتك أو تصحيحها أو حذفها بالكتابة إلى العنوان أعلاه. ويمكنك أيضًا تقديم شكوى إلى الهيئة الفرنسية CNIL (cnil.fr)."]),
   ]},
@@ -115,3 +115,16 @@ def body(sections):
             elif it[0] == "ul": out.append("<ul>" + "".join(f"<li>{x}</li>" for x in it[1]) + "</ul>")
             elif it[0] == "dl": out.append("<dl>" + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in it[1]) + "</dl>")
     return "\n".join(out)
+
+# pages légales et compléments RGPD (textpages2)
+import textpages2
+PAGES.update(textpages2.PAGES2)
+for _l, _extra in textpages2.EXTRA_PRIVACY.items():
+    _d = PAGES["privacy.html"][_l]
+    _rights = _extra[2][0]
+    _d["sections"] = [x for x in _d["sections"] if x[0] != _rights] + _extra
+    _d["intro"] = _d["intro"]
+def footer_nav(lang, current):
+    links = "".join(f'<a href="{p}">{textpages2.NAV[p][lang]}</a>' for p in textpages2.NAV if p != current)
+    return f'<nav class="legal" aria-label="Legal">{links}</nav>'
+CSS += "\n.legal{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}.legal a{font-weight:500}\n.skip{position:absolute;top:-4rem;left:.5rem;background:#fc563c;color:#172a39;padding:.6rem 1rem;z-index:9}.skip:focus{top:.5rem}\n@media(prefers-color-scheme:dark){:root{--paper:#172a39;--navy:#e9e4e0;--soft:#233b4f;--mute:#bfc4c6;--line:rgba(233,228,224,.25)}.lang ul{background:#233b4f}}\n@media print{.top,.legal{display:none}body{background:#fff;color:#000}}"

@@ -1,3 +1,4 @@
+import re
 """Génère le site à partir des sources anglaises de src/.
   en -> racine (langue par défaut, x-default), fr -> fr/, es -> es/, ar -> ar/
 Usage : python3 i18n/build.py   (depuis la racine du dépôt)
@@ -17,7 +18,7 @@ NAME = {"fr": "Français", "en": "English", "es": "Español", "ar": "العرب�
 CODE = {"fr": "FR", "en": "EN", "es": "ES", "ar": "AR"}
 ARIA = {"fr": "Langue : Français", "en": "Language: English", "es": "Idioma: Español", "ar": "اللغة: العربية"}
 FULL = ("index.html", "forecast.html", "quote.html")
-SMALL = ("support.html", "privacy.html")
+SMALL = ("support.html", "privacy.html", "legal.html", "terms.html", "cookies.html")
 missing = set()
 
 def langs_of(page): return LANGS
@@ -70,6 +71,14 @@ def finish(s, lang, page, pdir):
     s = s.replace('<html lang="en">', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + ">")
     if lang == "ar":
         s = s.replace("</style>", '.hero h1{font-size:clamp(1.9rem,3.4vw,3rem)!important;line-height:1.4!important}\nbody,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc strong,.qdoc b,.qdoc .stamp span:not([dir]){font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}\n.qdoc{font-size:11px;line-height:1.45}.qdoc td{padding:4px 8px}.qdoc h2{margin:16px 0 6px}.qdoc .stamp{right:auto!important;left:56px;bottom:52px}\n</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap">', 1)
+    s = s.replace("__FORM_ENDPOINT__", CFG.get("formEndpoint", ""))
+    # polices hébergées sur le site (aucune requête vers Google)
+    s = re.sub(r'<link rel="preconnect"[^>]*fonts\.g[^>]*>\n?', "", s)
+    first = [True]
+    def _font(m):
+        if first[0]: first[0] = False; return f'<link rel="stylesheet" href="{prefix(lang)}fonts/fonts.css">'
+        return ""
+    s = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com[^>]*>', _font, s)
     for k, dv in DEFAULTS.items():
         if CFG[k] != dv: s = s.replace(dv, CFG[k])
     d = ROOT if lang == "en" else os.path.join(ROOT, lang)
@@ -117,6 +126,7 @@ def build_text(lang, page):
   <h1>{d["h1"]}</h1>
   <p class="intro">{d["intro"]}</p>
 {textpages.body(d["sections"])}
+  {textpages.footer_nav(lang, page)}
 </div>
 {SNIP}
 </body>

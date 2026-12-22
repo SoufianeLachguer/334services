@@ -19,8 +19,7 @@
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"334 Services","url":"https://soufianelachguer.github.io/334services/","image":"https://soufianelachguer.github.io/334services/og.png","email":"334service@gmail.com","areaServed":["France","Spain","Belgium","Luxembourg","Switzerland","United Kingdom","Denmark","Norway","Sweden","Finland","Saudi Arabia","Qatar","United Arab Emirates","Bahrain","Jordan","United States","Canada"],"founder":{"@type":"Person","name":"Soufiane Lachguer","jobTitle":"Data & AI Engineer | Forward Deployed Engineer","sameAs":["https://www.linkedin.com/in/soufiane-lachguer-b02870223"]},"knowsAbout":["Forward deployed engineering","Forecasting","Anomaly detection","Scenario simulation","AI assistants and agents","Power BI reporting","Business apps","Websites and SEO","Data engineering"],"serviceType":["Forecasting","Anomaly detection","What-if simulation","AI assistants","Power BI reporting","Business apps","SEO","Data engineering"]}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23172a39'/%3E%3Cpath d='M15 12l-8 8 8 8M25 12l8 8-8 8' fill='none' stroke='%23fc563c' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
 <style>
 :root{--navy:#172a39;--paper:#e9e4e0;--coral:#fc563c;--navy-2:#233b4f;--paper-2:#d9d2cc;--ink-mute:#44525e;--on-navy-mute:#bfc4c6;--rule:rgba(23,42,57,.22);--rule-navy:rgba(233,228,224,.2);--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--text:"Public Sans","Segoe UI",system-ui,sans-serif}
@@ -278,9 +277,32 @@ html.anim .hero h1,html.anim .hero .lead,html.anim .hero .cta,html.anim .ledger{
 html.anim .hero .lead{animation-delay:.12s}html.anim .hero .cta{animation-delay:.22s}html.anim .ledger{animation-delay:.32s}
 html.anim .flowband>*{animation:boot .7s cubic-bezier(.2,.7,.2,1) both}
 html.anim .flowband>:nth-child(1){animation-delay:.5s}html.anim .flowband>:nth-child(2){animation-delay:.65s}html.anim .flowband>:nth-child(3){animation-delay:.8s}html.anim .flowband>:nth-child(4){animation-delay:.95s}html.anim .flowband>:nth-child(5){animation-delay:1.1s}
-html.gsap .hero h1,html.gsap .hero .lead,html.gsap .hero .cta,html.gsap .ledger,html.gsap .flowband>*{animation:none}
-html.gsap .fl u{animation:none}
 html.lenis,html.lenis body{height:auto}html.lenis-smooth{scroll-behavior:auto!important}html.lenis-stopped{overflow:hidden}
+.skip{position:absolute;inset-inline-start:.5rem;top:-4rem;z-index:100;background:var(--coral);color:var(--navy);padding:.7rem 1rem;font-weight:700;border-radius:3px}.skip:focus{top:.5rem}
+#core{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.stage{position:relative;overflow:hidden}.stage>.wrap,.stage>.fnote{position:relative;z-index:1}
+.gly{width:1.6rem;height:1.6rem;vertical-align:-.45rem;margin-inline-end:.6rem;color:var(--coral)}
+.gly *{stroke-dasharray:80}
+.thm{font:600 .85rem var(--text);color:var(--paper);background:transparent;border:1px solid rgba(233,228,224,.4);border-radius:3px;padding:.35rem .65rem;min-height:2.4rem;cursor:pointer;white-space:nowrap}
+#totop{position:fixed;inset-inline-end:1rem;bottom:1rem;z-index:40;width:44px;height:44px;border:1px solid var(--navy);background:var(--paper);color:var(--navy);border-radius:3px;font-size:1.2rem;cursor:pointer}
+#totop[hidden]{display:none}
+#mbar{display:none}
+@media(max-width:40rem){#mbar{display:flex;gap:.5rem;position:fixed;inset-inline:0;bottom:0;z-index:45;background:var(--navy);padding:.5rem .75rem;border-top:1px solid var(--rule-navy)}#mbar .btn{padding:.6rem .8rem;font-size:.92rem;min-height:44px;background:var(--coral);border-color:var(--coral);color:var(--navy)}#mbar .btn.ghost{background:transparent;color:var(--paper);border-color:rgba(233,228,224,.55)}#mbar .btn:first-child{flex:1}body{padding-bottom:4.2rem}#totop{bottom:4.8rem}#cb{bottom:4.8rem}.thm{display:none}}
+html[data-theme=dark]{--rule:rgba(233,228,224,.22);--ink-mute:#bfc4c6}
+html[data-theme=dark] body{background:var(--navy);color:var(--paper)}
+html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] .entry b,html[data-theme=dark] .figures b,html[data-theme=dark] .for b,html[data-theme=dark] .inc b{color:var(--paper)}
+html[data-theme=dark] .stage,html[data-theme=dark] footer{background:var(--navy-2)}
+html[data-theme=dark] #method{background:var(--navy-2);box-shadow:0 0 0 100vmax var(--navy-2)}
+html[data-theme=dark] .btn{background:var(--coral);border-color:var(--coral);color:var(--navy)}
+html[data-theme=dark] .btn.ghost{background:transparent;color:var(--paper);border-color:rgba(233,228,224,.55)}
+html[data-theme=dark] .btn:hover{background:var(--paper);border-color:var(--paper)}
+html[data-theme=dark] .demo,html[data-theme=dark] .case.big{background:var(--navy-2)}
+html[data-theme=dark] .tools li{border-color:rgba(233,228,224,.4)}
+html[data-theme=dark] .lang ul,html[data-theme=dark] #cb,html[data-theme=dark] dialog,html[data-theme=dark] #totop{background:var(--navy-2);color:var(--paper)}
+html[data-theme=dark] .lang li a,html[data-theme=dark] #cb .sug button{color:var(--paper)}
+html[data-theme=dark] #cb-log .m{background:var(--navy);color:var(--paper)}html[data-theme=dark] #cb-log .m.me{background:var(--coral);color:var(--navy)}
+html[data-theme=dark] #cb input{background:var(--navy);color:var(--paper)}
+@media print{.top,#mbar,#totop,#cb,#core,.skip,.thm,.demo,.fnote,.flowband{display:none!important}body{background:#fff;color:#000}.stage,#method,footer{background:#fff!important;color:#000!important;box-shadow:none!important}*{animation:none!important}}
 html.paused *{animation-play-state:paused!important}
 .scene[hidden]{display:none}
 html:not(.js) .ctl,html:not(.js) .rp{display:none}
@@ -296,25 +318,27 @@ html:not(.js) .ctl,html:not(.js) .rp{display:none}
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<a class="skip" href="#home">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand disp" href="#home">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#172a39"/><path d="M15 12l-8 8 8 8M25 12l8 8-8 8" fill="none" stroke="#fc563c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       334 Services
     </a>
-    <nav aria-label="Sections"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a class="opt" href="#method">Method</a><a class="opt" href="support.html">Support</a><a href="#contact">Contact</a></nav><details class="lang"><summary aria-label="Language: English"><img src="flags/gb.svg" alt="" width="22" height="15"> EN</summary><ul><li><a href="fr/" hreflang="fr" lang="fr"><img src="flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="./" hreflang="en" lang="en"><img src="flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="es/" hreflang="es" lang="es"><img src="flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="ar/" hreflang="ar" lang="ar"><img src="flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details>
+    <nav aria-label="Sections"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a class="opt" href="#method">Method</a><a class="opt" href="support.html">Support</a><a href="#contact">Contact</a></nav><details class="lang"><summary aria-label="Language: English"><img src="flags/gb.svg" alt="" width="22" height="15"> EN</summary><ul><li><a href="fr/" hreflang="fr" lang="fr"><img src="flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="./" hreflang="en" lang="en"><img src="flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="es/" hreflang="es" lang="es"><img src="flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="ar/" hreflang="ar" lang="ar"><img src="flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details><button type="button" id="theme-t" class="thm" aria-pressed="false"><span>Dark mode</span></button>
   </div>
 </header>
 
 <main id="home">
 <div class="stage">
+<canvas id="core" aria-hidden="true"></canvas>
 <div class="wrap hero">
   <div class="copy">
     <h1>An AI engineer inside your team: AI agents, prediction and custom software, until it works</h1>
     <p class="lead"><strong>One AI agency, one senior engineer in your team.</strong> I join your teams, build on your real data, then deploy, train your people and hand over. Pick one service or combine several, from a quick win to a long mission.</p>
-    <div class="cta"><a class="btn" href="https://cal.com/services-334-6i5db9/proposal-call" data-goatcounter-click="book-call-hero">Book the 30-minute call</a><a class="btn ghost" href="forecast.html">Try the live demo</a></div>
+    <div class="cta"><a class="btn" href="quote.html" data-goatcounter-click="quote-hero">Describe my problem: 60 seconds</a><a class="btn ghost" href="https://cal.com/services-334-6i5db9/quick-call" data-goatcounter-click="book-call-hero">Book 15 minutes</a></div>
     <ul class="ledger"><li><span>Diagnostic</span><b>€490</b></li><li><span>Quick win</span><b>from €1,500</b></li><li><span>Pilot</span><b>from €4,500</b></li><li><span>Engineer</span><b>from €400/day</b></li><li><span>Run</span><b>from €190/month</b></li></ul>
-    <p class="vat">Fixed prices, excl. VAT. <a class="lnk" href="#pricing">See what is included</a></p>
+    <p class="vat">Fixed prices, excl. VAT. France: add 20% VAT. <a class="lnk" href="#pricing">See what is included</a></p>
     <ul class="facts"><li>Railway operations 2024-2025</li><li>AI agents in production in 2026</li><li>Fixed price before we start</li></ul>
   </div>
   <figure class="photo">
@@ -336,7 +360,7 @@ html:not(.js) .ctl,html:not(.js) .rp{display:none}
   <p class="lead">Each service has a demo you can play with, before you read about it. All examples are simulated demo data.</p>
   <article class="svc" id="s-fde">
     <div class="txt">
-      <p class="name">1 · Forward deployed engineer</p>
+      <p class="name"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10v7H4zM8 13v4h8M18 9h2v8h-6"/></svg>1 · Forward deployed engineer</p>
       <h3>AI agents and document Q&amp;A, built inside your business</h3>
       <p class="pb">Your AI projects stall between the demo and daily use.</p>
       <h4>What you get</h4>
@@ -356,7 +380,7 @@ html:not(.js) .ctl,html:not(.js) .rp{display:none}
 
   <article class="svc rev" id="s-software">
     <div class="txt">
-      <p class="name">2 · Custom software</p>
+      <p class="name"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 6l-4 12"/></svg>2 · Custom software</p>
       <h3>A business application built around your process, with AI inside</h3>
       <p class="pb">Your process lives in spreadsheets and e-mails that nobody can follow.</p>
       <h4>What you get</h4>
@@ -386,7 +410,7 @@ html:not(.js) .ctl,html:not(.js) .rp{display:none}
 
   <article class="svc" id="s-responder">
     <div class="txt">
-      <p class="name">3 · Specialised AI responder</p>
+      <p class="name"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4zM8 9h8M8 12h5"/></svg>3 · Specialised AI responder</p>
       <h3>An assistant for your sector that qualifies leads and books appointments</h3>
       <p class="pb">Leads go cold because nobody answers fast enough, at night or on weekends.</p>
       <h4>What you get</h4>
@@ -406,7 +430,7 @@ html:not(.js) .ctl,html:not(.js) .rp{display:none}
 
   <article class="svc rev" id="s-predict">
     <div class="txt">
-      <p class="name">4 · Prediction and data</p>
+      <p class="name"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l5-6 4 3 5-8 4 3M3 21h18"/></svg>4 · Prediction and data</p>
       <h3>Know what comes next, with its margin of error</h3>
       <p class="pb">You decide on volumes, stock or staffing without knowing what comes next.</p>
       <h4>What you get</h4>
@@ -434,7 +458,7 @@ html:not(.js) .ctl,html:not(.js) .rp{display:none}
 
   <article class="svc" id="s-auto">
     <div class="txt">
-      <p class="name">5 · AI automation and reporting</p>
+      <p class="name"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h4l4-6h2M11 12l4 6h2"/></svg>5 · AI automation and reporting</p>
       <h3>E-mails, invoices and reminders that move on their own</h3>
       <p class="pb">Your team retypes e-mails, invoices and reminders by hand.</p>
       <h4>What you get</h4>
@@ -454,7 +478,7 @@ html:not(.js) .ctl,html:not(.js) .rp{display:none}
 
   <article class="svc rev" id="s-site">
     <div class="txt">
-      <p class="name">6 · Animated websites</p>
+      <p class="name"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 9h18M7 14l3-2 3 2 4-3"/></svg>6 · Animated websites</p>
       <h3>A site that shows what you sell, with an AI chatbot inside</h3>
       <p class="pb">A brochure site does not show what you sell.</p>
       <h4>What you get</h4>
@@ -474,7 +498,7 @@ html:not(.js) .ctl,html:not(.js) .rp{display:none}
 
   <article class="svc" id="s-seo">
     <div class="txt">
-      <p class="name">7 · SEO and AI answers</p>
+      <p class="name"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l6 6"/><circle cx="10" cy="10" r="6"/><path d="M8 10h4M10 8v4"/></svg>7 · SEO and AI answers</p>
       <h3>Be easy to find on Google, and easy to quote for AI assistants</h3>
       <p class="pb">Your customers now ask ChatGPT or Perplexity as well as Google.</p>
       <h4>What you get</h4>
@@ -596,7 +620,7 @@ html:not(.js) .ctl,html:not(.js) .rp{display:none}
       </div>
       <div class="fcta"><a class="btn" href="quote.html" data-goatcounter-click="quote-footer">Request a quote</a> <button type="button" class="btn ghost" data-chat>Ask the demo assistant</button></div>
     </div>
-    <small>334 Services, by Soufiane Lachguer · Paris, France · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></small>
+    <small>334 Services, by Soufiane Lachguer · Paris, France · <a href="support.html">Support</a> · <a href="legal.html">Legal notice</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a></small>
   </div>
 </footer>
 
@@ -636,9 +660,11 @@ if ("IntersectionObserver" in window) {
   }
 }
 </script>
+<nav id="mbar" aria-label="Quick actions"><a class="btn" href="quote.html">Describe my problem: 60 seconds</a><a class="btn ghost" href="https://cal.com/services-334-6i5db9/quick-call">Call</a><a class="btn ghost" href="mailto:334service@gmail.com">Email</a></nav>
+<button type="button" id="totop" aria-label="Back to top" hidden>↑</button>
 <div id="cb" role="dialog" aria-label="Demo assistant">
   <header><b>Demo assistant</b><button type="button" id="cb-close" aria-label="Close">×</button></header>
-  <p class="note">Demo assistant. It answers only from the content of this site. Nothing you type is stored or sent.</p>
+  <p class="note">Demo assistant, not a real person. It answers only from the content of this site. Nothing you type is stored or sent. Do not enter confidential data.</p>
   <div id="cb-log" aria-live="polite"></div>
   <div class="sug"><button type="button">What are your prices?</button><button type="button">What is a forward deployed engineer?</button><button type="button">How do I get a quote?</button></div>
   <form id="cb-form"><input id="cb-in" aria-label="Your question" placeholder="Ask a question" autocomplete="off"><button type="submit">Send</button></form>
@@ -723,18 +749,19 @@ form.addEventListener("submit",function(e){e.preventDefault();var q=inp.value.tr
 })();
 </script>
 <script>(function(){var m=document.querySelector(".lang");if(!m)return;document.querySelectorAll(".lang a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("334lang",a.getAttribute("hreflang"))}catch(e){}})});function c(){m.removeAttribute("open")}document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.open){c();m.querySelector("summary").focus()}});document.addEventListener("click",function(e){if(m.open&&!m.contains(e.target))c()});addEventListener("scroll",function(){if(m.open)c()},{passive:true})})();</script>
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
 <script>
-(function(){
+function _g(f){addEventListener("load",function(){(window.requestIdleCallback||function(c){setTimeout(c,300)})(f,{timeout:2000})})}
+_g(function(){
 var root=document.documentElement;
 if(!window.gsap||!window.ScrollTrigger||!root.classList.contains("anim"))return;
 root.classList.add("gsap");
 gsap.registerPlugin(ScrollTrigger);
 var ease="power3.out";
 /* smooth scroll (Lenis) driven by the GSAP ticker; mouse wheel only, touch stays native */
-if(window.Lenis){
+if(window.Lenis&&matchMedia("(pointer:fine)").matches){
  var lenis=new Lenis({duration:1.05,anchors:false});
  lenis.on("scroll",ScrollTrigger.update);
  gsap.ticker.add(function(t){lenis.raf(t*1000)});
@@ -748,20 +775,6 @@ if(window.Lenis){
  /* stop smooth scroll while a dialog or the chat panel owns the wheel */
  document.addEventListener("wheel",function(e){if(e.target.closest&&e.target.closest("#cb,dialog"))e.stopPropagation()},{capture:true,passive:true});
 }
-/* hero: one orchestrated entrance */
-gsap.timeline({defaults:{ease:ease,duration:.8}})
- .from(".hero h1",{y:28,opacity:0})
- .from(".hero .lead",{y:20,opacity:0},"-=.55")
- .from(".hero .cta",{y:18,opacity:0},"-=.55")
- .from(".photo",{y:18,opacity:0},"-=.6")
- .from(".ledger li",{y:14,opacity:0,stagger:.07,duration:.6},"-=.4")
- .from(".flowband>.fn",{y:22,opacity:0,stagger:.15,duration:.7},"-=.3")
- .from(".flowband>.fl",{scaleX:0,opacity:0,stagger:.15,duration:.5,transformOrigin:"0 50%"},"<");
-/* pipeline packets: one coral packet per connector, repeating */
-document.querySelectorAll(".flowband .fl").forEach(function(l,i){
- var u=l.querySelector("u");if(!u)return;
- gsap.fromTo(u,{x:0,opacity:0},{x:function(){return l.offsetWidth-10},opacity:1,duration:1.6,ease:"none",repeat:-1,delay:1.4+i*.5,repeatDelay:.4,keyframes:undefined});
-});
 /* sections: headings and lists slide in once, on scroll */
 /* split-text reveal for section titles (React Bits "Split Text" idea, vanilla) */
 document.querySelectorAll("section>h2,footer h2").forEach(function(h){
@@ -780,7 +793,47 @@ document.querySelectorAll(".svc").forEach(function(sv){
 /* pause button also pauses GSAP */
 var t=document.getElementById("anim-t");
 if(t)t.addEventListener("click",function(){gsap.globalTimeline.paused(root.classList.contains("paused"))});
-})();
+});
+</script>
+<script>
+addEventListener("load",function(){(window.requestIdleCallback||function(c){setTimeout(c,400)})(function(){
+var root=document.documentElement,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var st;try{st=localStorage.getItem("334theme")}catch(e){}
+function setTheme(d){root.setAttribute("data-theme",d?"dark":"light");var b=document.getElementById("theme-t");if(b){b.setAttribute("aria-pressed",d);b.querySelector("span").textContent=d?"Light mode":"Dark mode"}}
+setTheme(st?st==="dark":matchMedia("(prefers-color-scheme: dark)").matches);
+var tb=document.getElementById("theme-t");
+if(tb)tb.addEventListener("click",function(){var d=root.getAttribute("data-theme")!=="dark";setTheme(d);try{localStorage.setItem("334theme",d?"dark":"light")}catch(e){}});
+var tt=document.getElementById("totop");
+if(tt){var ly=0;addEventListener("scroll",function(){tt.hidden=!(scrollY>900&&scrollY<ly);ly=scrollY},{passive:true});tt.addEventListener("click",function(){scrollTo({top:0,behavior:calm?"auto":"smooth"})})}
+/* AI core: data streams in from the left, meets the core, leaves on the right as software. Pauses offscreen, on pause, and with reduced motion. */
+var cv=document.getElementById("core");if(!cv)return;
+var mobile0=innerWidth<700,lastT=0,cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(devicePixelRatio||1,mobile0?1:1.5),mobile=mobile0,N=mobile?16:56,P=[],mx=.5,my=.5,tx=.5,ty=.5,vis=true;
+function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+function seed(){P=[];for(var i=0;i<N;i++)P.push({a:Math.random(),r:Math.random(),s:Math.random()})}
+function draw(t){
+ cx.clearRect(0,0,W,H);
+ var c={x:W*(mobile?.5:.82)+(mx-.5)*30,y:H*(mobile?.82:.7)+(my-.5)*20},R=Math.min(W,H)*(mobile?.34:.34);
+ cx.lineWidth=1.2;
+ for(var i=0;i<4;i++){var rr=R*(.45+i*.2);cx.strokeStyle="rgba(233,228,224,"+(.34-i*.06)+")";cx.beginPath();cx.ellipse(c.x,c.y,rr,rr*(.32+.12*i)+Math.sin(t*.0004+i)*4,t*.00012*(i%2?-1:1)+i,0,6.2832);cx.stroke()}
+ var pr=(mobile?6:10)+Math.sin(t*.002)*1.2;
+ cx.fillStyle="rgba(252,86,60,.95)";cx.beginPath();cx.arc(c.x,c.y,pr,0,6.2832);cx.fill();
+ cx.strokeStyle="rgba(252,86,60,.4)";cx.beginPath();cx.arc(c.x,c.y,pr*2.8+Math.sin(t*.002)*3,0,6.2832);cx.stroke();
+ for(var k=0;k<P.length;k++){var p=P[k],u=(p.a+t*.00004*(1+p.s))%1,x,y;
+  if(u<.5){var f=u*2;x=c.x*f;y=H*(.1+.8*p.r)*(1-f)+c.y*f}else{var g=(u-.5)*2;x=c.x+(W-c.x)*g;y=c.y+(H*(.15+.7*p.r)-c.y)*g*.6}
+  cx.fillStyle=u<.5?"rgba(233,228,224,.5)":"rgba(252,86,60,.6)";cx.fillRect(x,y,2.5,2.5)}
+}
+function loop(t){if(mobile&&t-lastT<33){requestAnimationFrame(loop);return}lastT=t;if(vis&&!root.classList.contains("paused")){mx+=(tx-mx)*.06;my+=(ty-my)*.06;draw(t)}requestAnimationFrame(loop)}
+size();seed();draw(0);
+if(!calm){
+ addEventListener("resize",function(){mobile=innerWidth<700;size()});
+ var stg=cv.parentNode;
+ stg.addEventListener("pointermove",function(e){var r=stg.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height});
+ if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(stg);
+ requestAnimationFrame(loop);
+}else addEventListener("resize",function(){size();draw(0)});
+/* service glyphs draw themselves once when they enter the screen */
+if(!calm&&window.gsap&&window.ScrollTrigger){document.querySelectorAll(".gly").forEach(function(g){gsap.fromTo(g.querySelectorAll("*"),{strokeDashoffset:80},{strokeDashoffset:0,duration:1.1,ease:"power2.out",stagger:.08,scrollTrigger:{trigger:g,start:"top 90%",once:true}})})}
+})});
 </script>
 </body>
 </html>

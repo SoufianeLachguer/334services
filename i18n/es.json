@@ -778,7 +778,23 @@
   "Fixed prices, excl. VAT.": "Precios fijos, sin IVA.",
   "One AI agency, one senior engineer in your team.": "Una agencia de IA, un ingeniero sénior en su equipo.",
   "I join your teams, build on your real data, then deploy, train your people and hand over. Pick one service or combine several, from a quick win to a long mission.": "Me incorporo a sus equipos, construyo sobre sus datos reales, despliego, formo a su gente y lo entrego. Un solo servicio o varios, desde un quick win hasta una misión larga.",
-  "An AI engineer inside your team: AI agents, prediction and custom software, until it works": "Un ingeniero de IA en su equipo: agentes de IA, predicción y software a medida, hasta que funcione"
+  "An AI engineer inside your team: AI agents, prediction and custom software, until it works": "Un ingeniero de IA en su equipo: agentes de IA, predicción y software a medida, hasta que funcione",
+  "Book 15 minutes": "Reservar 15 minutos",
+  "Call": "Llamar",
+  "Cookies": "Cookies",
+  "Dark mode": "Modo oscuro",
+  "Demo assistant, not a real person. It answers only from the content of this site. Nothing you type is stored or sent. Do not enter confidential data.": "Asistente de demostración, no una persona real. Responde solo con el contenido de este sitio. Nada de lo que escriba se guarda ni se envía. No introduzca datos confidenciales.",
+  "Describe my problem: 60 seconds": "Describir mi problema: 60 segundos",
+  "Fixed prices, excl. VAT. France: add 20% VAT.": "Precios fijos, sin IVA. Francia: añadir 20 % de IVA.",
+  "Full name (optional)": "Nombre completo (opcional)",
+  "I use what you write only to answer this request.": "Uso lo que escribe solo para responder a esta solicitud.",
+  "Request sent": "Solicitud enviada",
+  "Skip to content": "Saltar al contenido",
+  "Terms": "Condiciones",
+  "Thank you. I read it myself and reply within 48 hours. Your reference:": "Gracias. La leo yo mismo y respondo en 48 horas. Su referencia:",
+  "Three fields are enough: about one minute. I reply with a detailed quote within 48 hours.": "Bastan tres campos: aproximadamente un minuto. Respondo con un presupuesto detallado en 48 horas.",
+  "Back to top": "Volver arriba",
+  "Quick actions": "Acciones rápidas"
  },
  "js": {
   "Please enter your name.": "Indique su nombre.",
@@ -854,7 +870,8 @@
   "a:\"Prices exclude VAT. VAT, if it applies, depends on your country and status and is shown in the quote. Deposit, payment schedule, payment terms, billing currency, travel costs and third-party API or hosting costs are set in the quote.\"": "a:\"Los precios son sin IVA. El IVA, si procede, depende de su país y de su estatus y consta en el presupuesto. El anticipo, el calendario de pagos, el plazo de pago, la moneda de facturación, los gastos de viaje y los costes de API o alojamiento de terceros se fijan en el presupuesto.\"",
   "k:\"countries country remote hybrid travel location france spain belgium switzerland uk denmark norway sweden finland saudi qatar emirates bahrain jordan usa canada where\"": "k:\"paises pais remoto hibrido viaje lugar francia espana belgica suiza reino unido dinamarca noruega suecia finlandia arabia catar emiratos barein jordania estados unidos canada donde countries country\"",
   "a:\"I work with companies in France, Spain, Belgium, Luxembourg, Switzerland, the United Kingdom, Denmark, Norway, Sweden, Finland, Saudi Arabia, Qatar, the United Arab Emirates, Bahrain, Jordan, the United States and Canada. Work is remote by default; on-site or hybrid is discussed in the quote.\"": "a:\"Trabajo con empresas de Francia, España, Bélgica, Luxemburgo, Suiza, Reino Unido, Dinamarca, Noruega, Suecia, Finlandia, Arabia Saudí, Catar, Emiratos Árabes Unidos, Baréin, Jordania, Estados Unidos y Canadá. El trabajo es remoto por defecto; la presencialidad o el formato híbrido se habla en el presupuesto.\"",
-  "var PRICEANS=\"There is no fixed price list for this service: the price depends on the scope, and it is fixed in a quote before we start. As a guide, a small deliverable starts at the quick win (from €1,500) and a full use case at the pilot (from €4,500). Prices exclude VAT.\"": "var PRICEANS=\"No hay una tarifa fija para este servicio: el precio depende del alcance y se fija en un presupuesto antes de empezar. A modo orientativo, un entregable pequeño parte del quick win (desde 1.500 €) y un caso de uso completo del piloto (desde 4.500 €). Precios sin IVA.\""
+  "var PRICEANS=\"There is no fixed price list for this service: the price depends on the scope, and it is fixed in a quote before we start. As a guide, a small deliverable starts at the quick win (from €1,500) and a full use case at the pilot (from €4,500). Prices exclude VAT.\"": "var PRICEANS=\"No hay una tarifa fija para este servicio: el precio depende del alcance y se fija en un presupuesto antes de empezar. A modo orientativo, un entregable pequeño parte del quick win (desde 1.500 €) y un caso de uso completo del piloto (desde 4.500 €). Precios sin IVA.\"",
+  "d?\"Light mode\":\"Dark mode\"": "d?\"Modo claro\":\"Modo oscuro\""
  },
  "demo": "const LOC = \"es-ES\";\nconst TX = {\n  growth: \"Crecimiento de fondo\", weekday: \"Días de la semana y festivos\", season: \"Estación y temperatura\",\n  promo: \"Promociones\", nopromo: \"Promociones (ninguna prevista)\", orders: \"pedidos\", holiday: \"Festivo:\",\n  weekOf: (d, tot, base, pct) => `Semana del ${d}: ${tot} pedidos previstos, frente a ${base} en una semana media del último año (${pct}).`,\n  scenario: (tot, diff, pct) => `Con este escenario: <strong>${tot}</strong> pedidos en 4 semanas, ${diff} respecto a la referencia (${pct}). Ajuste personal y existencias en consecuencia.`,\n  baseline: \"Referencia: clima normal, sin promociones.\",\n  alert: (y, exp) => `${y} pedidos, ${exp} esperados`, none: \"Ningún día inusual.\", promoTag: \"promo\", today: \"hoy\"\n};\n"
 }

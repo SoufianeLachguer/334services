@@ -780,7 +780,23 @@
   "Fixed prices, excl. VAT.": "أسعار ثابتة، دون ضريبة القيمة المضافة.",
   "One AI agency, one senior engineer in your team.": "وكالة ذكاء اصطناعي، ومهندس خبير داخل فريقك.",
   "I join your teams, build on your real data, then deploy, train your people and hand over. Pick one service or combine several, from a quick win to a long mission.": "أنضم إلى فرقك وأبني على بياناتك الفعلية، ثم أنشر وأدرّب فريقك وأسلّم المشروع. خدمة واحدة أو عدة خدمات، من نتيجة سريعة إلى مهمة طويلة.",
-  "An AI engineer inside your team: AI agents, prediction and custom software, until it works": "مهندس ذكاء اصطناعي داخل فريقك: وكلاء ذكاء اصطناعي وتنبؤ وبرمجيات مخصصة، حتى تعمل الحلول فعليًا"
+  "An AI engineer inside your team: AI agents, prediction and custom software, until it works": "مهندس ذكاء اصطناعي داخل فريقك: وكلاء ذكاء اصطناعي وتنبؤ وبرمجيات مخصصة، حتى تعمل الحلول فعليًا",
+  "Book 15 minutes": "احجز 15 دقيقة",
+  "Call": "اتصال",
+  "Cookies": "ملفات الارتباط",
+  "Dark mode": "الوضع الداكن",
+  "Demo assistant, not a real person. It answers only from the content of this site. Nothing you type is stored or sent. Do not enter confidential data.": "مساعد تجريبي وليس شخصًا حقيقيًا. يجيب فقط من محتوى هذا الموقع. لا يُخزَّن ولا يُرسَل شيء مما تكتبه. لا تُدخل بيانات سرية.",
+  "Describe my problem: 60 seconds": "صف مشكلتي: 60 ثانية",
+  "Fixed prices, excl. VAT. France: add 20% VAT.": "أسعار ثابتة دون ضريبة القيمة المضافة. في فرنسا: أضف 20% ضريبة.",
+  "Full name (optional)": "الاسم الكامل (اختياري)",
+  "I use what you write only to answer this request.": "أستخدم ما تكتبه للرد على هذا الطلب فقط.",
+  "Request sent": "تم إرسال الطلب",
+  "Skip to content": "انتقل إلى المحتوى",
+  "Terms": "الشروط",
+  "Thank you. I read it myself and reply within 48 hours. Your reference:": "شكرًا. أقرأ الطلب بنفسي وأردّ خلال 48 ساعة. مرجعك:",
+  "Three fields are enough: about one minute. I reply with a detailed quote within 48 hours.": "ثلاثة حقول تكفي: نحو دقيقة. أردّ بعرض سعر مفصل خلال 48 ساعة.",
+  "Back to top": "العودة إلى الأعلى",
+  "Quick actions": "إجراءات سريعة"
  },
  "js": {
   "Please enter your name.": "يرجى كتابة اسمك.",
@@ -856,7 +872,8 @@
   "a:\"Prices exclude VAT. VAT, if it applies, depends on your country and status and is shown in the quote. Deposit, payment schedule, payment terms, billing currency, travel costs and third-party API or hosting costs are set in the quote.\"": "a:\"الأسعار دون ضريبة القيمة المضافة. وإن انطبقت الضريبة فهي تتوقف على بلدك ووضعك وتظهر في عرض السعر. وتُحدَّد في عرض السعر الدفعة المقدمة وجدول الدفع ومهلته وعملة الفوترة وتكاليف السفر وتكاليف واجهات البرمجة أو الاستضافة لدى أطراف ثالثة.\"",
   "k:\"countries country remote hybrid travel location france spain belgium switzerland uk denmark norway sweden finland saudi qatar emirates bahrain jordan usa canada where\"": "k:\"بلدان بلد عن بعد هجين سفر مكان فرنسا إسبانيا بلجيكا سويسرا بريطانيا الدنمارك النرويج السويد فنلندا السعودية قطر الإمارات البحرين الأردن أمريكا كندا أين countries country\"",
   "a:\"I work with companies in France, Spain, Belgium, Luxembourg, Switzerland, the United Kingdom, Denmark, Norway, Sweden, Finland, Saudi Arabia, Qatar, the United Arab Emirates, Bahrain, Jordan, the United States and Canada. Work is remote by default; on-site or hybrid is discussed in the quote.\"": "a:\"أعمل مع شركات في فرنسا وإسبانيا وبلجيكا ولوكسمبورغ وسويسرا والمملكة المتحدة والدنمارك والنرويج والسويد وفنلندا والسعودية وقطر والإمارات والبحرين والأردن والولايات المتحدة وكندا. العمل عن بُعد افتراضيًا، ويُناقَش العمل الحضوري أو الهجين في عرض السعر.\"",
-  "var PRICEANS=\"There is no fixed price list for this service: the price depends on the scope, and it is fixed in a quote before we start. As a guide, a small deliverable starts at the quick win (from €1,500) and a full use case at the pilot (from €4,500). Prices exclude VAT.\"": "var PRICEANS=\"لا توجد قائمة أسعار ثابتة لهذه الخدمة: يتوقف السعر على نطاق العمل ويُحدَّد في عرض سعر قبل البدء. على سبيل الإرشاد، يبدأ المنتج الصغير من النتيجة السريعة (من 1٬500 يورو) وحالة الاستخدام الكاملة من التجربة الأولى (من 4٬500 يورو). الأسعار دون ضريبة القيمة المضافة.\""
+  "var PRICEANS=\"There is no fixed price list for this service: the price depends on the scope, and it is fixed in a quote before we start. As a guide, a small deliverable starts at the quick win (from €1,500) and a full use case at the pilot (from €4,500). Prices exclude VAT.\"": "var PRICEANS=\"لا توجد قائمة أسعار ثابتة لهذه الخدمة: يتوقف السعر على نطاق العمل ويُحدَّد في عرض سعر قبل البدء. على سبيل الإرشاد، يبدأ المنتج الصغير من النتيجة السريعة (من 1٬500 يورو) وحالة الاستخدام الكاملة من التجربة الأولى (من 4٬500 يورو). الأسعار دون ضريبة القيمة المضافة.\"",
+  "d?\"Light mode\":\"Dark mode\"": "d?\"الوضع الفاتح\":\"الوضع الداكن\""
  },
  "demo": "const LOC = \"ar-u-nu-latn\";\nconst TX = {\n  growth: \"النمو على المدى الطويل\", weekday: \"أيام الأسبوع والعطل\", season: \"الموسم ودرجة الحرارة\",\n  promo: \"العروض الترويجية\", nopromo: \"العروض الترويجية (لا شيء مخطط)\", orders: \"طلبًا\", holiday: \"عطلة رسمية:\",\n  weekOf: (d, tot, base, pct) => `أسبوع ${d}: ${tot} طلبًا متوقعًا، مقابل ${base} في أسبوع متوسط من العام الماضي (${pct}).`,\n  scenario: (tot, diff, pct) => `مع هذا السيناريو: <strong>${tot}</strong> طلبًا خلال 4 أسابيع، ${diff} مقارنةً بالمرجع (${pct}). خطّط للموظفين والمخزون على هذا الأساس.`,\n  baseline: \"المرجع: طقس عادي، دون عروض.\",\n  alert: (y, exp) => `${y} طلبًا، والمتوقع ${exp}`, none: \"لا توجد أيام غير عادية.\", promoTag: \"عرض\", today: \"اليوم\"\n};\n"
 }
