@@ -124,7 +124,28 @@ for _l, _extra in textpages2.EXTRA_PRIVACY.items():
     _rights = _extra[2][0]
     _d["sections"] = [x for x in _d["sections"] if x[0] != _rights] + _extra
     _d["intro"] = _d["intro"]
+SKIP = {"fr": "Aller au contenu", "en": "Skip to content", "es": "Saltar al contenido", "ar": "انتقل إلى المحتوى"}
 def footer_nav(lang, current):
     links = "".join(f'<a href="{p}">{textpages2.NAV[p][lang]}</a>' for p in textpages2.NAV if p != current)
     return f'<nav class="legal" aria-label="Legal">{links}</nav>'
 CSS += "\n.legal{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}.legal a{font-weight:500}\n.skip{position:absolute;top:-4rem;left:.5rem;background:#fc563c;color:#172a39;padding:.6rem 1rem;z-index:9}.skip:focus{top:.5rem}\n@media(prefers-color-scheme:dark){:root{--paper:#172a39;--navy:#e9e4e0;--soft:#233b4f;--mute:#bfc4c6;--line:rgba(233,228,224,.25)}.lang ul{background:#233b4f}}\n@media print{.top,.legal{display:none}body{background:#fff;color:#000}}"
+
+CSS += """
+body{padding:0}
+.hd{background:var(--navy);color:var(--paper);padding:1.2rem 1.5rem 3.2rem}
+.in{max-width:46rem;margin:auto}
+.hd .top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--paper);font:700 1.1rem "Bricolage Grotesque",system-ui,sans-serif;direction:ltr;margin-inline-end:auto}
+.brand svg{width:2rem;height:2rem}
+.hd a{color:var(--paper)}.hd .back{font-weight:500;opacity:.85;font-size:.95rem}
+.hd h1{color:var(--paper);margin-top:2.6rem}
+.hd .intro{color:#cfd3d4;max-width:36rem}
+.hd .lang summary{background:transparent;color:var(--paper);border-color:rgba(233,228,224,.4)}
+.hd .lang ul{background:var(--paper)}.hd .lang li a{color:var(--navy)}
+.page{padding:1rem 1.5rem 3rem}
+.page>*{max-width:46rem;margin-inline:auto}
+.page h2{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2rem}
+.page h2:first-child{border-top:0;margin-top:1rem}
+.ft{background:var(--navy);color:var(--paper);padding:2rem 1.5rem 2.5rem}
+.ft .legal{margin:0 0 1.2rem;padding:0;border:0}.ft a{color:var(--paper)}.ft small{color:#bfc4c6}
+"""

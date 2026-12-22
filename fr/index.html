@@ -272,8 +272,6 @@ html.anim .fl u{animation:dot 2s linear infinite}html.anim .fl u:nth-child(2){an
 @keyframes bl{50%{opacity:.3}}
 @keyframes pan{from{transform:scale(1)}to{transform:scale(1.07)}}
 @keyframes boot{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-html.anim .hero h1,html.anim .hero .lead,html.anim .hero .cta,html.anim .ledger{animation:boot .7s cubic-bezier(.2,.7,.2,1) both}
-html.anim .hero .lead{animation-delay:.12s}html.anim .hero .cta{animation-delay:.22s}html.anim .ledger{animation-delay:.32s}
 html.anim .flowband>*{animation:boot .7s cubic-bezier(.2,.7,.2,1) both}
 html.anim .flowband>:nth-child(1){animation-delay:.5s}html.anim .flowband>:nth-child(2){animation-delay:.65s}html.anim .flowband>:nth-child(3){animation-delay:.8s}html.anim .flowband>:nth-child(4){animation-delay:.95s}html.anim .flowband>:nth-child(5){animation-delay:1.1s}
 html.lenis,html.lenis body{height:auto}html.lenis-smooth{scroll-behavior:auto!important}html.lenis-stopped{overflow:hidden}
@@ -302,6 +300,55 @@ html[data-theme=dark] .lang li a,html[data-theme=dark] #cb .sug button{color:var
 html[data-theme=dark] #cb-log .m{background:var(--navy);color:var(--paper)}html[data-theme=dark] #cb-log .m.me{background:var(--coral);color:var(--navy)}
 html[data-theme=dark] #cb input{background:var(--navy);color:var(--paper)}
 @media print{.top,#mbar,#totop,#cb,#core,.skip,.thm,.demo,.fnote,.flowband{display:none!important}body{background:#fff;color:#000}.stage,#method,footer{background:#fff!important;color:#000!important;box-shadow:none!important}*{animation:none!important}}
+/* immersive hero scene */
+.stage{position:relative;overflow:hidden;background:var(--navy);color:var(--paper);min-height:calc(100svh - 4rem);display:flex;padding:0}
+.stage::after{content:"";position:absolute;inset-inline:0;bottom:0;height:6rem;background:linear-gradient(to bottom,rgba(23,42,57,0),var(--paper));pointer-events:none;z-index:2}
+html[data-theme=dark] .stage::after{background:linear-gradient(to bottom,rgba(35,59,79,0),var(--navy))}
+#core{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.scene-in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto;column-gap:3rem;padding-top:2.6rem;padding-bottom:3.4rem}
+.hero-copy{grid-column:1;grid-row:1;align-self:center;max-width:40rem}
+.hero-copy h1{font-size:clamp(2.4rem,4.7vw,4.3rem);line-height:1.03;letter-spacing:-.04em;max-width:15ch;margin-bottom:1.2rem}
+.hero-copy .lead{color:#d6d9da;font-size:1.2rem;max-width:30rem}.hero-copy .lead strong{color:var(--paper);font-weight:600}
+.stage .cta{margin-top:1.6rem}.stage .btn.ghost{background:rgba(23,42,57,.55)}
+.caps{margin-top:2rem;display:grid;gap:.8rem;max-width:30rem}
+.caps li{border-inline-start:2px solid rgba(233,228,224,.25);padding-inline-start:1rem}
+.caps b{display:block;font:700 1.02rem var(--display);letter-spacing:-.01em}.caps span{font-size:.92rem;color:var(--on-navy-mute)}
+html.anim.js .stage[data-stage] .caps{display:block;position:relative;min-height:4.4rem}
+html.anim.js .stage[data-stage] .caps li{position:absolute;inset-inline:0;top:0;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;border-color:var(--coral)}
+html.anim.js .stage[data-stage="0"] .caps li[data-i="0"],html.anim.js .stage[data-stage="1"] .caps li[data-i="1"],html.anim.js .stage[data-stage="2"] .caps li[data-i="2"]{opacity:1;transform:none}
+.orb-chips{display:none}
+html.anim.js .orb-chips{display:block;grid-column:2;grid-row:1;position:relative;min-height:24rem;pointer-events:none}
+.oc{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.oc i{position:absolute;inset-inline-start:var(--x);top:var(--y);font-style:normal;font-size:.85rem;font-weight:600;padding:.4rem .8rem;border-radius:999px;background:rgba(233,228,224,.1);border:1px solid rgba(233,228,224,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap;animation:fl 6s ease-in-out infinite alternate}
+.oc i:nth-child(2n){animation-delay:-2s;animation-duration:7s}.oc i:nth-child(3n){animation-delay:-4s}
+@keyframes fl{to{transform:translateY(-8px)}}
+.stage[data-stage="0"] .oc[data-i="0"],.stage[data-stage="1"] .oc[data-i="1"],.stage[data-stage="2"] .oc[data-i="2"]{opacity:1}
+.gcard{position:absolute;inset-inline-end:1.5rem;top:2rem;z-index:3;margin:0;display:flex;gap:.8rem;align-items:center;padding:.6rem .9rem .6rem .6rem;border-radius:999px;background:rgba(233,228,224,.1);border:1px solid rgba(233,228,224,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:20rem;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.gcard img{width:3.5rem;height:3.5rem;border-radius:50%;object-fit:cover;object-position:50% 20%;scale:1.25;flex:none}
+.gcard figcaption{font-size:.8rem;line-height:1.3;color:var(--on-navy-mute)}.gcard strong{display:block;color:var(--paper);font-size:.9rem}
+html.anim .gcard{animation:fl 7s ease-in-out infinite alternate}
+.glass{background:rgba(233,228,224,.08);border:1px solid rgba(233,228,224,.22);border-radius:10px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.prices{grid-column:1/-1;grid-row:2;padding:.8rem 1.4rem .7rem;margin-top:1.6rem}
+.prices .ledger{display:grid;grid-template-columns:repeat(5,1fr);margin:0;border:0;gap:0}
+.prices .ledger li{padding:.1rem 1rem;margin:0;border-inline-end:1px solid rgba(233,228,224,.2)}.prices .ledger li:first-child{padding-inline-start:0}.prices .ledger li:last-child{border:0}
+.prices .ledger small{font-size:.74rem;color:var(--on-navy-mute)}
+.prices .vat{margin-top:.5rem;padding-top:.5rem;border-top:1px solid rgba(233,228,224,.15);font-size:.85rem}
+.facts-line{grid-column:1/-1;grid-row:3;margin-top:.9rem;font-size:.9rem;color:var(--paper)}
+.stage .fnote{grid-column:1/-1;grid-row:4;margin-top:.5rem}
+/* the three stages, written out when there is no animation */
+@media(max-width:60rem){.ledger b{white-space:normal}.gcard{position:static;order:-1;margin-bottom:1.2rem;width:fit-content;max-width:100%}html.anim.js .orb-chips{display:none}.scene-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;padding-top:1.4rem;padding-bottom:5.5rem}.hero-copy,.orb-chips,.prices,.facts-line,.stage .fnote{grid-column:1;grid-row:auto}html.anim.js .orb-chips{min-height:9rem;order:3}.hero-copy h1{font-size:clamp(2.3rem,9vw,3.4rem)}.prices .ledger{grid-template-columns:repeat(2,1fr);row-gap:.7rem}.prices .ledger li{border:0;padding:.1rem .5rem .1rem 0}}
+@media(max-width:40rem){.stage{min-height:0}.hero-copy .lead{font-size:1.05rem}.caps{margin-top:1.4rem}}
+@media(prefers-reduced-motion:reduce){.oc i,.gcard{animation:none}}
+html.paused .oc i,html.paused .gcard{animation-play-state:paused}
+/* services: varied compositions, larger demos */
+.svc{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.svc:nth-of-type(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.svc:nth-of-type(even)>:first-child{order:2}
+.svc.wide{grid-template-columns:1fr}.svc.wide>:first-child{columns:2;column-gap:3.5rem}.svc.wide>:first-child>.name,.svc.wide>:first-child>h3,.svc.wide>:first-child>.pb{column-span:all}.svc.wide>:first-child>*{break-inside:avoid}
+.demo{min-height:27rem}.svc.wide .demo{min-height:30rem}
+@media(max-width:52rem){.svc:nth-of-type(even){grid-template-columns:1fr}.svc:nth-of-type(even)>:first-child{order:0}.svc.wide>:first-child{columns:1}.demo,.svc.wide .demo{min-height:0}}
+
+html.anim .hero-copy h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);animation:wr .75s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*110ms)}
+@keyframes wr{to{opacity:1;transform:none}}
 html.paused *{animation-play-state:paused!important}
 .scene[hidden]{display:none}
 html:not(.js) .ctl,html:not(.js) .rp{display:none}
@@ -329,27 +376,34 @@ html:not(.js) .ctl,html:not(.js) .rp{display:none}
 </header>
 
 <main id="home">
-<div class="stage">
+<div class="stage" id="scene" data-stage="0">
 <canvas id="core" aria-hidden="true"></canvas>
-<div class="wrap hero">
-  <div class="copy">
-    <h1>Un ingénieur IA dans votre équipe : agents IA, prédiction et logiciels sur mesure, jusqu'à l'usage terrain</h1>
-    <p class="lead"><strong>Une AI Agency, un ingénieur senior dans votre équipe.</strong> Je rejoins vos équipes, je construis sur vos données réelles, puis je déploie, je forme vos équipes et je passe la main. Un seul service ou plusieurs, du quick win à la mission longue.</p>
+<div class="scene-in wrap">
+  <div class="hero-copy">
+    <h1>Un ingénieur IA dans votre équipe</h1>
+    <p class="lead"><strong>Une AI Agency, un ingénieur senior.</strong> Agents IA, prédiction et logiciels sur mesure, jusqu'à l'usage terrain.</p>
     <div class="cta"><a class="btn" href="quote.html" data-goatcounter-click="quote-hero">Décrire mon problème : 60 secondes</a><a class="btn ghost" href="https://cal.com/services-334-6i5db9/quick-call" data-goatcounter-click="book-call-hero">Réserver 15 minutes</a></div>
-    <ul class="ledger"><li><span>Diagnostic</span><b>€490</b></li><li><span>Résultat rapide</span><b>à partir de 1 500 €</b></li><li><span>Pilote</span><b>à partir de 4 500 €</b></li><li><span>Ingénieur</span><b>à partir de 400 €/jour</b></li><li><span>Suivi</span><b>à partir de 190 €/mois</b></li></ul>
-    <p class="vat">Prix fixes, HT. France : ajouter 20 % de TVA. <a class="lnk" href="#pricing">Voir ce qui est inclus</a></p>
-    <ul class="facts"><li>Exploitation ferroviaire 2024-2025</li><li>Agents IA en production en 2026</li><li>Prix fixe avant de commencer</li></ul>
+    <ol class="caps" aria-label="Comment ça marche">
+      <li data-i="0"><b>Vos données entrent dans le noyau</b><span>Documents, e-mails, Excel, ERP.</span></li>
+      <li data-i="1"><b>L'agent IA répond</b><span>Avec ses sources, et il qualifie le prospect.</span></li>
+      <li data-i="2"><b>Le résultat arrive dans votre logiciel</b><span>Tableau de bord, agenda, facture, alerte.</span></li>
+    </ol>
   </div>
-  <figure class="photo">
-    <div><b aria-hidden="true">SL</b><img src="../photo.jpg" alt="Soufiane Lachguer" onerror="this.remove()"></div>
-    <figcaption><strong>Soufiane LACHGUER</strong><br>Ingénieur Data &amp; IA | Forward Deployed Engineer</figcaption>
+  <div class="orb-chips" aria-hidden="true">
+    <div class="oc" data-i="0"><i style="--x:10%;--y:14%">Documents</i><i style="--x:14%;--y:30%">E-mails</i><i style="--x:2%;--y:48%">Excel</i><i style="--x:22%;--y:74%">ERP</i></div>
+    <div class="oc" data-i="1"><i style="--x:6%;--y:20%">Source : contrat, art. 7</i><i style="--x:34%;--y:70%">Prospect qualifié</i></div>
+    <div class="oc" data-i="2"><i style="--x:62%;--y:12%">Tableau de bord</i><i style="--x:80%;--y:46%">Agenda</i><i style="--x:62%;--y:78%">Facture</i><i style="--x:84%;--y:76%">Alerte</i></div>
+  </div>
+  <figure class="gcard">
+    <img src="../photo.jpg" alt="Soufiane Lachguer" width="56" height="56" onerror="this.remove()">
+    <figcaption><strong>Soufiane LACHGUER</strong><span>Ingénieur Data &amp; IA | Forward Deployed Engineer</span></figcaption>
   </figure>
-</div>
-<div class="wrap"><div class="flowband" role="img" aria-label="Vos données alimentent un modèle ou un agent IA, qui nourrit le logiciel qu&#x27;utilise votre équipe">
-  <div class="fn n1"><b>Vos données</b><span>Excel, ERP, documents, e-mails</span></div><i class="fl" aria-hidden="true"><u></u><u></u><u></u></i>
-  <div class="fn mid n2"><b>Modèle ou agent IA</b><span class="cyc"><em>Prévisions, réponses, décisions</em><em>Réponse avec ses sources</em><em>Lead qualifié, visite réservée</em><em>Alerte avant la dérive</em></span></div><i class="fl" aria-hidden="true"><u></u><u></u><u></u></i>
-  <div class="fn n3"><b>Le logiciel qu'utilise votre équipe</b><span class="cyc"><em>Au quotidien, dans leurs propres outils</em><em>Tableau de bord mis à jour</em><em>Facture et relance envoyées</em><em>Rendez-vous dans l'agenda</em></span></div>
-</div><p class="fnote">Tout ce que montrent les démos animées est simulé. <button type="button" id="anim-t" class="lnk" aria-pressed="false"><span>Mettre les animations en pause</span></button> <button type="button" class="lnk" data-chat>Poser une question à l'assistant démo</button> <a class="lnk" href="support.html">Support</a></p>
+  <div class="glass prices">
+    <ul class="ledger"><li><span>Diagnostic</span><b>€490</b><small>HT</small></li><li><span>Résultat rapide</span><b>à partir de 1 500 €</b><small>HT</small></li><li><span>Pilote</span><b>à partir de 4 500 €</b><small>HT</small></li><li><span>Ingénieur</span><b>à partir de 400 €/jour</b><small>HT</small></li><li><span>Suivi</span><b>à partir de 190 €/mois</b><small>HT</small></li></ul>
+    <p class="vat">France : ajouter 20 % de TVA. Autres pays : TVA indiquée dans le devis. <a class="lnk" href="#pricing">Voir ce qui est inclus</a></p>
+  </div>
+  <p class="facts-line">Exploitation ferroviaire 2024-2025 · Agents IA en production en 2026 · Prix fixe avant de commencer</p>
+  <p class="fnote">Tout ce que montrent les démos animées est simulé. <button type="button" id="anim-t" class="lnk" aria-pressed="false"><span>Mettre les animations en pause</span></button> <button type="button" class="lnk" data-chat>Poser une question à l'assistant démo</button> <a class="lnk" href="support.html">Support</a></p>
 </div>
 </div>
 <div class="wrap"><div class="for"><b>Pensé pour les petites et moyennes entreprises</b><ul><li>Transport et logistique</li><li>Commerce et alimentaire</li><li>Énergie et services publics</li><li>Industrie</li></ul><p>PME de 5 à 250 personnes, dont les données sont dans Excel, un ERP ou une base, et dont les décisions dépendent des volumes, des stocks ou des plannings.</p></div></div>
@@ -427,7 +481,7 @@ html:not(.js) .ctl,html:not(.js) .rp{display:none}
     </div>
   </article>
 
-  <article class="svc rev" id="s-predict">
+  <article class="svc wide" id="s-predict">
     <div class="txt">
       <p class="name"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l5-6 4 3 5-8 4 3M3 21h18"/></svg>4 · Prédiction et data</p>
       <h3>Savoir ce qui arrive, avec sa marge d'erreur</h3>
@@ -475,7 +529,7 @@ html:not(.js) .ctl,html:not(.js) .rp{display:none}
     </div>
   </article>
 
-  <article class="svc rev" id="s-site">
+  <article class="svc wide" id="s-site">
     <div class="txt">
       <p class="name"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 9h18M7 14l3-2 3 2 4-3"/></svg>6 · Sites web animés</p>
       <h3>Un site qui montre ce que vous vendez, avec un chatbot IA intégré</h3>
@@ -663,7 +717,7 @@ if ("IntersectionObserver" in window) {
 <button type="button" id="totop" aria-label="Retour en haut" hidden>↑</button>
 <div id="cb" role="dialog" aria-label="Assistant de démonstration">
   <header><b>Assistant de démonstration</b><button type="button" id="cb-close" aria-label="Fermer">×</button></header>
-  <p class="note">Assistant de démonstration, pas une vraie personne. Il répond uniquement à partir du contenu de ce site. Rien de ce que vous écrivez n'est stocké ni envoyé. Ne saisissez pas de données confidentielles.</p>
+  <p class="note">Assistant de démonstration : un chatbot IA simulé, pas une vraie personne. Il répond uniquement à partir du contenu de ce site. Rien de ce que vous écrivez n'est stocké ni envoyé. Ne saisissez pas de données confidentielles.</p>
   <div id="cb-log" aria-live="polite"></div>
   <div class="sug"><button type="button">Quels sont vos tarifs ?</button><button type="button">C'est quoi un ingénieur déployé (FDE) ?</button><button type="button">Comment obtenir un devis ?</button></div>
   <form id="cb-form"><input id="cb-in" aria-label="Votre question" placeholder="Posez une question" autocomplete="off"><button type="submit">Envoyer</button></form>
@@ -804,34 +858,76 @@ var tb=document.getElementById("theme-t");
 if(tb)tb.addEventListener("click",function(){var d=root.getAttribute("data-theme")!=="dark";setTheme(d);try{localStorage.setItem("334theme",d?"dark":"light")}catch(e){}});
 var tt=document.getElementById("totop");
 if(tt){var ly=0;addEventListener("scroll",function(){tt.hidden=!(scrollY>900&&scrollY<ly);ly=scrollY},{passive:true});tt.addEventListener("click",function(){scrollTo({top:0,behavior:calm?"auto":"smooth"})})}
-/* AI core: data streams in from the left, meets the core, leaves on the right as software. Pauses offscreen, on pause, and with reduced motion. */
-var cv=document.getElementById("core");if(!cv)return;
-var mobile0=innerWidth<700,lastT=0,cx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(devicePixelRatio||1,mobile0?1:1.5),mobile=mobile0,N=mobile?16:56,P=[],mx=.5,my=.5,tx=.5,ty=.5,vis=true;
-function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
-function seed(){P=[];for(var i=0;i<N;i++)P.push({a:Math.random(),r:Math.random(),s:Math.random()})}
-function draw(t){
- cx.clearRect(0,0,W,H);
- var c={x:W*(mobile?.5:.82)+(mx-.5)*30,y:H*(mobile?.82:.7)+(my-.5)*20},R=Math.min(W,H)*(mobile?.34:.34);
- cx.lineWidth=1.2;
- for(var i=0;i<4;i++){var rr=R*(.45+i*.2);cx.strokeStyle="rgba(233,228,224,"+(.34-i*.06)+")";cx.beginPath();cx.ellipse(c.x,c.y,rr,rr*(.32+.12*i)+Math.sin(t*.0004+i)*4,t*.00012*(i%2?-1:1)+i,0,6.2832);cx.stroke()}
- var pr=(mobile?6:10)+Math.sin(t*.002)*1.2;
- cx.fillStyle="rgba(252,86,60,.95)";cx.beginPath();cx.arc(c.x,c.y,pr,0,6.2832);cx.fill();
- cx.strokeStyle="rgba(252,86,60,.4)";cx.beginPath();cx.arc(c.x,c.y,pr*2.8+Math.sin(t*.002)*3,0,6.2832);cx.stroke();
- for(var k=0;k<P.length;k++){var p=P[k],u=(p.a+t*.00004*(1+p.s))%1,x,y;
-  if(u<.5){var f=u*2;x=c.x*f;y=H*(.1+.8*p.r)*(1-f)+c.y*f}else{var g=(u-.5)*2;x=c.x+(W-c.x)*g;y=c.y+(H*(.15+.7*p.r)-c.y)*g*.6}
-  cx.fillStyle=u<.5?"rgba(233,228,224,.5)":"rgba(252,86,60,.6)";cx.fillRect(x,y,2.5,2.5)}
-}
-function loop(t){if(mobile&&t-lastT<33){requestAnimationFrame(loop);return}lastT=t;if(vis&&!root.classList.contains("paused")){mx+=(tx-mx)*.06;my+=(ty-my)*.06;draw(t)}requestAnimationFrame(loop)}
-size();seed();draw(0);
-if(!calm){
- addEventListener("resize",function(){mobile=innerWidth<700;size()});
- var stg=cv.parentNode;
- stg.addEventListener("pointermove",function(e){var r=stg.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height});
- if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(stg);
- requestAnimationFrame(loop);
-}else addEventListener("resize",function(){size();draw(0)});
 /* service glyphs draw themselves once when they enter the screen */
 if(!calm&&window.gsap&&window.ScrollTrigger){document.querySelectorAll(".gly").forEach(function(g){gsap.fromTo(g.querySelectorAll("*"),{strokeDashoffset:80},{strokeDashoffset:0,duration:1.1,ease:"power2.out",stagger:.08,scrollTrigger:{trigger:g,start:"top 90%",once:true}})})}
+})});
+</script>
+<script>
+(function(){var h=document.querySelector(".hero-copy h1");if(!h||!document.documentElement.classList.contains("anim"))return;
+var w=h.textContent.trim().split(/\s+/);h.setAttribute("aria-label",h.textContent.trim());
+h.innerHTML=w.map(function(x,i){return '<span class="w" aria-hidden="true" style="--i:'+i+'">'+x+'</span>'}).join(" ")})();
+</script>
+<script>
+/* hero scene: original "334 AI core" in canvas 2D (rotating point sphere, rings, orbiting code fragments, data streams) */
+addEventListener("load",function(){(window.requestIdleCallback||function(c){setTimeout(c,200)})(function(){
+var root=document.documentElement,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var cv=document.getElementById("core"),stg=document.getElementById("scene");if(!cv||!stg)return;
+var cx=cv.getContext("2d"),W=0,H=0,mobile=innerWidth<800,dpr=Math.min(devicePixelRatio||1,mobile?1:1.5),vis=true,lastT=0;
+var NS=mobile?150:640,S=[],F=[],D=[],px=0,py=0,tpx=0,tpy=0,stage=0,wt=[1,0,0],rtl=root.dir==="rtl";
+var TOK=["{ }","</>","SELECT","agent()","RAG","fn()","01","=>","API"];
+function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);mobile=innerWidth<800}
+function seed(){S=[];for(var i=0;i<NS;i++){var y=1-2*(i+.5)/NS,r=Math.sqrt(1-y*y),a=i*2.39996;S.push([Math.cos(a)*r,y,Math.sin(a)*r])}
+ F=[];for(var j=0;j<(mobile?5:9);j++)F.push({t:TOK[j%TOK.length],a:Math.random()*6.28,r:1.35+Math.random()*.55,s:(.08+Math.random()*.12)*(j%2?1:-1),tilt:(Math.random()-.5)*1.2});
+ D=[];for(var k=0;k<(mobile?22:50);k++)D.push({u:Math.random(),y:Math.random(),s:.04+Math.random()*.06})}
+function ease(x){return x*x*(3-2*x)}
+function draw(t){
+ cx.clearRect(0,0,W,H);
+ var side=!mobile,cxp=W*(side?(rtl?.3:.7):.5)+px*18,cyp=(side?H*.46:Math.min(H*.55,innerHeight*.58))+py*14,R=Math.min(W,H)*(side?.3:.42);
+ for(var i=0;i<3;i++)wt[i]+=((stage===i?1:0)-wt[i])*.06;
+ /* glow */
+ var g=cx.createRadialGradient(cxp,cyp,R*.1,cxp,cyp,R*2.2);g.addColorStop(0,"rgba(252,86,60,"+(.28+.12*wt[1])+")");g.addColorStop(.45,"rgba(252,86,60,.07)");g.addColorStop(1,"rgba(252,86,60,0)");cx.fillStyle=g;cx.fillRect(cxp-R*2.3,cyp-R*2.3,R*4.6,R*4.6);
+ /* streams: data in (paper), result out (coral) */
+ for(var k=0;k<D.length;k++){var d=D[k],u=(d.u+t*.00004*(1+d.s*10))%1,x,y,inb=k%2===0;
+  if(inb){var f=u;x=(rtl?W:0)+(cxp-(rtl?W:0))*f;y=H*(.1+.8*d.y)*(1-f)+cyp*f;cx.fillStyle="rgba(233,228,224,"+(.18+.5*wt[0])*(1-f*.6)+")"}
+  else{var f2=u;x=cxp+((rtl?0:W)-cxp)*f2;y=cyp+(H*(.15+.7*d.y)-cyp)*f2*.7;cx.fillStyle="rgba(252,86,60,"+(.2+.55*wt[2])*(1-f2*.7)+")"}
+  var s=inb?(wt[0]>.5?3:2):(wt[2]>.5?3:2);cx.fillRect(x,y,s,s)}
+ /* answer pulses */
+ for(var p=0;p<3;p++){var q=((t*.0004)+p/3)%1;cx.strokeStyle="rgba(252,86,60,"+(.5*wt[1]*(1-q))+")";cx.lineWidth=1.5;cx.beginPath();cx.arc(cxp,cyp,R*(1+q*1.1),0,6.2832);cx.stroke()}
+ /* rings */
+ cx.lineWidth=1.1;
+ for(var r=0;r<3;r++){cx.strokeStyle="rgba(233,228,224,"+(.28-r*.06)+")";cx.beginPath();cx.ellipse(cxp,cyp,R*(1.25+r*.22),R*(.34+r*.1),.5*r-.4+t*.00006*(r%2?-1:1)+px*.2,0,6.2832);cx.stroke()}
+ /* sphere */
+ var ry=t*.00018+px*.5,rx=-.35+py*.3+Math.sin(t*.0003)*.08,cy_=Math.cos(ry),sy=Math.sin(ry),cxx=Math.cos(rx),sxx=Math.sin(rx),pulse=1+Math.sin(t*.002)*.015+wt[1]*Math.sin(t*.006)*.02;
+ for(var n=0;n<S.length;n++){var a=S[n],X=a[0]*cy_+a[2]*sy,Z=-a[0]*sy+a[2]*cy_,Y=a[1]*cxx-Z*sxx;Z=a[1]*sxx+Z*cxx;
+  var sc=1/(1.9-Z*.5),sx=cxp+X*R*pulse*sc*1.5,sy2=cyp+Y*R*pulse*sc*1.5,al=.3+.6*(Z+1)/2;
+  cx.fillStyle=(n%7===0)?"rgba(252,86,60,"+(al+.15)+")":"rgba(233,228,224,"+al*.9+")";var z=(mobile?1.8:2.2)*sc*(.7+.5*(Z+1)/2);cx.fillRect(sx-z/2,sy2-z/2,z,z)}
+ /* core */
+ cx.fillStyle="rgba(252,86,60,.95)";cx.beginPath();cx.arc(cxp,cyp,R*.05*(1+wt[1]*.3),0,6.2832);cx.fill();cx.strokeStyle="rgba(252,86,60,.5)";cx.lineWidth=1;cx.beginPath();cx.arc(cxp,cyp,R*.09*(1+wt[1]*.3),0,6.2832);cx.stroke();
+ /* orbiting code fragments */
+ cx.font="600 "+(mobile?10:12)+"px 'Public Sans',sans-serif";cx.textAlign="center";
+ for(var m=0;m<F.length;m++){var f=F[m],an=f.a+t*.0002*f.s*5,fx=Math.cos(an)*R*f.r*1.15,fz=Math.sin(an),fy=fz*R*.38*Math.cos(f.tilt)+Math.sin(an)*0*R;
+  var depth=(fz+1)/2;cx.fillStyle="rgba(233,228,224,"+(.25+.6*depth)+")";cx.fillText(f.t,cxp+fx,cyp+fy+Math.sin(f.tilt)*fx*.25)}
+}
+function loop(t){requestAnimationFrame(loop);if(mobile&&t-lastT<33)return;lastT=t;if(!vis||root.classList.contains("paused"))return;px+=(tpx-px)*.05;py+=(tpy-py)*.05;draw(t)}
+size();seed();
+/* static scene: reduced motion, or before the loop runs */
+function still(){draw(2600)}
+still();
+addEventListener("resize",function(){size();seed();still()});
+if(!calm){
+ stg.addEventListener("pointermove",function(e){var r=stg.getBoundingClientRect();tpx=(e.clientX-r.left)/r.width-.5;tpy=(e.clientY-r.top)/r.height-.5});
+ addEventListener("deviceorientation",function(e){if(e.gamma!=null){tpx=Math.max(-.5,Math.min(.5,e.gamma/60));tpy=Math.max(-.5,Math.min(.5,(e.beta-45)/90))}});
+ if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(stg);
+ requestAnimationFrame(loop);
+ /* scroll choreography: pinned on large screens, scrubbed across the hero on small ones */
+ if(window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);stg.setAttribute("data-stage","0");root.classList.add("js");
+  var setS=function(p){var s=p<.34?0:p<.67?1:2;if(s!==stage){stage=s;stg.setAttribute("data-stage",s)}};
+  var canPin=innerWidth>960&&stg.offsetHeight<=innerHeight-64;
+  if(canPin)ScrollTrigger.create({trigger:stg,start:"top top+=64",end:"+="+Math.round(innerHeight*.9),pin:true,pinSpacing:true,scrub:true,onUpdate:function(s){setS(s.progress)}});
+  else ScrollTrigger.create({trigger:stg,start:"top top",end:"bottom top",scrub:true,onUpdate:function(s){setS(Math.min(.99,s.progress*1.6))}});
+ } else stg.removeAttribute("data-stage");
+}else{stg.removeAttribute("data-stage")}
 })});
 </script>
 </body>

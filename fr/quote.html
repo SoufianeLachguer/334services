@@ -46,6 +46,11 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 .more>summary{cursor:pointer;font-weight:600;padding:1rem 1.25rem;border:1.5px dashed var(--line);border-radius:6px;background:var(--soft);margin-bottom:1rem}
 .more[open]>summary{border-style:solid}
 .consent{margin:.5rem 0}
+.lbl{font-weight:600;margin:0 0 .4rem}.lbl i{color:var(--coral);font-style:normal}
+.svc-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.svc-chips button{font:600 .95rem "Public Sans",system-ui,sans-serif;background:#fff;color:var(--navy);border:1.5px solid var(--line);border-radius:4px;padding:.55rem .9rem;min-height:44px;cursor:pointer;text-align:start}
+.svc-chips button[aria-checked=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.svc-chips button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .done{display:none;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1.5rem;margin-top:1rem}
 .done.on{display:block}
 .done p{margin:.5rem 0}
@@ -89,6 +94,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 @media (pointer:coarse),(max-width:40rem){.lang summary,.lang a{min-height:44px}.back,nav a,footer a,.brand,.top>a{display:inline-flex;align-items:center;min-height:44px}.pills button{min-height:44px}input[type=range]{height:44px}select{min-height:44px}.btn,.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+footer a{display:inline-block;padding:.7rem .3rem}
 </style>
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -96,13 +102,12 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 <div class="page">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a class="back" href="./">Retour à 334 Services</a><details class="lang"><summary aria-label="Langue : Français"><img src="../flags/fr.svg" alt="" width="22" height="15"> FR</summary><ul><li><a href="quote.html" hreflang="fr" lang="fr"><img src="../flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="../quote.html" hreflang="en" lang="en"><img src="../flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="../es/quote.html" hreflang="es" lang="es"><img src="../flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="../ar/quote.html" hreflang="ar" lang="ar"><img src="../flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details></div>
   <h1>Demander un devis</h1>
-  <p class="intro">Trois champs suffisent : une minute environ. Je réponds avec un devis détaillé sous 48 heures.</p>
+  <p class="intro">60 secondes, 4 champs. Je réponds avec un devis détaillé sous 48 heures.</p>
 
   <form id="q" novalidate>
     <fieldset>
       <legend>Vous et votre entreprise</legend>
       <div class="grid">
-        <div><label for="name">Nom complet (facultatif)</label><input id="name" autocomplete="name"></div>
         <div><label for="email">E-mail professionnel <i>*</i></label><input id="email" type="email" inputmode="email" autocapitalize="none" autocomplete="email" required></div>
         <div><label for="company">Nom de l'entreprise <i>*</i></label><input id="company" autocomplete="organization" required></div>
       </div>
@@ -111,8 +116,8 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
     <fieldset>
       <legend>Votre besoin</legend>
       <div class="grid">
-        <div class="full"><label for="service">Service souhaité</label>
-          <select id="service"><option value="">Choisir</option>
+        <div class="full"><p class="lbl" id="svc-l">Service souhaité <i>*</i></p><div class="svc-chips" id="chips" role="radiogroup" aria-labelledby="svc-l"></div>
+          <select id="service" hidden><option value="">Choisir</option>
             <option value="fde">Ingénieur déployé (agents IA, questions-réponses sur documents)</option>
             <option value="software">Logiciel sur mesure</option>
             <option value="responder">Répondeur IA spécialisé</option>
@@ -121,8 +126,6 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
             <option value="site">Site animé avec chatbot</option>
             <option value="seo">SEO et réponses des IA</option>
           </select></div>
-        <div class="full"><label for="format">Format envisagé</label>
-          <select id="format"><option value="">Je ne sais pas encore</option><option value="diagnostic">Diagnostic (2 jours)</option><option value="quickwin">Résultat rapide (environ 2 semaines)</option><option value="pilot">Pilote (4 à 6 semaines)</option><option value="mission">Mission Forward Deployed Engineer</option><option value="run">Suivi (mensuel)</option></select></div>
         <div class="full"><label for="problem">Quel problème voulez-vous résoudre ? <i>*</i></label><textarea id="problem" rows="4" required></textarea><span class="hint">Par exemple : nous sur-stockons chaque mois, notre équipe passe 2 heures par jour à trier des e-mails, nos rapports sont refaits à la main.</span></div>
       </div>
     </fieldset>
@@ -132,6 +135,9 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
       <fieldset>
         <legend>Vous</legend>
         <div class="grid">
+        <div><label for="name">Nom complet (facultatif)</label><input id="name" autocomplete="name"></div>
+        <div class="full"><label for="format">Format envisagé</label>
+          <select id="format"><option value="">Je ne sais pas encore</option><option value="diagnostic">Diagnostic (2 jours)</option><option value="quickwin">Résultat rapide (environ 2 semaines)</option><option value="pilot">Pilote (4 à 6 semaines)</option><option value="mission">Mission Forward Deployed Engineer</option><option value="run">Suivi (mensuel)</option></select></div>
         <div><label for="country">Pays</label><select id="country" autocomplete="country-name"><option value="">Choisir</option><option value="FR">France</option><option value="ES">Espagne</option><option value="BE">Belgique</option><option value="LU">Luxembourg</option><option value="CH">Suisse</option><option value="GB">Royaume-Uni</option><option value="DK">Danemark</option><option value="NO">Norvège</option><option value="SE">Suède</option><option value="FI">Finlande</option><option value="SA">Arabie saoudite</option><option value="QA">Qatar</option><option value="AE">Émirats arabes unis</option><option value="BH">Bahreïn</option><option value="JO">Jordanie</option><option value="US">États-Unis</option><option value="CA">Canada</option><option value="XX">Autre pays</option></select></div>
         <div><label for="rlang">Langue de réponse souhaitée</label><select id="rlang"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="ar">العربية</option></select></div>
           <div><label for="role">Fonction</label><input id="role" autocomplete="organization-title"></div>
@@ -176,6 +182,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
       <p class="hint">J'utilise ce que vous écrivez uniquement pour répondre à cette demande. <a href="privacy.html">Confidentialité</a></p>
     </div>
 
+    <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none">
     <p class="err" id="err" role="alert"></p>
     <button class="btn" type="submit" id="go">Préparer ma demande</button>
   </form>
@@ -189,6 +196,9 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 
   <!-- textes utilisés dans le PDF et l'e-mail (traduits avec la page) -->
   <div hidden id="tx">
+    <span data-t="service_req">Choisissez un service.</span>
+    <span data-t="slow">Une seconde, puis renvoyez.</span>
+    <span data-t="send_btn">Envoyer ma demande</span>
     <span data-t="sent_h">Demande envoyée</span>
     <span data-t="sent_p">Merci. Je la lis moi-même et je réponds sous 48 heures. Votre référence :</span>
     <span data-t="required">Merci de remplir les champs marqués d'une étoile.</span>
@@ -271,6 +281,18 @@ const price = k => { const v = document.querySelector(`#tx [data-p="${k}"]`).tex
 const MAIL = "334service@gmail.com";
 const ENDPOINT = "";
 const form = $("q");
+const T0 = Date.now();
+// service : boutons visuels synchronisés avec le select caché
+(function () {
+  const sel = $("service"), box = $("chips");
+  [...sel.options].filter(o => o.value).forEach(o => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false"); b.dataset.v = o.value; b.textContent = o.text;
+    b.addEventListener("click", () => { sel.value = o.value; sync(); $("err").textContent = ""; });
+    box.append(b);
+  });
+  window.syncChips = sync;
+  function sync() { box.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", b.dataset.v === sel.value)); }
+})();
 
 // pays visés : indicatif téléphonique, fuseau horaire détecté, langue de réponse
 const DIAL = {FR: "+33", ES: "+34", BE: "+32", LU: "+352", CH: "+41", GB: "+44", DK: "+45", NO: "+47", SE: "+46", FI: "+358", SA: "+966", QA: "+974", AE: "+971", BH: "+973", JO: "+962", US: "+1", CA: "+1"};
@@ -290,7 +312,9 @@ const pl = document.documentElement.lang; if ($("rlang").querySelector(`option[v
 // service présélectionné depuis le lien (?s=...)
 const pre = new URLSearchParams(location.search);
 const ALIAS = {warning: "forecast", whatif: "forecast", assistant: "responder", powerbi: "automation", data: "forecast", apps: "software", web: "site"};
+if (ENDPOINT) $("go").textContent = t("send_btn");
 if (pre.get("s")) { const s = ALIAS[pre.get("s")] || pre.get("s"); if ($("service").querySelector(`option[value="${s}"]`)) $("service").value = s; else if ($("format").querySelector(`option[value="${s}"]`)) $("format").value = s; }
+window.syncChips();
 
 const txt = id => { const el = $(id); return el.tagName === "SELECT" ? (el.value === "" && el.selectedIndex <= 0 ? "" : el.options[el.selectedIndex].text) : el.value.trim(); };
 const show = (id, v) => $("d-" + id).textContent = v || t("none");
@@ -311,6 +335,8 @@ form.addEventListener("submit", async e => {
   let bad = req.filter(el => el.type === "checkbox" ? !el.checked : !el.value.trim());
   req.forEach(el => el.setAttribute("aria-invalid", bad.includes(el)));
   if (bad.length) { $("err").textContent = t("required"); return bad[0].focus(); }
+  if (!$("service").value) { $("err").textContent = t("service_req"); return $("chips").querySelector("button").focus(); }
+  if ($("hp").value || Date.now() - T0 < 3000) { if (Date.now() - T0 < 3000 && !$("hp").value) { $("err").textContent = t("slow"); return; } $("done").classList.add("on"); return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("email").value.trim())) { $("email").setAttribute("aria-invalid", true); $("err").textContent = t("email"); return $("email").focus(); }
   $("err").textContent = "";
 

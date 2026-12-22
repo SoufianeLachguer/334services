@@ -2,6 +2,7 @@
 MAIL = '<a href="mailto:334service@gmail.com">334service@gmail.com</a>'
 TODO = {"en": "to be added", "fr": "à compléter", "es": "por completar", "ar": "سيُضاف لاحقًا"}
 def T(l): return f'<span class="todo">{TODO[l]}</span>'
+NOTE = {"en": "Registration details (legal form, address, SIRET, VAT number) will be added here as soon as they are issued.<!-- PLACEHOLDER: legal form, address, SIRET, VAT number -->", "fr": "Les informations d'immatriculation (forme juridique, adresse, SIRET, numéro de TVA) seront ajoutées ici dès leur obtention.<!-- PLACEHOLDER: forme juridique, adresse, SIRET, TVA -->", "es": "Los datos de registro (forma jurídica, dirección, SIRET, número de IVA) se añadirán aquí en cuanto estén disponibles.<!-- PLACEHOLDER: forma jurídica, dirección, SIRET, IVA -->", "ar": "ستُضاف هنا بيانات التسجيل (الشكل القانوني، العنوان، SIRET، رقم ضريبة القيمة المضافة) فور صدورها.<!-- PLACEHOLDER -->"}
 UPD = {"en": "Last updated: 22 December 2026.", "fr": "Dernière mise à jour : 22 décembre 2026.", "es": "Última actualización: 22 de diciembre de 2026.", "ar": "آخر تحديث: 22 ديسمبر 2026."}
 NAV = {"legal.html": {"en": "Legal notice", "fr": "Mentions légales", "es": "Aviso legal", "ar": "إشعار قانوني"},
        "terms.html": {"en": "Terms", "fr": "Conditions", "es": "Condiciones", "ar": "الشروط"},
@@ -13,25 +14,25 @@ PAGES2 = {
 "legal.html": {"robots": "index,follow",
  "en": {"title": "Legal notice", "desc": "Publisher, host and contact of the 334 Services website.", "h1": "Legal notice", "intro": UPD["en"],
   "sections": [
-   ("Publisher", [("dl", [("Name", "Soufiane Lachguer, trading as 334 Services"), ("Publication director", "Soufiane Lachguer"), ("Contact", MAIL), ("Legal form", T("en")), ("Address", T("en")), ("SIRET", T("en")), ("VAT number", T("en"))])]),
+   ("Publisher", [("dl", [("Name", "Soufiane Lachguer, trading as 334 Services"), ("Publication director", "Soufiane Lachguer"), ("Contact", MAIL)]), NOTE["en"]]),
    ("Host", ["GitHub Pages, operated by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA."]),
    ("Content", ["The demos on this site use simulated data and are labelled as such. Prices are shown excluding VAT."]),
   ]},
  "fr": {"title": "Mentions légales", "desc": "Éditeur, hébergeur et contact du site 334 Services.", "h1": "Mentions légales", "intro": UPD["fr"],
   "sections": [
-   ("Éditeur", [("dl", [("Nom", "Soufiane Lachguer, sous le nom 334 Services"), ("Directeur de la publication", "Soufiane Lachguer"), ("Contact", MAIL), ("Forme juridique", T("fr")), ("Adresse", T("fr")), ("SIRET", T("fr")), ("N° de TVA", T("fr"))])]),
+   ("Éditeur", [("dl", [("Nom", "Soufiane Lachguer, sous le nom 334 Services"), ("Directeur de la publication", "Soufiane Lachguer"), ("Contact", MAIL)]), NOTE["fr"]]),
    ("Hébergeur", ["GitHub Pages, exploité par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis."]),
    ("Contenu", ["Les démonstrations de ce site utilisent des données simulées et sont présentées comme telles. Les prix sont affichés hors taxes."]),
   ]},
  "es": {"title": "Aviso legal", "desc": "Editor, alojamiento y contacto del sitio de 334 Services.", "h1": "Aviso legal", "intro": UPD["es"],
   "sections": [
-   ("Editor", [("dl", [("Nombre", "Soufiane Lachguer, bajo el nombre 334 Services"), ("Director de la publicación", "Soufiane Lachguer"), ("Contacto", MAIL), ("Forma jurídica", T("es")), ("Dirección", T("es")), ("SIRET", T("es")), ("N.º de IVA", T("es"))])]),
+   ("Editor", [("dl", [("Nombre", "Soufiane Lachguer, bajo el nombre 334 Services"), ("Director de la publicación", "Soufiane Lachguer"), ("Contacto", MAIL)]), NOTE["es"]]),
    ("Alojamiento", ["GitHub Pages, operado por GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, EE. UU."]),
    ("Contenido", ["Las demostraciones de este sitio usan datos simulados y se presentan como tales. Los precios se muestran sin IVA."]),
   ]},
  "ar": {"title": "إشعار قانوني", "desc": "الناشر والاستضافة وبيانات الاتصال لموقع 334 Services.", "h1": "إشعار قانوني", "intro": UPD["ar"],
   "sections": [
-   ("الناشر", [("dl", [("الاسم", "سفيان لشقر، تحت اسم 334 Services"), ("مدير النشر", "سفيان لشقر"), ("التواصل", MAIL), ("الشكل القانوني", T("ar")), ("العنوان", T("ar")), ("SIRET", T("ar")), ("رقم ضريبة القيمة المضافة", T("ar"))])]),
+   ("الناشر", [("dl", [("الاسم", "سفيان لشقر، تحت اسم 334 Services"), ("مدير النشر", "سفيان لشقر"), ("التواصل", MAIL)]), NOTE["ar"]]),
    ("الاستضافة", ["GitHub Pages، تديرها GitHub, Inc.، 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107، الولايات المتحدة."]),
    ("المحتوى", ["تستخدم العروض التجريبية في هذا الموقع بيانات محاكاة وهي معلَنة على هذا النحو. الأسعار معروضة دون ضريبة القيمة المضافة."]),
   ]},

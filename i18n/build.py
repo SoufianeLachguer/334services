@@ -121,13 +121,16 @@ def build_text(lang, page):
 {GC}
 </head>
 <body>
-<div class="page">
-  <div class="top"><a class="back" href="./">{textpages.BACK[lang]}</a><!--LANGMENU--></div>
+<a class="skip" href="#main">{textpages.SKIP[lang]}</a>
+<header class="hd"><div class="in">
+  <div class="top"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e9e4e0"/><path d="M15 12l-8 8 8 8M25 12l8 8-8 8" fill="none" stroke="#fc563c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>334 Services</a><a class="back" href="./">{textpages.BACK[lang]}</a><!--LANGMENU--></div>
   <h1>{d["h1"]}</h1>
   <p class="intro">{d["intro"]}</p>
+</div></header>
+<main class="page" id="main">
 {textpages.body(d["sections"])}
-  {textpages.footer_nav(lang, page)}
-</div>
+</main>
+<footer class="ft"><div class="in">{textpages.footer_nav(lang, page)}<small>334 Services · Soufiane Lachguer</small></div></footer>
 {SNIP}
 </body>
 </html>

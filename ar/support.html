@@ -39,6 +39,24 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1.25rem}dt{font
 .skip{position:absolute;top:-4rem;left:.5rem;background:#fc563c;color:#172a39;padding:.6rem 1rem;z-index:9}.skip:focus{top:.5rem}
 @media(prefers-color-scheme:dark){:root{--paper:#172a39;--navy:#e9e4e0;--soft:#233b4f;--mute:#bfc4c6;--line:rgba(233,228,224,.25)}.lang ul{background:#233b4f}}
 @media print{.top,.legal{display:none}body{background:#fff;color:#000}}
+body{padding:0}
+.hd{background:var(--navy);color:var(--paper);padding:1.2rem 1.5rem 3.2rem}
+.in{max-width:46rem;margin:auto}
+.hd .top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--paper);font:700 1.1rem "Bricolage Grotesque",system-ui,sans-serif;direction:ltr;margin-inline-end:auto}
+.brand svg{width:2rem;height:2rem}
+.hd a{color:var(--paper)}.hd .back{font-weight:500;opacity:.85;font-size:.95rem}
+.hd h1{color:var(--paper);margin-top:2.6rem}
+.hd .intro{color:#cfd3d4;max-width:36rem}
+.hd .lang summary{background:transparent;color:var(--paper);border-color:rgba(233,228,224,.4)}
+.hd .lang ul{background:var(--paper)}.hd .lang li a{color:var(--navy)}
+.page{padding:1rem 1.5rem 3rem}
+.page>*{max-width:46rem;margin-inline:auto}
+.page h2{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2rem}
+.page h2:first-child{border-top:0;margin-top:1rem}
+.ft{background:var(--navy);color:var(--paper);padding:2rem 1.5rem 2.5rem}
+.ft .legal{margin:0 0 1.2rem;padding:0;border:0}.ft a{color:var(--paper)}.ft small{color:#bfc4c6}
+
 .hero h1{font-size:clamp(1.9rem,3.4vw,3rem)!important;line-height:1.4!important}
 body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc strong,.qdoc b,.qdoc .stamp span:not([dir]){font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}
 .qdoc{font-size:11px;line-height:1.45}.qdoc td{padding:4px 8px}.qdoc h2{margin:16px 0 6px}.qdoc .stamp{right:auto!important;left:56px;bottom:52px}
@@ -47,10 +65,13 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc stro
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<div class="page">
-  <div class="top"><a class="back" href="./">العودة إلى 334 Services</a><details class="lang"><summary aria-label="اللغة: العربية"><img src="../flags/sa.svg" alt="" width="22" height="15"> AR</summary><ul><li><a href="../fr/support.html" hreflang="fr" lang="fr"><img src="../flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="../support.html" hreflang="en" lang="en"><img src="../flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="../es/support.html" hreflang="es" lang="es"><img src="../flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="support.html" hreflang="ar" lang="ar"><img src="../flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details></div>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="hd"><div class="in">
+  <div class="top"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e9e4e0"/><path d="M15 12l-8 8 8 8M25 12l8 8-8 8" fill="none" stroke="#fc563c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>334 Services</a><a class="back" href="./">العودة إلى 334 Services</a><details class="lang"><summary aria-label="اللغة: العربية"><img src="../flags/sa.svg" alt="" width="22" height="15"> AR</summary><ul><li><a href="../fr/support.html" hreflang="fr" lang="fr"><img src="../flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="../support.html" hreflang="en" lang="en"><img src="../flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="../es/support.html" hreflang="es" lang="es"><img src="../flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="support.html" hreflang="ar" lang="ar"><img src="../flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details></div>
   <h1>الدعم</h1>
   <p class="intro">كيف تتواصل معي، وماذا تتوقع.</p>
+</div></header>
+<main class="page" id="main">
 <h2>كيف تتواصل معي</h2>
 <ul><li>البريد الإلكتروني: <a href="mailto:334service@gmail.com">334service@gmail.com</a></li><li>مكالمة: اختر 15 أو 30 أو 60 دقيقة عبر <a href="https://cal.com/services-334-6i5db9/proposal-call">cal.com/services-334-6i5db9</a></li><li><a href="https://www.linkedin.com/company/334-services/">صفحة الشركة على LinkedIn</a></li></ul>
 <h2>عروض الأسعار</h2>
@@ -61,8 +82,8 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc stro
 <p>تُسعَّر الميزات الجديدة ومصادر البيانات الجديدة بشكل منفصل قبل بدء أي عمل.</p>
 <h2>المنطقة الزمنية</h2>
 <p>تظهر مواعيد الحجز بحسب منطقتك الزمنية. منطقتي الزمنية المرجعية هي Europe/Paris.</p>
-  <nav class="legal" aria-label="Legal"><a href="legal.html">إشعار قانوني</a><a href="terms.html">الشروط</a><a href="privacy.html">الخصوصية</a><a href="cookies.html">ملفات الارتباط</a></nav>
-</div>
+</main>
+<footer class="ft"><div class="in"><nav class="legal" aria-label="Legal"><a href="legal.html">إشعار قانوني</a><a href="terms.html">الشروط</a><a href="privacy.html">الخصوصية</a><a href="cookies.html">ملفات الارتباط</a></nav><small>334 Services · Soufiane Lachguer</small></div></footer>
 <script>(function(){var m=document.querySelector(".lang");if(!m)return;document.querySelectorAll(".lang a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("334lang",a.getAttribute("hreflang"))}catch(e){}})});function c(){m.removeAttribute("open")}document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.open){c();m.querySelector("summary").focus()}});document.addEventListener("click",function(e){if(m.open&&!m.contains(e.target))c()});addEventListener("scroll",function(){if(m.open)c()},{passive:true})})();</script>
 </body>
 </html>
