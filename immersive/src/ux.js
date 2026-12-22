@@ -113,4 +113,32 @@ function portrait() {
   if (img.complete) init(); else img.addEventListener("load", init, { once: true });
 }
 
-export function initUX() { navPill(); magnets(); langMenu(); exploded(); portrait(); }
+/* before / after: the range input gives mouse, touch and keyboard control */
+function beforeAfter() {
+  const b = $(".ba"); if (!b) return; const i = $("input", b); let touched = false;
+  const set = () => b.style.setProperty("--x", i.value + "%");
+  i.addEventListener("input", () => { touched = true; set(); }); set();
+  if (RM) return;
+  /* one short sweep on first view shows that it can be dragged */
+  new IntersectionObserver((es, io) => { if (!es[0].isIntersecting) return; io.disconnect(); const t0 = performance.now(); (function f(n) { const t = (n - t0) / 1900; if (touched) return; i.value = t >= 1 ? 50 : 50 + Math.sin(t * Math.PI * 2) * 32 * (1 - t * 0.4); set(); if (t < 1) requestAnimationFrame(f); })(t0); }, { threshold: 0.55 }).observe(b);
+}
+
+/* image accordion: one picture opens, the others squeeze */
+function accordion() {
+  const it = $$(".ac"); if (!it.length) return;
+  const open = (k) => it.forEach((e, i) => { e.classList.toggle("on", i === k); $("button", e).setAttribute("aria-expanded", i === k); });
+  it.forEach((e, i) => { $("button", e).addEventListener("click", () => open(i)); if (FINE) e.addEventListener("pointerenter", () => open(i)); });
+}
+
+/* cards lean with the speed of the cursor, then settle */
+function tilt() {
+  if (RM || !FINE) return;
+  $$("[data-tilt]").forEach((el) => {
+    let vx = 0, vy = 0, rx = 0, ry = 0, raf = 0, lx = 0, ly = 0, lt = 0;
+    const run = () => { vx *= 0.9; vy *= 0.9; rx += (clamp(-vy * 9, -10, 10) - rx) * 0.14; ry += (clamp(vx * 9, -12, 12) - ry) * 0.14; el.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)"; if (Math.abs(rx) + Math.abs(ry) + Math.abs(vx) + Math.abs(vy) > 0.02) raf = requestAnimationFrame(run); else { raf = 0; el.style.transform = ""; } };
+    el.addEventListener("pointerenter", (e) => { lx = e.clientX; ly = e.clientY; lt = e.timeStamp; });
+    el.addEventListener("pointermove", (e) => { const d = Math.max(8, e.timeStamp - lt); vx = vx * 0.5 + (e.clientX - lx) / d * 0.5; vy = vy * 0.5 + (e.clientY - ly) / d * 0.5; lx = e.clientX; ly = e.clientY; lt = e.timeStamp; if (!raf) raf = requestAnimationFrame(run); });
+  });
+}
+
+export function initUX() { navPill(); magnets(); langMenu(); exploded(); portrait(); beforeAfter(); accordion(); tilt(); }

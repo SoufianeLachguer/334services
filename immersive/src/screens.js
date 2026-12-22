@@ -50,7 +50,7 @@ function frame(c, W, H, title, T, mobile) {
 const D = [
   (c, W, H, t, T) => { // 1 documents Q&A
     frame(c, W, H, T("d_title"), T, false);
-    font(c, 28, 600); const q = typed(T("d_q"), t, 0.4, 42);
+    let fz = 28; font(c, fz, 600); while (c.measureText(T("d_q")).width > 640 && fz > 14) font(c, --fz, 600); const q = typed(T("d_q"), t, 0.4, 42);
     if (q) { rr(c, W - 760, 110, 700, 76, 38, CO); c.fillStyle = BG; c.fillText(q, W - 730, 158) }
     const s = seg(t, 2.6, 0.5), s2 = seg(t, 4.4, 0.4);
     if (s > 0 && s2 < 1) { font(c, 22, 600); c.fillStyle = GR; c.fillText(T("d_search") + " " + ".".repeat(1 + Math.floor(t * 3) % 3), 80, 250); }

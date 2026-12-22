@@ -4,6 +4,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import Lenis from "lenis";
 import { makeScreens } from "./screens.js";
 import { initUX } from "./ux.js";
+import { initHero } from "./hero.js";
 
 const root = document.documentElement;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -19,7 +20,7 @@ const T = (k) => TX[k] || k;
 const prog = $("#prog"), progI = $("i", prog), progB = $("b", prog);
 function updProg() {
   const max = Math.max(1, root.scrollHeight - innerHeight), k = clamp(scrollY / max);
-  progI.style.transform = "scaleX(" + k.toFixed(3) + ")"; progB.textContent = Math.round(k * 100) + "%";
+  progI.style.transform = "scaleX(" + k.toFixed(3) + ")"; prog.classList.toggle("top", scrollY < innerHeight * 0.25); progB.textContent = Math.round(k * 100) + "%";
 }
 /* connected nav: the link of the section being read is highlighted */
 const navL = $$(".nv a[data-s]"), secs = navL.map((a) => document.getElementById(a.dataset.s));
@@ -35,7 +36,7 @@ if (!RM && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: 0.15 });
   $$(".blk h2, .pr, .c-mail, .c-p").forEach((e) => { e.classList.add("rv"); io.observe(e) });
 }
-initUX();
+initUX(); initHero();
 /* ---------- project detail dialog ---------- */
 const pjDlg = document.createElement("dialog"); pjDlg.className = "pj"; pjDlg.setAttribute("data-lenis-prevent", ""); document.body.appendChild(pjDlg);
 const pjClose = () => pjDlg.close();
@@ -201,26 +202,43 @@ function init() {
   const tl = new THREE.CanvasTexture(sc.dc), tp = new THREE.CanvasTexture(sc.mc);
   [tl, tp].forEach((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4 });
 
-  /* --- laptop --- */
+  /* --- rounded shapes --- */
+  const rrect = (w, h, r) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return s; };
+  const slab = (w, h, d, r, b = 0.015) => { const g = new THREE.ExtrudeGeometry(rrect(w - b * 2, h - b * 2, r), { depth: Math.max(0.001, d - b * 2), bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 14 }); g.translate(0, 0, b); return g; };
+  const face = (w, h, r) => { const g = new THREE.ShapeGeometry(rrect(w, h, r), 14), p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / w + 0.5, p.getY(i) / h + 0.5); return g; };
+  const flat = (g) => { g.rotateX(-Math.PI / 2); return g; };
+
+  /* --- MacBook --- */
   const dev = new THREE.Group(); scene.add(dev);
   const lap = new THREE.Group(); dev.add(lap);
-  const alu = new THREE.MeshStandardMaterial({ color: 0xaeb6c0, metalness: 0.95, roughness: 0.32 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x0f1c27, metalness: 0.4, roughness: 0.55 });
-  const base = new THREE.Mesh(new RoundedBoxGeometry(3.4, 0.12, 2.2, 3, 0.05), alu); base.position.y = 0.06; lap.add(base);
-  const keyGeo = new RoundedBoxGeometry(0.2, 0.05, 0.2, 2, 0.02), keys = new THREE.InstancedMesh(keyGeo, dark, 56), m4 = new THREE.Object3D();
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 14; c++) { m4.position.set(-1.5 + c * 0.231, 0.13, -0.78 + r * 0.24); m4.updateMatrix(); keys.setMatrixAt(r * 14 + c, m4.matrix) }
-  lap.add(keys);
-  const tpad = new THREE.Mesh(new RoundedBoxGeometry(1.1, 0.02, 0.62, 2, 0.01), new THREE.MeshStandardMaterial({ color: 0x8e97a2, metalness: 0.9, roughness: 0.4 })); tpad.position.set(0, 0.125, 0.62); lap.add(tpad);
-  const lid = new THREE.Group(); lid.position.set(0, 0.12, -1.05); lap.add(lid);
-  const shell = new THREE.Mesh(new RoundedBoxGeometry(3.4, 2.2, 0.09, 3, 0.04), alu); shell.position.y = 1.1; lid.add(shell);
-  const bez = new THREE.Mesh(new THREE.PlaneGeometry(3.28, 2.08), dark); bez.position.set(0, 1.1, 0.047); lid.add(bez);
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(3.12, 1.95), new THREE.MeshBasicMaterial({ map: tl, toneMapped: false })); scr.position.set(0, 1.1, 0.05); lid.add(scr);
+  const alu = new THREE.MeshStandardMaterial({ color: 0xc4c8cb, metalness: 1, roughness: 0.3 });
+  const glass = new THREE.MeshStandardMaterial({ color: 0x06080a, metalness: 0.2, roughness: 0.18 });
+  const keyM = new THREE.MeshStandardMaterial({ color: 0x14181c, metalness: 0.1, roughness: 0.55 });
+  lap.add(new THREE.Mesh(flat(slab(3.4, 2.36, 0.11, 0.13)), alu));
+  const well = new THREE.Mesh(flat(face(3.0, 1.2, 0.05)), new THREE.MeshStandardMaterial({ color: 0x050607, roughness: 0.7 })); well.position.set(0, 0.112, -0.36); lap.add(well);
+  const rows = [[14, 0.095], [14, 0.18], [14, 0.18], [13, 0.18], [12, 0.18]], ks = []; let kz = -0.36 - 0.6 + 0.035;
+  rows.forEach(([n, h]) => { const k = (2.93 - 0.032 * (n - 1)) / n; for (let i = 0; i < n; i++) ks.push([-1.465 + k / 2 + i * (k + 0.032), kz + h / 2, k, h - 0.03]); kz += h; });
+  { let x = -1.465; [[0.2, 4], [1.05, 1], [0.2, 5]].forEach(([w, n]) => { for (let i = 0; i < n; i++) { ks.push([x + w / 2, kz + 0.09, w, 0.15]); x += w + 0.0088; } }); }
+  const keys = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 0.022, 1, 2, 0.01), keyM, ks.length), m4 = new THREE.Object3D();
+  ks.forEach(([x, z, w, h], i) => { m4.position.set(x, 0.12, z); m4.scale.set(w, 1, h); m4.updateMatrix(); keys.setMatrixAt(i, m4.matrix); }); lap.add(keys);
+  const tpad = new THREE.Mesh(flat(face(1.42, 0.84, 0.05)), new THREE.MeshStandardMaterial({ color: 0xa9aeb2, metalness: 0.95, roughness: 0.42 })); tpad.position.set(0, 0.1125, 0.71); lap.add(tpad);
+  const lid = new THREE.Group(); lid.position.set(0, 0.12, -1.14); lap.add(lid);
+  const shell = new THREE.Mesh(slab(3.4, 2.28, 0.05, 0.13, 0.012), alu); shell.position.set(0, 1.14, -0.045); lid.add(shell);
+  const bez = new THREE.Mesh(face(3.35, 2.23, 0.11), glass); bez.position.set(0, 1.14, 0.0065); lid.add(bez);
+  const scr = new THREE.Mesh(face(3.25, 2.04, 0.06), new THREE.MeshBasicMaterial({ map: tl, toneMapped: false })); scr.position.set(0, 1.165, 0.009); lid.add(scr);
+  const mnotch = new THREE.Mesh(face(0.36, 0.085, 0.03), new THREE.MeshBasicMaterial({ color: 0x06080a })); mnotch.position.set(0, 2.155, 0.0115); lid.add(mnotch);
 
-  /* --- phone --- */
+  /* --- iPhone --- */
   const ph = new THREE.Group(); dev.add(ph);
-  ph.add(new THREE.Mesh(new RoundedBoxGeometry(0.95, 1.95, 0.1, 4, 0.1), new THREE.MeshStandardMaterial({ color: 0x0f1c27, metalness: 0.7, roughness: 0.28 })));
-  const pscr = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.86), new THREE.MeshBasicMaterial({ map: tp, toneMapped: false })); pscr.position.z = 0.052; ph.add(pscr);
-  const notch = new THREE.Mesh(new RoundedBoxGeometry(0.3, 0.07, 0.02, 2, 0.02), new THREE.MeshBasicMaterial({ color: 0x0a141c })); notch.position.set(0, 0.84, 0.056); ph.add(notch);
+  const ti = new THREE.MeshStandardMaterial({ color: 0x9a9da0, metalness: 1, roughness: 0.26 });
+  const pbody = new THREE.Mesh(slab(0.95, 1.96, 0.11, 0.155, 0.018), ti); pbody.position.z = -0.055; ph.add(pbody);
+  const pgl = new THREE.Mesh(face(0.925, 1.935, 0.158), glass); pgl.position.z = 0.0565; ph.add(pgl);
+  const pscr = new THREE.Mesh(face(0.875, 1.885, 0.135), new THREE.MeshBasicMaterial({ map: tp, toneMapped: false })); pscr.position.z = 0.059; ph.add(pscr);
+  const isl = new THREE.Mesh(face(0.26, 0.075, 0.037), new THREE.MeshBasicMaterial({ color: 0x030405 })); isl.position.set(0, 0.87, 0.0615); ph.add(isl);
+  [[0.478, 0.36, 0.26], [-0.478, 0.42, 0.15], [-0.478, 0.23, 0.15], [-0.478, 0.62, 0.08]].forEach(([x, y, h]) => { const b = new THREE.Mesh(new RoundedBoxGeometry(0.02, h, 0.045, 2, 0.008), ti); b.position.set(x, y, 0); ph.add(b); });
+  const pback = new THREE.Mesh(face(0.925, 1.935, 0.158), new THREE.MeshStandardMaterial({ color: 0x223a4d, metalness: 0.4, roughness: 0.35 })); pback.rotation.y = Math.PI; pback.position.z = -0.0565; ph.add(pback);
+  const cam3 = new THREE.Mesh(slab(0.44, 0.44, 0.04, 0.11, 0.012), pback.material); cam3.rotation.y = Math.PI; cam3.position.set(0.2, 0.7, -0.055); ph.add(cam3);
+  [[0.1, 0.1], [0.1, -0.1], [-0.1, 0]].forEach(([x, y]) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.03, 28), glass); l.rotation.x = Math.PI / 2; l.position.set(0.2 + x, 0.7 + y, -0.105); ph.add(l); });
 
   /* --- layout --- */
   const mouse = new THREE.Vector2(), mouseS = new THREE.Vector2();
@@ -246,7 +264,7 @@ function init() {
   if (!RM) { lenis = new Lenis({ lerp: 0.09, smoothWheel: true }); lenis.on("scroll", () => { needs = true }) }
   addEventListener("scroll", () => { needs = true }, { passive: true });
 
-  let kick = 0, needs = true, tScr = 0, lastDraw = 0, last = performance.now(), run = true, tt = 0, hidden = false;
+  let warm = 0, kick = 0, needs = true, tScr = 0, lastDraw = 0, last = performance.now(), run = true, tt = 0, hidden = false;
   document.addEventListener("visibilitychange", () => { hidden = document.hidden; if (!hidden) { last = performance.now(); loop() } });
   resize(); measure();
 
@@ -274,7 +292,7 @@ function init() {
     pts.scale.setScalar(mb ? 0.5 + 0.5 * clamp(m - 1) : 1);
     pts.rotation.y = tt * 0.08 + y * 0.0003; pts.rotation.x = 0.15;
     /* logo: hero + contact */
-    const lv = (1 - sstep(0, vh * 0.7, y)) + sstep(T3 - vh * 0.5, T3 - vh * 0.05, y) * (mb ? 0 : 1);
+    const lv = sstep(T3 - vh * 0.5, T3 - vh * 0.05, y) * (mb ? 0 : 1);
     const L = clamp(lv);
     logo.visible = L > 0.01; logo.scale.setScalar((mb ? 0.36 : 0.56) * (0.3 + 0.7 * L));
     logo.position.set(mb ? 0 : SG * Math.max(4.05, halfW - 2.05), mb ? 1.5 : 0, 0.3);
@@ -299,7 +317,8 @@ function init() {
     /* screens: redraw at 30fps when visible */
     if (dev.visible && (now - lastDraw > 33 || needs)) { sc.draw(Math.max(0, idx), tScr); tl.needsUpdate = true; tp.needsUpdate = true; lastDraw = now }
     updProg();
-    renderer.render(scene, cam);
+    /* the full-screen hero covers this scene: draw it only once the page has moved */
+    if (y > 2 || warm < 4) { warm++; renderer.render(scene, cam); }
   }
   const ease3 = (x) => 1 - Math.pow(1 - x, 3);
   function loop(now = performance.now()) {
@@ -309,10 +328,8 @@ function init() {
     if (!RM) requestAnimationFrame(loop);
     else requestAnimationFrame(() => { if (needs) loop() ; else setTimeout(loop, 120) });
   }
-  let userActed = false;
   const select = (k, user) => {
     k = clamp(k, 0, items.length - 1); if (k === cur) return;
-    if (user) userActed = true;
     if (cur >= 0 && !RM) kick = 1;
     setItem(k); tScr = RM ? 12 : 0; needs = true;
   };
@@ -320,7 +337,6 @@ function init() {
   let sx = null; const band = $(".sv-band");
   band.addEventListener("pointerdown", (e) => { sx = e.clientX }); band.addEventListener("pointerup", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) select(cur + (e.clientX < sx ? 1 : -1) * SG, true); sx = null });
   addEventListener("keydown", (e) => { if (U.uSv.value < 0.5 || document.querySelector("dialog[open]") || /input|textarea|select/i.test(e.target.tagName)) return; if (e.key === "ArrowRight") select(cur + SG, true); if (e.key === "ArrowLeft") select(cur - SG, true); });
-  if (!RM) setInterval(() => { if (!userActed && !document.hidden && U.uSv.value > 0.5) select(cur >= items.length - 1 ? 0 : cur + 1); }, 6500);
   addEventListener("pagehide", () => { run = false });
   loop();
   window.__imm = { scene, renderer, get cur() { return cur } };

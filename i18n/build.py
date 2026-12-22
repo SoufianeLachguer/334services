@@ -44,7 +44,7 @@ def tr_text(s, d):
     for m in re.finditer(r"<(script|style)\b.*?</\1>|<[^>]+>", s, re.S):
         seg = s[pos:m.start()]
         key = html.unescape(seg.strip())
-        if key and re.search("[A-Za-z]", key):
+        if key and (key in d or re.search("[A-Za-z]", key)):
             if key in d: seg = seg.replace(seg.strip(), html.escape(d[key], quote=False))
             else: missing.add(key)
         out.append(seg)
@@ -70,7 +70,7 @@ def finish(s, lang, page, pdir):
     P = prefix(lang)
     if lang != "en":
         for f in ("photo.jpg",): s = s.replace(f'"{f}"', f'"{P}{f}"')
-        s = s.replace('src="img/', f'src="{P}img/').replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"')
+        s = s.replace('srcset="img/', f'srcset="{P}img/').replace('src="img/', f'src="{P}img/').replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"')
     IM = page in IMMP
     if IM and lang != "en":
         for f in ("app.js", "sub.js", "imm.css", "fonts/fonts.css"): s = s.replace(f'"{f}"', f'"{P}{f}"')
@@ -173,6 +173,6 @@ for page in FULL + SMALL:
 out.append("</urlset>")
 open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(out).replace(DEFAULTS["base"], BASE) + "\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
-skip = {"334 Services", "EN", "English", "Français", "Español", "SL", "Soufiane Lachguer", "Soufiane LACHGUER", "Python", "SQL", "Scala", "LightGBM", "LLM/RAG", "Power BI", "n8n", "LLM", "RAG", "Random Forest", "LSTM", "ARIMA", "334service@gmail.com", "LinkedIn", "ERP", "CRM", "Data & AI", "334 Services · Soufiane Lachguer", "334service@gmail.com · soufianelachguer.github.io/334services", "NDA", "Budget", "Format", "Service", "Client", "Date:", "Email", "Sector", "Phone", "City", "Country", "Company", "Size", "History", "Forward deployed engineering", "Forward Deployed Engineer", "Forecast", "0 °C"}
+skip = {"#N/A", "#REF!", "Lille", "Lyon", "Nantes", "Nice", "Paris", "report_v3_FINAL_final2.xlsx", "[attr] Soufiane Lachguer", "334 Services", "EN", "English", "Français", "Español", "SL", "Soufiane Lachguer", "Soufiane LACHGUER", "Python", "SQL", "Scala", "LightGBM", "LLM/RAG", "Power BI", "n8n", "LLM", "RAG", "Random Forest", "LSTM", "ARIMA", "334service@gmail.com", "LinkedIn", "ERP", "CRM", "Data & AI", "334 Services · Soufiane Lachguer", "334service@gmail.com · soufianelachguer.github.io/334services", "NDA", "Budget", "Format", "Service", "Client", "Date:", "Email", "Sector", "Phone", "City", "Country", "Company", "Size", "History", "Forward deployed engineering", "Forward Deployed Engineer", "Forecast", "0 °C"}
 left = sorted(m for m in missing if m not in skip)
 print("Untranslated:", left if left else "none")
