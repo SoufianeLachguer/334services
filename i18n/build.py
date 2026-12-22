@@ -17,7 +17,7 @@ FLAG = {"fr": "fr", "en": "gb", "es": "es", "ar": "sa"}
 NAME = {"fr": "Français", "en": "English", "es": "Español", "ar": "العربية"}
 CODE = {"fr": "FR", "en": "EN", "es": "ES", "ar": "AR"}
 ARIA = {"fr": "Langue : Français", "en": "Language: English", "es": "Idioma: Español", "ar": "اللغة: العربية"}
-FULL = ("index.html", "forecast.html", "quote.html", "immersive.html")
+FULL = ("index.html", "classic.html", "forecast.html", "quote.html")
 SMALL = ("support.html", "privacy.html", "legal.html", "terms.html", "cookies.html")
 missing = set()
 
@@ -66,12 +66,13 @@ def finish(s, lang, page, pdir):
     if lang != "en":
         for f in ("photo.jpg",): s = s.replace(f'"{f}"', f'"{P}{f}"')
         s = s.replace('src="img/', f'src="{P}img/').replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"')
-    IM = page == "immersive.html"
+    IM = page == "index.html"
     if IM and lang != "en":
         for f in ("app.js", "imm.css", "fonts/imm.css", "fonts/fonts.css"): s = s.replace(f'"{f}"', f'"{P}{f}"')
+    if page != "index.html": s = s.replace('href="index.html#', 'href="classic.html#')
     s = s.replace('href="index.html"', 'href="./"')
     s = s.replace("<!--LANGMENU-->", menu(lang, page)).replace("<!--SEO-->", seo(lang, page))
-    s = s.replace('<html lang="en">', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + (' class="imm"' if IM else f' class="dk{" ix" if page == "index.html" else ""}"') + '>')
+    s = s.replace('<html lang="en">', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + (' class="imm"' if IM else f' class="dk{" ix" if page == "classic.html" else ""}"') + '>')
     if not IM: s = s.replace("</head>", f'<link rel="stylesheet" href="{P}fx.css">\n</head>', 1).replace("</body>", f'<script defer src="{P}fx.js"></script>\n</body>', 1)
     if lang == "ar":
         s = s.replace("</style>", '.hero h1{font-size:clamp(1.9rem,3.4vw,3rem)!important;line-height:1.4!important}\nbody,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc strong,.qdoc b,.qdoc .stamp span:not([dir]){font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}\n.qdoc{font-size:11px;line-height:1.45}.qdoc td{padding:4px 8px}.qdoc h2{margin:16px 0 6px}.qdoc .stamp{right:auto!important;left:56px;bottom:52px}\n</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap">', 1)
@@ -91,21 +92,21 @@ def finish(s, lang, page, pdir):
 
 def build(lang, page):
     s = open(os.path.join(ROOT, "src", page), encoding="utf-8").read()
-    if lang != "en": s = re.sub(r"<!--redir-->.*?<!--/redir-->\n?", "", s, flags=re.S)
+    if lang != "en" or page != "index.html": s = re.sub(r"<!--redir-->.*?<!--/redir-->\n?", "", s, flags=re.S)
     if lang != "en":
         t = json.load(open(os.path.join(ROOT, "i18n", lang + ".json"), encoding="utf-8"))
         s = tr_text(s, t["text"])
         for en, x in t["js"].items(): s = s.replace(en, x)
         if page == "forecast.html":
             s = re.sub(r'const LOC = "en-GB";\nconst TX = \{.*?\n\};\n', lambda _: t["demo"], s, flags=re.S)
-    if page == "index.html":
+    if page == "classic.html":
         qa = re.findall(r'<details class="faq"><summary>(.*?)</summary><p>(.*?)</p></details>', s, re.S)
         ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in qa]}
         s = s.replace("<!--FAQLD-->", '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>")
     finish(s, lang, page, None)
 
 GC = '<script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
-SNIP = re.search(r"<script>\(function\(\)\{var m=document.*?</script>", open(os.path.join(ROOT, "src", "index.html"), encoding="utf-8").read(), re.S).group(0)
+SNIP = re.search(r"<script>\(function\(\)\{var m=document.*?</script>", open(os.path.join(ROOT, "src", "classic.html"), encoding="utf-8").read(), re.S).group(0)
 def build_text(lang, page):
     c = textpages.PAGES[page]; d = c[lang]
     s = f'''<!DOCTYPE html>
@@ -145,6 +146,9 @@ for lang in LANGS:
     for page in FULL: build(lang, page)
 for page in SMALL:
     for lang in LANGS: build_text(lang, page)
+for l in LANGS:
+    d = ROOT if l == "en" else os.path.join(ROOT, l)
+    open(os.path.join(d, "immersive.html"), "w").write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>334 Services</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=./"></head><body><a href="./">334 Services</a></body></html>\n')
 # stubs /en/ (ancien chemin) et 404 multilingue
 os.makedirs(os.path.join(ROOT, "en"), exist_ok=True)
 for page in FULL + SMALL:

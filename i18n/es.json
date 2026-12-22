@@ -935,7 +935,10 @@
   "delivered": "entregados",
   "excl.": "sin",
   "One AI agency, one senior engineer. AI agents, prediction and custom software, until it works.": "Una agencia de IA, un ingeniero sénior. Agentes de IA, predicción y software a medida, hasta que funcione.",
-  "Animated websites": "Sitios web animados"
+  "Animated websites": "Sitios web animados",
+  "See the details": "Ver el detalle",
+  "Next project": "Proyecto siguiente",
+  "Previous project": "Proyecto anterior"
  },
  "js": {
   "Please enter your name.": "Indique su nombre.",

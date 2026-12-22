@@ -22,23 +22,44 @@ function updProg() {
 }
 if (!RM && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: 0.15 });
-  $$(".blk h2, .wk, .pr, .c-mail, .c-p").forEach((e) => { e.classList.add("rv"); io.observe(e) });
+  $$(".blk h2, .pr, .c-mail, .c-p").forEach((e) => { e.classList.add("rv"); io.observe(e) });
 }
-if (matchMedia("(hover:hover) and (pointer:fine)").matches && !RM) {
-  let last = 0;
-  $$(".wk").forEach((row) => {
-    const src = $("img", row)?.getAttribute("src"); if (!src) return;
-    row.addEventListener("pointermove", (e) => {
-      const n = performance.now(); if (n - last < 260) return; last = n;
-      const d = document.createElement("div"); d.className = "pop"; d.setAttribute("aria-hidden", "true");
-      d.style.left = e.clientX + (Math.random() - 0.5) * 140 + "px"; d.style.top = e.clientY + (Math.random() - 0.5) * 80 + "px";
-      d.style.setProperty("--r", (Math.random() * 24 - 12).toFixed(1) + "deg");
-      d.style.zIndex = 40 + (n % 1000 | 0);
-      d.innerHTML = `<img src="${src}" alt="" width="1600" height="1000">`;
-      document.body.appendChild(d); setTimeout(() => d.remove(), 900);
-    });
-  });
-}
+/* ---------- projects cylinder (CSS 3D, works without WebGL) ---------- */
+(function cylinder() {
+  const stage = $(".cyl"), ring = $(".cyl-ring"); if (!stage || !ring) return;
+  const cards = $$(".cc", ring), caps = $$(".cap"), N = cards.length, step = 360 / N;
+  let R = 400, ang = 0, tgt = 0, act = -1, vis = false, idle = 0, drag = null, hov = false;
+  function layout() {
+    const w = stage.clientWidth, cw = clamp(w * (innerWidth < 800 ? 0.62 : 0.34), 210, 440);
+    ring.style.setProperty("--cw", cw + "px"); R = Math.round(cw / 2 / Math.tan(Math.PI / N)) + (innerWidth < 800 ? 14 : 34);
+    cards.forEach((c, i) => (c.style.transform = "rotateY(" + i * step + "deg) translateZ(" + R + "px)"));
+  }
+  function show(i) { if (i === act) return; act = i; caps.forEach((c, k) => c.classList.toggle("on", k === i)); }
+  function tick() {
+    if (!vis || document.hidden) { running = false; return; }
+    if (!RM && !drag && !hov && performance.now() - idle > 3500) tgt -= 0.11;
+    ang += (tgt - ang) * (RM ? 1 : 0.09);
+    ring.style.transform = "translateZ(" + -R + "px) rotateY(" + ang + "deg)";
+    show(((Math.round(-ang / step) % N) + N) % N);
+    requestAnimationFrame(tick);
+  }
+  let running = false;
+  const start = () => { if (!running && vis && !document.hidden) { running = true; requestAnimationFrame(tick) } };
+  const go = (d) => { idle = performance.now(); tgt = Math.round(tgt / step) * step + d * -step; start(); };
+  $(".cyl-prev").addEventListener("click", () => go(-1)); $(".cyl-next").addEventListener("click", () => go(1));
+  stage.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, t: tgt }; stage.classList.add("drag"); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointermove", (e) => { if (drag) { tgt = drag.t + (e.clientX - drag.x) * 0.3; idle = performance.now(); } });
+  const up = () => { if (!drag) return; drag = null; stage.classList.remove("drag"); tgt = Math.round(tgt / step) * step; idle = performance.now(); };
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  stage.addEventListener("mouseenter", () => (hov = true)); stage.addEventListener("mouseleave", () => (hov = false));
+  stage.setAttribute("tabindex", "0");
+  stage.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+  layout(); addEventListener("resize", layout); show(0);
+  ring.style.transform = "translateZ(" + -R + "px)";
+  new IntersectionObserver((es) => { vis = es[0].isIntersecting; start(); }, { threshold: 0.05 }).observe(stage);
+  document.addEventListener("visibilitychange", start);
+  window.__cyl = { go, get act() { return act } };
+})();
 
 /* ---------- WebGL ---------- */
 let renderer;
@@ -53,7 +74,7 @@ let cur = -1;
 const prevB = $(".sv-prev"), nextB = $(".sv-next");
 function setItem(i) {
   if (i === cur) return; cur = i;
-  items.forEach((el, k) => { el.classList.toggle("on", k === i); el.classList.toggle("nx", k === i + 1); el.style.setProperty("--o", k - i); });
+  items.forEach((el, k) => { el.classList.toggle("on", k === i); el.classList.toggle("nx", Math.abs(k - i) === 1); el.style.setProperty("--o", k - i); });
   if (prevB) prevB.disabled = i <= 0; if (nextB) nextB.disabled = i >= items.length - 1;
 }
 
@@ -174,7 +195,7 @@ function init() {
   let W = 1, H = 1, halfW = 1, halfH = 1;
   function resize() {
     W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
-    halfH = Math.tan(cam.fov * Math.PI / 360) * 9; halfW = halfH * cam.aspect; U.uMob.value = mobile() ? 1 : 0; U.uPx.value = renderer.getPixelRatio();
+    halfH = Math.tan(cam.fov * Math.PI / 360) * 9; halfW = halfH * cam.aspect; U.uMob.value = 1; U.uPx.value = renderer.getPixelRatio();
     needs = true;
   }
   addEventListener("resize", resize);
@@ -193,7 +214,7 @@ function init() {
   if (!RM) { lenis = new Lenis({ lerp: 0.09, smoothWheel: true }); lenis.on("scroll", () => { needs = true }) }
   addEventListener("scroll", () => { needs = true }, { passive: true });
 
-  let kick = 0, needs = true, tScr = 0, lastDraw = 0, last = performance.now(), run = true, tt = 0, hidden = false;
+  let lockUntil = 0, lockTo = 0, kick = 0, needs = true, tScr = 0, lastDraw = 0, last = performance.now(), run = true, tt = 0, hidden = false;
   document.addEventListener("visibilitychange", () => { hidden = document.hidden; if (!hidden) { last = performance.now(); loop() } });
   resize(); measure();
 
@@ -208,7 +229,8 @@ function init() {
     const inSvc = y > T1 - vh * 0.5 && y < T1 + svcH + vh * 0.5;
     const sp = clamp((y - T1) / Math.max(1, svcH));
     U.uSv.value += ((inSvc ? 1 : 0) - U.uSv.value) * 0.12;
-    const idx = Math.min(6, Math.max(0, Math.floor(sp * 7 - 0.0001)));
+    let idx = Math.min(6, Math.max(0, Math.floor(sp * 7 - 0.0001)));
+    if (now < lockUntil) idx = lockTo;
     if (idx !== cur) { if (cur >= 0 && !RM) kick = 1; setItem(idx); tScr = RM ? 12 : 0; }
     else if (!RM) tScr += dt;
     kick *= Math.exp(-dt * 2.6); U.uB.value = kick * 0.55; pl.intensity = 90 + kick * 520; cam.position.z = 9 - kick * 0.5;
@@ -231,9 +253,9 @@ function init() {
     const vis = sstep(T1 - vh * 0.9, T1 - vh * 0.1, y) * (1 - sstep(T1 + svcH + vh * 0.05, T1 + svcH + vh * 0.8, y));
     dev.visible = vis > 0.001;
     const rise = (1 - ease3(vis));
-    const dy = mb ? 1.25 : 0, dx = mb ? -0.15 : 2.2;
-    const ds = mb ? 0.66 : 1.12;
-    dev.position.set(SG * dx, dy - rise * 6 - (mb ? 0 : 0.55), 0); dev.scale.setScalar(ds);
+    const dy = mb ? 1.25 : 0.6, dx = mb ? -0.15 : 0.5;
+    const ds = mb ? 0.66 : 0.92;
+    dev.position.set(SG * dx, dy - rise * 6, 0); dev.scale.setScalar(ds);
     const open = sstep(T1 - vh * 0.5, T1 + vh * 0.25, y);
     lid.rotation.x = 1.55 - (1.55 + 0.2) * (RM ? 1 : open);
     lap.rotation.y = SG * -0.38 + mouseS.x * 0.18 + (RM ? 0 : Math.sin(tt * 0.5) * 0.04); lap.rotation.x = 0.2 + mouseS.y * -0.05 - kick * 0.12; lap.scale.setScalar(1 + kick * 0.05); lid.rotation.x -= kick * 0.1;
@@ -256,8 +278,17 @@ function init() {
     if (!RM) requestAnimationFrame(loop);
     else requestAnimationFrame(() => { if (needs) loop() ; else setTimeout(loop, 120) });
   }
-  const goTo = (k) => { k = clamp(k, 0, items.length - 1); const y = T1 + svcH * ((k + 0.5) / items.length); lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: RM ? "auto" : "smooth" }); };
+  const goTo = (k) => {
+    k = clamp(k, 0, items.length - 1); if (k === cur) return;
+    lockTo = k; lockUntil = performance.now() + 1500; /* respond at once, then bring the page scroll into line */
+    const y = T1 + svcH * ((k + 0.5) / items.length);
+    lenis ? lenis.scrollTo(y, { duration: 1.1, force: true }) : scrollTo({ top: y, behavior: RM ? "auto" : "smooth" });
+    needs = true;
+  };
   prevB && prevB.addEventListener("click", () => goTo(cur - 1)); nextB && nextB.addEventListener("click", () => goTo(cur + 1));
+  let sx = null; const band = $(".sv-band");
+  band.addEventListener("pointerdown", (e) => { sx = e.clientX }); band.addEventListener("pointerup", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) goTo(cur + (e.clientX < sx ? 1 : -1)); sx = null });
+  addEventListener("keydown", (e) => { if (U.uSv.value < 0.5 || /input|textarea|select/i.test(e.target.tagName)) return; if (e.key === "ArrowRight") goTo(cur + SG); if (e.key === "ArrowLeft") goTo(cur - SG); });
   addEventListener("pagehide", () => { run = false });
   loop();
   window.__imm = { scene, renderer, get cur() { return cur } };

@@ -937,7 +937,10 @@
   "delivered": "المنجزة",
   "excl.": "بدون",
   "One AI agency, one senior engineer. AI agents, prediction and custom software, until it works.": "وكالة ذكاء اصطناعي ومهندس أول واحد. وكلاء ذكاء اصطناعي وتنبؤ وبرمجيات مخصصة، حتى تعمل.",
-  "Animated websites": "مواقع ويب متحركة"
+  "Animated websites": "مواقع ويب متحركة",
+  "See the details": "عرض التفاصيل",
+  "Next project": "المشروع التالي",
+  "Previous project": "المشروع السابق"
  },
  "js": {
   "Please enter your name.": "يرجى كتابة اسمك.",
