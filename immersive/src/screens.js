@@ -146,11 +146,39 @@ const M = [
   (c, W, H, t, T) => { frame(c, W, H, "SEO", T, true); font(c, 20, 600); c.fillStyle = CO; c.fillText(T("s_ai"), 28, 150); rr(c, 20, 170, W - 40, 340, 26, PN, CO); c.fillStyle = IV; font(c, 21, 500); wrap(c, typed(T("s_a"), t, .5, 34), 42, 218, W - 84, 30, 9); chip(c, T("s_src"), 24, 540, 15, ease(seg(t, 7.4, .5)), true) },
 ];
 
+/* extras: scan-line reveal on every service change, moving cursor with click ripples, phone notification */
+function wipe(c, W, H, t, v) {
+  const k = clamp(t / 0.8); if (k >= 1) return; const e = ease(k);
+  c.fillStyle = BG;
+  if (v) { c.fillRect(0, H * e, W, H - H * e); } else { c.fillRect(W * e, 0, W - W * e, H); }
+  const g = c.createLinearGradient(v ? 0 : W * e - 90, v ? H * e - 90 : 0, v ? 0 : W * e, v ? H * e : 0);
+  g.addColorStop(0, "rgba(255,90,60,0)"); g.addColorStop(1, "rgba(255,90,60,.55)");
+  c.fillStyle = g; if (v) c.fillRect(0, H * e - 90, W, 90); else c.fillRect(W * e - 90, 0, 90, H);
+  c.fillStyle = CO; if (v) c.fillRect(0, H * e - 2, W, 4); else c.fillRect(W * e - 2, 0, 4, H);
+}
+function cursor(c, W, H, t, i) {
+  if (t < 1) return;
+  const x = W * (0.42 + 0.3 * Math.sin(t * 0.85 + i)), y = H * (0.5 + 0.2 * Math.sin(t * 0.66 + i * 2));
+  const ph = (t * 0.4) % 1;
+  if (ph < 0.35) { const r = 8 + ph * 140; c.strokeStyle = `rgba(255,90,60,${1 - ph / 0.35})`; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r, 0, 6.3); c.stroke(); }
+  c.save(); c.translate(x, y); c.fillStyle = IV; c.strokeStyle = BG; c.lineWidth = 2.5; c.beginPath();
+  c.moveTo(0, 0); c.lineTo(0, 30); c.lineTo(8, 23); c.lineTo(14, 36); c.lineTo(20, 33); c.lineTo(14, 21); c.lineTo(24, 21); c.closePath(); c.stroke(); c.fill(); c.restore();
+}
+function toast(c, W, t) {
+  const a = ease(seg(t, 3.4, 0.5)) * (1 - ease(seg(t, 6.4, 0.5))); if (a <= 0) return;
+  const y = 14 + (1 - a) * -90; c.globalAlpha = Math.min(1, a * 1.4);
+  rr(c, 18, y, W - 36, 74, 22, "rgba(36,50,68,.96)", "rgba(255,90,60,.7)");
+  c.fillStyle = CO; c.beginPath(); c.arc(52, y + 37, 14, 0, 6.3); c.fill();
+  rr(c, 82, y + 20, 160, 10, 5, "rgba(238,232,226,.8)"); rr(c, 82, y + 40, 220, 9, 4.5, "rgba(238,232,226,.35)"); c.globalAlpha = 1;
+}
 export function makeScreens(T) {
   const dc = document.createElement("canvas"); dc.width = 1280; dc.height = 800; const dx = dc.getContext("2d");
   const mc = document.createElement("canvas"); mc.width = 390; mc.height = 844; const mx = mc.getContext("2d");
   return {
     dc, mc,
-    draw(i, t) { D[i](dx, 1280, 800, t, T); M[i](mx, 390, 844, t, T); },
+    draw(i, t) {
+      D[i](dx, 1280, 800, t, T); M[i](mx, 390, 844, t, T);
+      cursor(dx, 1280, 800, t, i); toast(mx, 390, t); wipe(dx, 1280, 800, t, false); wipe(mx, 390, 844, t, true);
+    },
   };
 }

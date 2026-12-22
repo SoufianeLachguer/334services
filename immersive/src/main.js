@@ -50,7 +50,12 @@ try {
 
 const items = $$(".sv-item");
 let cur = -1;
-function setItem(i) { if (i === cur) return; cur = i; items.forEach((el, k) => el.classList.toggle("on", k === i)); }
+const prevB = $(".sv-prev"), nextB = $(".sv-next");
+function setItem(i) {
+  if (i === cur) return; cur = i;
+  items.forEach((el, k) => { el.classList.toggle("on", k === i); el.classList.toggle("nx", k === i + 1); el.style.setProperty("--o", k - i); });
+  if (prevB) prevB.disabled = i <= 0; if (nextB) nextB.disabled = i >= items.length - 1;
+}
 
 if (!renderer) {
   root.classList.add("st"); items.forEach((el) => el.classList.add("on"));
@@ -86,12 +91,12 @@ function init() {
   g.setAttribute("position", new THREE.BufferAttribute(p0, 3));
   g.setAttribute("aR", new THREE.BufferAttribute(p1, 3)); g.setAttribute("aW", new THREE.BufferAttribute(p2, 3));
   g.setAttribute("aX", new THREE.BufferAttribute(rnd, 4));
-  const U = { uT: { value: 0 }, uM: { value: 0 }, uMouse: { value: new THREE.Vector2(99, 99) }, uPx: { value: renderer.getPixelRatio() }, uSv: { value: 0 }, uMob: { value: 0 }, uMa: { value: 0 } };
+  const U = { uB: { value: 0 }, uT: { value: 0 }, uM: { value: 0 }, uMouse: { value: new THREE.Vector2(99, 99) }, uPx: { value: renderer.getPixelRatio() }, uSv: { value: 0 }, uMob: { value: 0 }, uMa: { value: 0 } };
   const pmat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: `
       attribute vec3 aR; attribute vec3 aW; attribute vec4 aX;
-      uniform float uT,uM,uPx,uSv,uMob,uMa; uniform vec2 uMouse;
+      uniform float uT,uM,uPx,uSv,uMob,uMa,uB; uniform vec2 uMouse;
       varying float vF; varying float vC;
       void main(){
         float br = 1.0 + 0.045*sin(uT*1.1 + aX.x*6.28);
@@ -101,7 +106,7 @@ function init() {
         vec3 p = mix(s, r, clamp(uM,0.,1.));
         p = mix(p, w, clamp(uM-1.,0.,1.));
         p = mix(p, s, clamp(uM-2.,0.,1.));
-        float b = 1.0 - abs(2.0*fract(uM)-1.0);
+        float b = max(1.0 - abs(2.0*fract(uM)-1.0), uB);
         p += normalize(vec3(aX.yz, aX.y*aX.z)+0.001) * b * (1.5 + 2.5*aX.x);
         vec4 wp = modelMatrix * vec4(p,1.0);
         float d = distance(wp.xy, uMouse);
@@ -176,6 +181,7 @@ function init() {
   addEventListener("pointermove", (e) => { mouse.set(e.clientX / W * 2 - 1, -(e.clientY / H) * 2 + 1) }, { passive: true });
 
   /* --- scroll / sections --- */
+  const stick = $(".sv-stick");
   const hero = $("#hero"), svc = $("#svc"), work = $("#work"), contact = $("#contact");
   const top = (el) => el.getBoundingClientRect().top + scrollY;
   let T1 = 0, T2 = 0, T3 = 0, svcH = 0;
@@ -187,7 +193,7 @@ function init() {
   if (!RM) { lenis = new Lenis({ lerp: 0.09, smoothWheel: true }); lenis.on("scroll", () => { needs = true }) }
   addEventListener("scroll", () => { needs = true }, { passive: true });
 
-  let needs = true, tScr = 0, lastDraw = 0, last = performance.now(), run = true, tt = 0, hidden = false;
+  let kick = 0, needs = true, tScr = 0, lastDraw = 0, last = performance.now(), run = true, tt = 0, hidden = false;
   document.addEventListener("visibilitychange", () => { hidden = document.hidden; if (!hidden) { last = performance.now(); loop() } });
   resize(); measure();
 
@@ -203,8 +209,9 @@ function init() {
     const sp = clamp((y - T1) / Math.max(1, svcH));
     U.uSv.value += ((inSvc ? 1 : 0) - U.uSv.value) * 0.12;
     const idx = Math.min(6, Math.max(0, Math.floor(sp * 7 - 0.0001)));
-    if (idx !== cur) { setItem(idx); tScr = RM ? 12 : 0; }
+    if (idx !== cur) { if (cur >= 0 && !RM) kick = 1; setItem(idx); tScr = RM ? 12 : 0; }
     else if (!RM) tScr += dt;
+    kick *= Math.exp(-dt * 2.6); U.uB.value = kick * 0.55; pl.intensity = 90 + kick * 520; cam.position.z = 9 - kick * 0.5;
     /* mouse */
     mouseS.lerp(mouse, RM ? 1 : 0.08);
     const mx = mouseS.x * halfW, my = mouseS.y * halfH; U.uMouse.value.set(mx, my); U.uMa.value = matchMedia("(pointer:fine)").matches ? 1 : 0;
@@ -229,14 +236,15 @@ function init() {
     dev.position.set(SG * dx, dy - rise * 6 - (mb ? 0 : 0.55), 0); dev.scale.setScalar(ds);
     const open = sstep(T1 - vh * 0.5, T1 + vh * 0.25, y);
     lid.rotation.x = 1.55 - (1.55 + 0.2) * (RM ? 1 : open);
-    lap.rotation.y = SG * -0.38 + mouseS.x * 0.18 + (RM ? 0 : Math.sin(tt * 0.5) * 0.04); lap.rotation.x = 0.2 + mouseS.y * -0.05;
+    lap.rotation.y = SG * -0.38 + mouseS.x * 0.18 + (RM ? 0 : Math.sin(tt * 0.5) * 0.04); lap.rotation.x = 0.2 + mouseS.y * -0.05 - kick * 0.12; lap.scale.setScalar(1 + kick * 0.05); lid.rotation.x -= kick * 0.1;
     lap.position.set(mb ? -0.15 : -0.3, 0, 0);
     const pin = sstep(T1 - vh * 0.6, T1 + vh * 0.1, y);
     ph.position.set(SG * (mb ? 1.5 : 1.8), (mb ? 0.1 : -0.05) + (RM ? 0 : Math.sin(tt * 1.1) * 0.06) + 0.1, 0.9);
-    ph.rotation.y = -0.2 + mouseS.x * 0.2 + (RM ? 0 : (1 - pin) * 6.28); ph.rotation.x = 0.05 + mouseS.y * -0.05;
+    ph.rotation.y = -0.2 + mouseS.x * 0.2 + (RM ? 0 : (1 - pin) * 6.28 + kick * kick * 6.28); ph.rotation.x = 0.05 + mouseS.y * -0.05;
     ph.scale.setScalar(mb ? 0.85 : 1);
     /* screens: redraw at 30fps when visible */
     if (dev.visible && (now - lastDraw > 33 || needs)) { sc.draw(Math.max(0, idx), tScr); tl.needsUpdate = true; tp.needsUpdate = true; lastDraw = now }
+    stick.style.opacity = String(1 - sstep(T1 + svcH, T1 + svcH + vh * 0.6, y));
     updProg();
     renderer.render(scene, cam);
   }
@@ -248,6 +256,8 @@ function init() {
     if (!RM) requestAnimationFrame(loop);
     else requestAnimationFrame(() => { if (needs) loop() ; else setTimeout(loop, 120) });
   }
+  const goTo = (k) => { k = clamp(k, 0, items.length - 1); const y = T1 + svcH * ((k + 0.5) / items.length); lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: RM ? "auto" : "smooth" }); };
+  prevB && prevB.addEventListener("click", () => goTo(cur - 1)); nextB && nextB.addEventListener("click", () => goTo(cur + 1));
   addEventListener("pagehide", () => { run = false });
   loop();
   window.__imm = { scene, renderer, get cur() { return cur } };
