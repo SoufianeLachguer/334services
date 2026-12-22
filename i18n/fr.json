@@ -945,7 +945,12 @@
   "What I did": "Ce que j’ai fait",
   "The result": "Le résultat",
   "{Result to add: figures, time saved, client feedback}": "{Résultat à ajouter : chiffres, temps gagné, retour du client}",
-  "Click a project to see the need, what I built and the result.": "Cliquez sur un projet pour voir le besoin, ce que j’ai construit et le résultat."
+  "Click a project to see the need, what I built and the result.": "Cliquez sur un projet pour voir le besoin, ce que j’ai construit et le résultat.",
+  "Your single point of contact, from first call to handover": "Votre interlocuteur unique, du premier appel à la livraison",
+  "One person solves": "Une seule personne règle",
+  "your problem": "votre problème",
+  "Data and AI engineer, forward deployed engineer": "Ingénieur data et IA, ingénieur déployé chez le client",
+  "From the first call to the handover, you talk to the same person: the one who builds it. No intermediary, no hand-offs.": "Du premier appel à la livraison, vous parlez à la même personne : celle qui construit. Pas d’intermédiaire, pas de relais."
  },
  "js": {
   "Please enter your name.": "Merci d'indiquer votre nom.",

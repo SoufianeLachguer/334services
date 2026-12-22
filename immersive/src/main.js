@@ -255,7 +255,7 @@ function init() {
     pts.scale.setScalar(mb ? 0.5 + 0.5 * clamp(m - 1) : 1);
     pts.rotation.y = tt * 0.08 + y * 0.0003; pts.rotation.x = 0.15;
     /* logo: hero + contact */
-    const lv = (1 - sstep(0, vh * 0.7, y)) + sstep(T3 - vh * 1.0, T3 - vh * 0.1, yy) * (mb ? 0 : 1);
+    const lv = (1 - sstep(0, vh * 0.7, y)) + sstep(T3 - vh * 0.5, T3 - vh * 0.05, y) * (mb ? 0 : 1);
     const L = clamp(lv);
     logo.visible = L > 0.01; logo.scale.setScalar((mb ? 0.5 : 0.82) * (0.3 + 0.7 * L));
     logo.position.set(mb ? 0 : SG * 2.7, mb ? 1.5 : 0, 0.3);

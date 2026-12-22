@@ -56,6 +56,7 @@ page=f'''<!DOCTYPE html>
     <h1><span class="ln"><span>An AI engineer</span></span><span class="ln"><span>inside <em>your team</em></span></span></h1>
     <p class="h-sub"><strong>One AI agency, one senior engineer.</strong> AI agents, prediction and custom software, until it works.</p>
     <p class="h-cta"><a class="pill solid" href="https://cal.com/services-334-6i5db9/quick-call">Book 15 minutes</a> <a class="pill" href="quote.html">Request a quote</a></p>
+    <a class="h-who" href="#about"><img src="photo.jpg" alt="Soufiane Lachguer" width="112" height="112"><span><b>Soufiane Lachguer</b>Your single point of contact, from first call to handover</span></a>
   </div>
 </section>
 <section id="svc">
@@ -77,6 +78,18 @@ page=f'''<!DOCTYPE html>
   <h2>Pricing <em>excl.</em> VAT</h2>
   <div class="pr-list">{"".join(PL)}</div>
   <p class="pr-vat">France: add 20% VAT. Other countries: VAT shown in the quote.</p>
+</section>
+<section id="about" class="blk">
+  <div class="ab-grid">
+    <figure class="ab-ph"><img src="photo.jpg" alt="Soufiane Lachguer" width="896" height="1195" loading="lazy"></figure>
+    <div class="ab-tx">
+      <h2>One person solves <em>your problem</em></h2>
+      <p class="ab-name"><b>Soufiane Lachguer</b>Data and AI engineer, forward deployed engineer</p>
+      <p class="ab-p">From the first call to the handover, you talk to the same person: the one who builds it. No intermediary, no hand-offs.</p>
+      <ul class="ab-ul"><li><b>Engineer</b>Data Science and AI, ESIEE Paris, with an Arts et Métiers background</li><li><b>Master's</b>Data Analysis and Innovation, Université Gustave Eiffel</li><li><b>Field</b>Data and AI for rail operations, then freelance forecasting and AI agents</li><li><b>Method</b>Work with the people on the ground, measure first, state the margin of error, hand over</li><li><b>Languages</b>French, English, Arabic, basic Spanish</li></ul>
+      <p class="h-cta"><a class="pill solid" href="https://cal.com/services-334-6i5db9/quick-call">Book 15 minutes</a> <a class="pill" href="quote.html">Request a quote</a></p>
+    </div>
+  </div>
 </section>
 <section id="contact" class="blk">
   <h2>Tell me where your team <em>loses</em> time</h2>

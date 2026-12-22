@@ -944,7 +944,12 @@
   "What I did": "ما قمت به",
   "The result": "النتيجة",
   "{Result to add: figures, time saved, client feedback}": "{النتيجة المراد إضافتها: أرقام، وقت موفَّر، رأي العميل}",
-  "Click a project to see the need, what I built and the result.": "انقر على مشروع لترى الحاجة وما أنجزته والنتيجة."
+  "Click a project to see the need, what I built and the result.": "انقر على مشروع لترى الحاجة وما أنجزته والنتيجة.",
+  "Your single point of contact, from first call to handover": "محاورك الوحيد، من أول اتصال حتى التسليم",
+  "One person solves": "شخص واحد يحل",
+  "your problem": "مشكلتك",
+  "Data and AI engineer, forward deployed engineer": "مهندس بيانات وذكاء اصطناعي، مهندس ينتشر لدى العميل",
+  "From the first call to the handover, you talk to the same person: the one who builds it. No intermediary, no hand-offs.": "من أول اتصال حتى التسليم، تتحدث مع الشخص نفسه: من يبني الحل. بلا وسطاء ولا تسليم بين أشخاص."
  },
  "js": {
   "Please enter your name.": "يرجى كتابة اسمك.",
