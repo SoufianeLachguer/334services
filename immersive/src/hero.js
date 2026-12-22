@@ -16,7 +16,7 @@ export function initHero() {
   };
   let raf = 0; const loop = () => { show(); raf = v.paused ? 0 : requestAnimationFrame(loop); };
   v.addEventListener("play", () => { el.classList.remove("off"); if (!raf) loop(); }); v.addEventListener("seeked", show);
-  it.forEach((b, i) => b.addEventListener("click", () => { v.currentTime = (i * STEP + AT + (stopped ? 1 : -0.6)) % LOOP; show(); }));
+  it.forEach((b, i) => b.addEventListener("click", () => { v.currentTime = (i * STEP + AT + (stopped ? 1 : 0.05)) % LOOP; show(); }));
   pp.addEventListener("click", () => { stopped = !v.paused; sync(); });
   if (RM) { v.removeAttribute("autoplay"); v.pause(); }
   new IntersectionObserver((e) => { seen = e[0].isIntersecting; sync(); }).observe(v);
