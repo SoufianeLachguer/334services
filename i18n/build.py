@@ -17,7 +17,7 @@ FLAG = {"fr": "fr", "en": "gb", "es": "es", "ar": "sa"}
 NAME = {"fr": "Français", "en": "English", "es": "Español", "ar": "العربية"}
 CODE = {"fr": "FR", "en": "EN", "es": "ES", "ar": "AR"}
 ARIA = {"fr": "Langue : Français", "en": "Language: English", "es": "Idioma: Español", "ar": "اللغة: العربية"}
-FULL = ("index.html", "forecast.html", "quote.html")
+FULL = ("index.html", "forecast.html", "quote.html", "immersive.html")
 SMALL = ("support.html", "privacy.html", "legal.html", "terms.html", "cookies.html")
 missing = set()
 
@@ -66,10 +66,13 @@ def finish(s, lang, page, pdir):
     if lang != "en":
         for f in ("photo.jpg",): s = s.replace(f'"{f}"', f'"{P}{f}"')
         s = s.replace('src="img/', f'src="{P}img/').replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"')
+    IM = page == "immersive.html"
+    if IM and lang != "en":
+        for f in ("app.js", "imm.css", "fonts/imm.css", "fonts/fonts.css"): s = s.replace(f'"{f}"', f'"{P}{f}"')
     s = s.replace('href="index.html"', 'href="./"')
     s = s.replace("<!--LANGMENU-->", menu(lang, page)).replace("<!--SEO-->", seo(lang, page))
-    s = s.replace('<html lang="en">', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + f' class="dk{" ix" if page == "index.html" else ""}">')
-    s = s.replace("</head>", f'<link rel="stylesheet" href="{P}fx.css">\n</head>', 1).replace("</body>", f'<script defer src="{P}fx.js"></script>\n</body>', 1)
+    s = s.replace('<html lang="en">', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + (' class="imm"' if IM else f' class="dk{" ix" if page == "index.html" else ""}"') + '>')
+    if not IM: s = s.replace("</head>", f'<link rel="stylesheet" href="{P}fx.css">\n</head>', 1).replace("</body>", f'<script defer src="{P}fx.js"></script>\n</body>', 1)
     if lang == "ar":
         s = s.replace("</style>", '.hero h1{font-size:clamp(1.9rem,3.4vw,3rem)!important;line-height:1.4!important}\nbody,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc strong,.qdoc b,.qdoc .stamp span:not([dir]){font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}\n.qdoc{font-size:11px;line-height:1.45}.qdoc td{padding:4px 8px}.qdoc h2{margin:16px 0 6px}.qdoc .stamp{right:auto!important;left:56px;bottom:52px}\n</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap">', 1)
     s = s.replace("__FORM_ENDPOINT__", CFG.get("formEndpoint", ""))
