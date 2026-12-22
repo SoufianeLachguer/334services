@@ -17,7 +17,9 @@ FLAG = {"fr": "fr", "en": "gb", "es": "es", "ar": "sa"}
 NAME = {"fr": "Français", "en": "English", "es": "Español", "ar": "العربية"}
 CODE = {"fr": "FR", "en": "EN", "es": "ES", "ar": "AR"}
 ARIA = {"fr": "Langue : Français", "en": "Language: English", "es": "Idioma: Español", "ar": "اللغة: العربية"}
-FULL = ("index.html", "classic.html", "forecast.html", "quote.html")
+SVCP = tuple("service-%s.html" % k for k in ("fde", "software", "responder", "predict", "automation", "site", "seo"))
+IMMP = ("index.html", "about.html") + SVCP
+FULL = ("index.html", "classic.html", "forecast.html", "quote.html", "about.html") + SVCP
 SMALL = ("support.html", "privacy.html", "legal.html", "terms.html", "cookies.html")
 missing = set()
 
@@ -66,10 +68,11 @@ def finish(s, lang, page, pdir):
     if lang != "en":
         for f in ("photo.jpg",): s = s.replace(f'"{f}"', f'"{P}{f}"')
         s = s.replace('src="img/', f'src="{P}img/').replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"')
-    IM = page == "index.html"
+    IM = page in IMMP
     if IM and lang != "en":
-        for f in ("app.js", "imm.css", "fonts/imm.css", "fonts/fonts.css"): s = s.replace(f'"{f}"', f'"{P}{f}"')
+        for f in ("app.js", "sub.js", "imm.css", "fonts/fonts.css"): s = s.replace(f'"{f}"', f'"{P}{f}"')
     if page != "index.html": s = s.replace('href="index.html#', 'href="classic.html#')
+    if IM and page != "index.html": s = re.sub(r"(<title>[^<]*)</title>", r"\1 | 334 Services</title>", s, count=1)
     s = s.replace('href="index.html"', 'href="./"')
     s = s.replace("<!--LANGMENU-->", menu(lang, page)).replace("<!--SEO-->", seo(lang, page))
     s = s.replace('<html lang="en">', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + (' class="imm"' if IM else f' class="dk{" ix" if page == "classic.html" else ""}"') + '>')

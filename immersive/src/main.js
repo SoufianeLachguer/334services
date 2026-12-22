@@ -15,11 +15,21 @@ const TX = {}; $$("#tx [data-k]").forEach((e) => (TX[e.dataset.k] = e.textConten
 const T = (k) => TX[k] || k;
 
 /* ---------- progress counter, reveal, work hover (work without WebGL too) ---------- */
-const prog = $("#prog");
+const prog = $("#prog"), progI = $("i", prog), progB = $("b", prog);
 function updProg() {
-  const max = Math.max(1, root.scrollHeight - innerHeight);
-  prog.textContent = "P " + String(Math.round(clamp(scrollY / max) * 100)).padStart(3, "0");
+  const max = Math.max(1, root.scrollHeight - innerHeight), k = clamp(scrollY / max);
+  progI.style.transform = "scaleX(" + k.toFixed(3) + ")"; progB.textContent = Math.round(k * 100) + "%";
 }
+/* connected nav: the link of the section being read is highlighted */
+const navL = $$(".nv a[data-s]"), secs = navL.map((a) => document.getElementById(a.dataset.s));
+function spy() {
+  if (!secs[0]) return; let on = -1; const mid = innerHeight * 0.4;
+  secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= mid) on = i; });
+  if (innerHeight + scrollY >= root.scrollHeight - 4) on = secs.length - 1;
+  navL.forEach((a, i) => a.classList.toggle("on", i === on));
+}
+addEventListener("scroll", spy, { passive: true }); addEventListener("load", spy); spy();
+navL.forEach((a) => a.addEventListener("click", () => { navL.forEach((b) => b.classList.toggle("on", b === a)); }));
 if (!RM && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: 0.15 });
   $$(".blk h2, .pr, .c-mail, .c-p").forEach((e) => { e.classList.add("rv"); io.observe(e) });
@@ -101,13 +111,13 @@ function init() {
   const SG = root.dir === "rtl" ? -1 : 1;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6));
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  renderer.setClearColor(0x090d13, 1);
+  renderer.setClearColor(0x172a39, 1);
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100); cam.position.set(0, 0, 9);
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.75;
   const dl = new THREE.DirectionalLight(0xffffff, 2.4); dl.position.set(3, 4, 6); scene.add(dl);
-  const pl = new THREE.PointLight(0xff5a3c, 90, 30, 2); pl.position.set(-4, -1.5, 4); scene.add(pl);
+  const pl = new THREE.PointLight(0xfc563c, 90, 30, 2); pl.position.set(-4, -1.5, 4); scene.add(pl);
 
   /* --- particles --- */
   const N = mobile() ? 4500 : 11000;
@@ -159,7 +169,7 @@ function init() {
       void main(){
         vec2 c = gl_PointCoord-0.5; float d = length(c); if(d>0.5) discard;
         float a = smoothstep(0.5,0.0,d);
-        vec3 col = mix(vec3(0.60,0.66,0.73), vec3(1.0,0.35,0.24), vC);
+        vec3 col = mix(vec3(0.80,0.82,0.83), vec3(0.988,0.337,0.235), vC);
         gl_FragColor = vec4(col, a*0.8*vF);
       }`,
   });
@@ -173,9 +183,13 @@ function init() {
     const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.38, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.07, bevelSegments: 4, curveSegments: 4 });
     geo.computeBoundingBox(); const c = new THREE.Vector3(); geo.boundingBox.getCenter(c); geo.translate(-c.x, -c.y, -c.z); return geo;
   }
-  const chrome = new THREE.Mesh(chevron(false), new THREE.MeshStandardMaterial({ color: 0xdfe5ec, metalness: 1, roughness: 0.16 }));
-  const coral = new THREE.Mesh(chevron(true), new THREE.MeshStandardMaterial({ color: 0xff5a3c, metalness: 0.7, roughness: 0.25 }));
-  chrome.position.x = -0.85; coral.position.x = 0.85; logo.add(chrome, coral); scene.add(logo);
+  const chrome = new THREE.Mesh(chevron(false), new THREE.MeshStandardMaterial({ color: 0xe9e4e0, metalness: 1, roughness: 0.16 }));
+  const coral = new THREE.Mesh(chevron(true), new THREE.MeshStandardMaterial({ color: 0xfc563c, metalness: 0.7, roughness: 0.25 }));
+  chrome.position.x = -1.75; coral.position.x = 1.75; logo.add(chrome, coral); scene.add(logo);
+  const lc = document.createElement("canvas"); lc.width = 512; lc.height = 256; const lx = lc.getContext("2d"), ltex = new THREE.CanvasTexture(lc); ltex.colorSpace = THREE.SRGBColorSpace;
+  const drawNum = () => { lx.clearRect(0, 0, 512, 256); lx.fillStyle = "#e9e4e0"; lx.textAlign = "center"; lx.textBaseline = "middle"; lx.font = '800 190px "Bricolage Grotesque", system-ui, sans-serif'; lx.fillText("334", 256, 138); ltex.needsUpdate = true; };
+  drawNum(); document.fonts && document.fonts.load('800 190px "Bricolage Grotesque"').then(drawNum);
+  const num = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.6), new THREE.MeshBasicMaterial({ map: ltex, transparent: true, toneMapped: false, depthWrite: false })); num.position.z = 0.1; logo.add(num);
 
   /* --- screens --- */
   const sc = makeScreens(T);
@@ -186,7 +200,7 @@ function init() {
   const dev = new THREE.Group(); scene.add(dev);
   const lap = new THREE.Group(); dev.add(lap);
   const alu = new THREE.MeshStandardMaterial({ color: 0xaeb6c0, metalness: 0.95, roughness: 0.32 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x10151c, metalness: 0.4, roughness: 0.55 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x0f1c27, metalness: 0.4, roughness: 0.55 });
   const base = new THREE.Mesh(new RoundedBoxGeometry(3.4, 0.12, 2.2, 3, 0.05), alu); base.position.y = 0.06; lap.add(base);
   const keyGeo = new RoundedBoxGeometry(0.2, 0.05, 0.2, 2, 0.02), keys = new THREE.InstancedMesh(keyGeo, dark, 56), m4 = new THREE.Object3D();
   for (let r = 0; r < 4; r++) for (let c = 0; c < 14; c++) { m4.position.set(-1.5 + c * 0.231, 0.13, -0.78 + r * 0.24); m4.updateMatrix(); keys.setMatrixAt(r * 14 + c, m4.matrix) }
@@ -199,9 +213,9 @@ function init() {
 
   /* --- phone --- */
   const ph = new THREE.Group(); dev.add(ph);
-  ph.add(new THREE.Mesh(new RoundedBoxGeometry(0.95, 1.95, 0.1, 4, 0.1), new THREE.MeshStandardMaterial({ color: 0x151b24, metalness: 0.7, roughness: 0.28 })));
+  ph.add(new THREE.Mesh(new RoundedBoxGeometry(0.95, 1.95, 0.1, 4, 0.1), new THREE.MeshStandardMaterial({ color: 0x0f1c27, metalness: 0.7, roughness: 0.28 })));
   const pscr = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.86), new THREE.MeshBasicMaterial({ map: tp, toneMapped: false })); pscr.position.z = 0.052; ph.add(pscr);
-  const notch = new THREE.Mesh(new RoundedBoxGeometry(0.3, 0.07, 0.02, 2, 0.02), new THREE.MeshBasicMaterial({ color: 0x05080c })); notch.position.set(0, 0.84, 0.056); ph.add(notch);
+  const notch = new THREE.Mesh(new RoundedBoxGeometry(0.3, 0.07, 0.02, 2, 0.02), new THREE.MeshBasicMaterial({ color: 0x0a141c })); notch.position.set(0, 0.84, 0.056); ph.add(notch);
 
   /* --- layout --- */
   const mouse = new THREE.Vector2(), mouseS = new THREE.Vector2();
@@ -257,9 +271,9 @@ function init() {
     /* logo: hero + contact */
     const lv = (1 - sstep(0, vh * 0.7, y)) + sstep(T3 - vh * 0.5, T3 - vh * 0.05, y) * (mb ? 0 : 1);
     const L = clamp(lv);
-    logo.visible = L > 0.01; logo.scale.setScalar((mb ? 0.5 : 0.82) * (0.3 + 0.7 * L));
-    logo.position.set(mb ? 0 : SG * 2.7, mb ? 1.5 : 0, 0.3);
-    logo.rotation.y = tt * 0.5 + y * 0.002 + mouseS.x * 0.6; logo.rotation.x = mouseS.y * -0.4 + Math.sin(tt * 0.6) * 0.1;
+    logo.visible = L > 0.01; logo.scale.setScalar((mb ? 0.36 : 0.56) * (0.3 + 0.7 * L));
+    logo.position.set(mb ? 0 : SG * 4.05, mb ? 1.5 : 0, 0.3);
+    logo.rotation.y = Math.sin(tt * 0.6) * 0.5 + Math.min(y * 0.00002, 0.15) + mouseS.x * 0.5; logo.rotation.x = mouseS.y * -0.4 + Math.sin(tt * 0.6) * 0.1;
     /* devices */
     const vis = sstep(T1 - vh * 0.9, T1 - vh * 0.15, y) * (1 - sstep(T1 + vh * 0.15, T1 + vh * 0.85, y));
     dev.visible = vis > 0.001;

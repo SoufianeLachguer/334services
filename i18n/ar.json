@@ -949,7 +949,21 @@
   "One person solves": "شخص واحد يحل",
   "your problem": "مشكلتك",
   "Data and AI engineer, forward deployed engineer": "مهندس بيانات وذكاء اصطناعي، مهندس ينتشر لدى العميل",
-  "From the first call to the handover, you talk to the same person: the one who builds it. No intermediary, no hand-offs.": "من أول اتصال حتى التسليم، تتحدث مع الشخص نفسه: من يبني الحل. بلا وسطاء ولا تسليم بين أشخاص."
+  "From the first call to the handover, you talk to the same person: the one who builds it. No intermediary, no hand-offs.": "من أول اتصال حتى التسليم، تتحدث مع الشخص نفسه: من يبني الحل. بلا وسطاء ولا تسليم بين أشخاص.",
+  "inside your team": "داخل فريقك",
+  "Pricing excl. VAT": "الأسعار بدون ضريبة القيمة المضافة",
+  "One person solves your problem": "شخص واحد يحل مشكلتك",
+  "Discover this service": "اكتشف هذه الخدمة",
+  "About me": "من أنا",
+  "All services": "كل الخدمات",
+  "See it run": "شاهده يعمل",
+  "Prototype": "نموذج أولي",
+  "Other services": "خدمات أخرى",
+  "{Prototype to add: live demo, video or screenshots for this service}": "{نموذج أولي للإضافة: عرض مباشر أو فيديو أو لقطات لهذه الخدمة}",
+  "Tools and languages": "الأدوات واللغات",
+  "About Soufiane Lachguer: your contact at 334 Services | 334 Services": "عن سفيان لشقر: محاورك في 334 Services | 334 Services",
+  "Data and AI engineer and forward deployed engineer. The person who builds your AI project, from first call to handover.": "مهندس بيانات وذكاء اصطناعي، مهندس ينتشر لدى العميل. من يبني مشروعك من أول اتصال حتى التسليم.",
+  "Soufiane Lachguer, your contact": "سفيان لشقر، محاورك"
  },
  "js": {
   "Please enter your name.": "يرجى كتابة اسمك.",

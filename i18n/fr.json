@@ -950,7 +950,22 @@
   "One person solves": "Une seule personne règle",
   "your problem": "votre problème",
   "Data and AI engineer, forward deployed engineer": "Ingénieur data et IA, ingénieur déployé chez le client",
-  "From the first call to the handover, you talk to the same person: the one who builds it. No intermediary, no hand-offs.": "Du premier appel à la livraison, vous parlez à la même personne : celle qui construit. Pas d’intermédiaire, pas de relais."
+  "From the first call to the handover, you talk to the same person: the one who builds it. No intermediary, no hand-offs.": "Du premier appel à la livraison, vous parlez à la même personne : celle qui construit. Pas d’intermédiaire, pas de relais.",
+  "inside your team": "dans votre équipe",
+  "Pricing excl. VAT": "Tarifs HT",
+  "One person solves your problem": "Une seule personne règle votre problème",
+  "Discover this service": "Découvrir ce service",
+  "About me": "Qui suis-je",
+  "All services": "Tous les services",
+  "See it run": "Voyez-le tourner",
+  "Prototype": "Prototype",
+  "Other services": "Autres services",
+  "{Prototype to add: live demo, video or screenshots for this service}": "{Prototype à ajouter : démo en direct, vidéo ou captures de ce service}",
+  "Tools and languages": "Outils et langues",
+  "About Soufiane Lachguer: your contact at 334 Services | 334 Services": "À propos de Soufiane Lachguer : votre interlocuteur chez 334 Services | 334 Services",
+  "Data and AI engineer and forward deployed engineer. The person who builds your AI project, from first call to handover.": "Ingénieur data et IA, ingénieur déployé chez le client. La personne qui construit votre projet IA, du premier appel à la livraison.",
+  "Soufiane Lachguer": "Soufiane Lachguer",
+  "Soufiane Lachguer, your contact": "Soufiane Lachguer, votre interlocuteur"
  },
  "js": {
   "Please enter your name.": "Merci d'indiquer votre nom.",
