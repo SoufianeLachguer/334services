@@ -277,6 +277,9 @@ html.anim .hero h1,html.anim .hero .lead,html.anim .hero .cta,html.anim .ledger{
 html.anim .hero .lead{animation-delay:.12s}html.anim .hero .cta{animation-delay:.22s}html.anim .ledger{animation-delay:.32s}
 html.anim .flowband>*{animation:boot .7s cubic-bezier(.2,.7,.2,1) both}
 html.anim .flowband>:nth-child(1){animation-delay:.5s}html.anim .flowband>:nth-child(2){animation-delay:.65s}html.anim .flowband>:nth-child(3){animation-delay:.8s}html.anim .flowband>:nth-child(4){animation-delay:.95s}html.anim .flowband>:nth-child(5){animation-delay:1.1s}
+html.gsap .hero h1,html.gsap .hero .lead,html.gsap .hero .cta,html.gsap .ledger,html.gsap .flowband>*{animation:none}
+html.gsap .fl u{animation:none}
+html.lenis,html.lenis body{height:auto}html.lenis-smooth{scroll-behavior:auto!important}html.lenis-stopped{overflow:hidden}
 html.paused *{animation-play-state:paused!important}
 .scene[hidden]{display:none}
 html:not(.js) .ctl,html:not(.js) .rp{display:none}
@@ -723,5 +726,64 @@ form.addEventListener("submit",function(e){e.preventDefault();var q=inp.value.tr
 })();
 </script>
 <script>(function(){var m=document.querySelector(".lang");if(!m)return;document.querySelectorAll(".lang a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("334lang",a.getAttribute("hreflang"))}catch(e){}})});function c(){m.removeAttribute("open")}document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.open){c();m.querySelector("summary").focus()}});document.addEventListener("click",function(e){if(m.open&&!m.contains(e.target))c()});addEventListener("scroll",function(){if(m.open)c()},{passive:true})})();</script>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script>
+(function(){
+var root=document.documentElement;
+if(!window.gsap||!window.ScrollTrigger||!root.classList.contains("anim"))return;
+root.classList.add("gsap");
+gsap.registerPlugin(ScrollTrigger);
+var ease="power3.out";
+/* smooth scroll (Lenis) driven by the GSAP ticker; mouse wheel only, touch stays native */
+if(window.Lenis){
+ var lenis=new Lenis({duration:1.05,anchors:false});
+ lenis.on("scroll",ScrollTrigger.update);
+ gsap.ticker.add(function(t){lenis.raf(t*1000)});
+ gsap.ticker.lagSmoothing(0);
+ document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute("href");if(id.length<2)return;
+  var el=document.querySelector(id);if(!el)return;
+  e.preventDefault();lenis.scrollTo(el,{offset:-72});history.replaceState(null,"",id);
+ });
+ /* stop smooth scroll while a dialog or the chat panel owns the wheel */
+ document.addEventListener("wheel",function(e){if(e.target.closest&&e.target.closest("#cb,dialog"))e.stopPropagation()},{capture:true,passive:true});
+}
+/* hero: one orchestrated entrance */
+gsap.timeline({defaults:{ease:ease,duration:.8}})
+ .from(".hero h1",{y:28,opacity:0})
+ .from(".hero .lead",{y:20,opacity:0},"-=.55")
+ .from(".hero .cta",{y:18,opacity:0},"-=.55")
+ .from(".photo",{y:18,opacity:0},"-=.6")
+ .from(".ledger li",{y:14,opacity:0,stagger:.07,duration:.6},"-=.4")
+ .from(".flowband>.fn",{y:22,opacity:0,stagger:.15,duration:.7},"-=.3")
+ .from(".flowband>.fl",{scaleX:0,opacity:0,stagger:.15,duration:.5,transformOrigin:"0 50%"},"<");
+/* pipeline packets: one coral packet per connector, repeating */
+document.querySelectorAll(".flowband .fl").forEach(function(l,i){
+ var u=l.querySelector("u");if(!u)return;
+ gsap.fromTo(u,{x:0,opacity:0},{x:function(){return l.offsetWidth-10},opacity:1,duration:1.6,ease:"none",repeat:-1,delay:1.4+i*.5,repeatDelay:.4,keyframes:undefined});
+});
+/* sections: headings and lists slide in once, on scroll */
+/* split-text reveal for section titles (React Bits "Split Text" idea, vanilla) */
+document.querySelectorAll("section>h2,footer h2").forEach(function(h){
+ if(h.children.length)return;
+ var w=h.textContent.trim().split(/\s+/);h.setAttribute("aria-label",h.textContent.trim());
+ h.innerHTML=w.map(function(x){return '<span aria-hidden="true" style="display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em"><span style="display:inline-block">'+x+'</span></span>'}).join(" ");
+ gsap.from(h.querySelectorAll("span>span"),{yPercent:105,duration:.75,stagger:.06,ease:ease,scrollTrigger:{trigger:h,start:"top 88%",once:true}});
+});
+document.querySelectorAll("section>.lead, #method .meth li, .figures li, .plans .case, .faq").forEach(function(el){
+ gsap.from(el,{y:26,opacity:0,duration:.7,ease:ease,scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+});
+document.querySelectorAll(".svc").forEach(function(sv){
+ var c=sv.children[0];
+ gsap.from(c.children,{y:22,opacity:0,duration:.65,stagger:.07,ease:ease,scrollTrigger:{trigger:sv,start:"top 80%",once:true}});
+ });
+/* pause button also pauses GSAP */
+var t=document.getElementById("anim-t");
+if(t)t.addEventListener("click",function(){gsap.globalTimeline.paused(root.classList.contains("paused"))});
+})();
+</script>
 </body>
 </html>
