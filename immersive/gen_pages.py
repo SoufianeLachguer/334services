@@ -40,7 +40,7 @@ LEFT, RIGHT = ARW("M15 5l-7 7 7 7"), ARW("M9 5l7 7-7 7")
 def nav(home):
     p = "" if home else "./"
     items = [("svc", "Services"), ("work", "Projects"), ("pricing", "Pricing"), ("contact", "Contact"), ("about", "About")]
-    return '<nav class="nv" aria-label="Sections">' + "".join('<a href="%s#%s" data-s="%s"%s>%s</a>' % (p, k, k, ' aria-current="true"' if (not home and k == "svc" and PAGE_SVC) else "", t) for k, t in items) + "</nav>"
+    return '<nav class="nv" aria-label="Sections"><a class="nv-h" href="%s" data-s="hero" aria-label="Home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2L12 4l8.500 7.200V20a.8.8 0 0 1-.8.8h-5.200v-6h-5v6H4.300a.8.8 0 0 1-.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>' % ("#hero" if home else "./") + "".join('<a href="%s#%s" data-s="%s"%s>%s</a>' % (p, k, k, ' aria-current="true"' if (not home and k == "svc" and PAGE_SVC) else "", t) for k, t in items) + "</nav>"
 
 PAGE_SVC = False
 def head(title, desc, extra="", og=True):
@@ -54,6 +54,7 @@ def head(title, desc, extra="", og=True):
 <meta name="theme-color" content="#172a39">
 <link rel="icon" href="logo.svg">
 <link rel="preload" href="fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/imm.css">
 <link rel="stylesheet" href="imm.css">
 <!--SEO-->
@@ -131,6 +132,8 @@ XRAY2 = re.sub(r'\s*<p class="h-cta">.*?</p>', '', XRAY, flags=re.S)  # shown on
 SHOTS = [("a", "Prediction and data", "service-predict.html"), ("d", "Specialised AI responder", "service-responder.html"), ("b", "AI automation and reporting", "service-automation.html"), ("c", "SEO and AI answers", "service-seo.html")]
 CAPS = "".join(f'<a class="hc{" on" if i == 0 else ""}" data-i="{i}" href="{u}">{t}</a>' for i, (k, t, u) in enumerate(SHOTS))
 CHV = lambda d: '<svg viewBox="0 0 40 70" aria-hidden="true"><path d="%s" fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="miter"/></svg>' % d
+# the animation has four chapters, in the order of the film (immersive/blender/anim.py)
+LINE = "".join(f'<button type="button" class="hl" data-i="{i}"><b>{a}</b><span>{b}</span><i></i></button>' for i, (a, b) in enumerate([("E-mails", "answered for you"), ("Excel files", "turned into live reports"), ("Invoices", "entered and checked"), ("Requests", "become appointments")]))
 # advisor: the four steps, one picture each
 STEPS = [("b", "First exchange", "Your advisor listens, asks questions and frames the need."), ("c", "Design and build", "The right speciality builds it, tested on your real cases."), ("d", "Deployment", "Installed in your tools, with your team trained."), ("a", "Follow-up", "Results tracked and adjusted as your work changes.")]
 ACC = "".join(f'<li class="ac{" on" if i == 0 else ""}"><button type="button" aria-expanded="{"true" if i == 0 else "false"}"><img src="img/step-{k}.webp" alt="" width="760" height="860" loading="lazy"><span class="ac-n">{i+1}</span><span class="ac-t"><b>{t}</b><span>{x}</span></span></button></li>' for i, (k, t, x) in enumerate(STEPS))
@@ -151,21 +154,47 @@ SOC = [("Gmail", "mailto:334service@gmail.com", '<svg viewBox="52 42 88 66" aria
        ("Facebook", "https://www.facebook.com/people/334-Services/61597856373382/", LOGO("facebook", "#0866FF")), ("Instagram", "https://www.instagram.com/334.services/", LOGO("instagram", "url(#ig)", '<defs><radialGradient id="ig" cx=".3" cy="1.05" r="1.2"><stop offset="0" stop-color="#fd5"/><stop offset=".25" stop-color="#ff7a3c"/><stop offset=".5" stop-color="#ff2e63"/><stop offset=".75" stop-color="#c837ab"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs>')),
        ("TikTok", "https://www.tiktok.com/@334.services?lang=fr", LOGO("tiktok", "#010101")), ("LinkedIn", "https://www.linkedin.com/company/334-services/", LOGO("linkedin", "#0A66C2"))]
 SOCS = "".join(f'<li><a href="{u}"' + ("" if u.startswith("mailto") else ' target="_blank" rel="noopener"') + f'><span>{l}</span>{t}</a></li>' for t, u, l in SOC)
+# contact questionnaire: everything is in the page, contact.js only shows, counts and writes the message
+SECT = ["Agriculture and food", "Architecture and engineering", "Associations and non-profits", "Automotive", "Banking and insurance", "Beauty and wellness", "Construction and trades", "Consulting", "E-commerce", "Education and training", "Energy and utilities", "Events", "Finance and accounting", "Healthcare", "Hotels and tourism", "Human resources and recruitment", "Industry and manufacturing", "IT and software", "Legal services", "Logistics", "Marketing and communication", "Media and culture", "Property and real estate", "Public sector", "Restaurants and catering", "Retail and shops", "Security", "Sport and leisure", "Telecoms", "Transport", "Other"]
+QS = [("Where does your team lose the most time?", "Several answers possible", True, [("E-mails and customer replies", "responder:3"), ("Reports in Excel", "automation:3"), ("Entering data or invoices", "automation:3"), ("Booking appointments", "responder:3"), ("Finding information in our documents", "fde:3"), ("Planning and forecasting", "predict:3")]),
+      ("Is this work already automated?", "", False, [("Not at all", "automation:1"), ("Partly", "software:1"), ("Mostly", "fde:1")]),
+      ("Are you happy with your website?", "", False, [("Yes", ""), ("It could be better", "site:2"), ("Not found on Google", "seo:4"), ("We do not have one", "site:4")]),
+      ("How do you use AI today?", "", False, [("Not yet", ""), ("A few people use ChatGPT", "fde:1"), ("Already in our tools", "software:2")]),
+      ("What matters most to you?", "", False, [("Saving time", "automation:1"), ("Getting more customers", "responder:1 seo:1 site:1"), ("Deciding with reliable figures", "predict:2 automation:1"), ("Offering something innovative", "software:2 fde:1")])]
+QF = "".join(f'<fieldset class="qz-s" data-q="{n}" hidden><legend>{q}</legend>' + (f'<p class="qz-h">{h}</p>' if h else "") + '<div class="qz-o">' + "".join(f'<label><input type="{"checkbox" if m else "radio"}" name="q{n}" data-w="{w}"><span>{t}</span></label>' for t, w in o) + '</div></fieldset>' for n, (q, h, m, o) in enumerate(QS))
+QR = "".join(f'<a class="qz-r" data-r="{d["slug"]}" href="{d["page"]}" hidden><b>{d["name"]}</b><span>{d["h3"]}</span></a>' for d in SV)
+QZ = f'''<form class="qz" novalidate data-to="334service@gmail.com">
+      <div class="qz-b" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="{len(QS)+2}" aria-valuenow="1"><i></i></div>
+      <fieldset class="qz-s on"><legend>Your company</legend>
+        <label class="qz-f"><span>Company name</span><input type="text" name="company" autocomplete="organization" maxlength="120"></label>
+        <p class="qz-e" data-e="company" hidden>Enter the name of your company.</p>
+        <div class="qz-f cb"><label for="qz-sec">Business sector</label><input id="qz-sec" type="text" name="sector" role="combobox" aria-expanded="false" aria-controls="qz-lb" aria-autocomplete="list" autocomplete="off" placeholder="Search for a sector" maxlength="80">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <ul id="qz-lb" role="listbox" aria-label="Business sector" hidden>{"".join(f'<li role="option" id="qz-o{i}" aria-selected="false">{x}</li>' for i, x in enumerate(SECT))}</ul><p class="qz-n" hidden>No match. We will keep the sector you typed.</p></div>
+        <p class="qz-e" data-e="sector" hidden>Choose or type your sector.</p></fieldset>
+      {QF}
+      <fieldset class="qz-s qz-end" hidden><legend>The best starting point for you</legend>
+        <div class="qz-rs">{QR}</div>
+        <label class="qz-f"><span>Anything to add? (optional)</span><textarea name="note" rows="2" maxlength="600"></textarea></label>
+        <p class="qz-go"><a class="pill solid qz-g" target="_blank" rel="noopener" href="mailto:334service@gmail.com">Send with Gmail</a> <a class="pill qz-m" href="mailto:334service@gmail.com">Other e-mail app</a></p>
+        <p class="qz-h">Your message opens ready to send in your mailbox. This site keeps nothing.</p></fieldset>
+      <p class="qz-e" data-e="pick" hidden>Choose an answer to continue.</p>
+      <p class="qz-nv"><button type="button" class="pill qz-p" hidden>Back</button><button type="submit" class="pill solid qz-x">Continue</button></p>
+      <span class="qz-sub" hidden>Contact request</span>
+    </form>'''
 HEAD_SEO = "\n".join(filter(None, [g(r'<meta property="og:type"[^>]*>'), g(r'<meta property="og:site_name"[^>]*>'), g(r'<meta property="og:title"[^>]*>'), g(r'<meta property="og:description"[^>]*>'), g(r'<meta property="og:image"[^>]*>'), g(r'<meta name="twitter:card"[^>]*>'), g(r'<!--redir-->.*?<!--/redir-->'), g(r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@type":"ProfessionalService".*?</script>'), GCS]))
 home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta name="description" content="([^"]*)"', src).group(1), HEAD_SEO + LDJS) + LOADER + header(True) + PROG + '<canvas id="gl" aria-hidden="true"></canvas>\n<main id="main">\n' + f'''<section class="hy" id="hero">
-  <picture class="hy-bg"><source media="(max-aspect-ratio:3/4)" srcset="img/hero-a-m.webp"><img src="img/hero-a.webp" alt="" width="1760" height="990" fetchpriority="high"></picture>
-  <canvas class="hy-gl" aria-hidden="true"></canvas>
+  <video class="hy-v" muted loop playsinline autoplay preload="auto" poster="img/line.webp" width="1440" height="810" aria-label="Animation: e-mails, spreadsheets, invoices and requests enter the 334 machine and come out as finished work"><source src="img/line.mp4" type="video/mp4"></video>
   <div class="hy-top">
     <h1><span class="ln"><span>Your repetitive work</span></span><span class="ln"><span>ends here.</span></span></h1>
     <div class="hy-r"><p>334 Services is an AI agency. Seven specialities, one advisor from the first exchange to follow-up.</p>
       <p class="h-cta"><a class="pill solid" href="#svc">See the services</a> <a class="pill" href="#pricing">See the pricing</a></p></div>
   </div>
-  <div class="hy-w" dir="ltr"><button type="button" class="hb hb-p" aria-label="Previous picture"><span>{CHV("M35 5L10 35l25 30")}</span></button><span class="hb"><span>3</span></span><span class="hb"><span>3</span></span><span class="hb"><span>4</span></span><button type="button" class="hb hb-n" aria-label="Next picture"><span>{CHV("M5 5l25 30L5 65")}</span></button></div>
-  <div class="hy-m"><p class="hy-c"><span class="hy-k" dir="ltr"><b>1</b> / {len(SHOTS)}</span>{CAPS}</p><p class="hy-p">Demo screens use simulated data</p></div>
+  <div class="hy-s"><div class="hy-l">{LINE}</div><button type="button" class="hy-pp" aria-label="Pause the animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M6 4h3v12H6zM11 4h3v12h-3z" fill="currentColor"/><path class="pg" d="M6 3.500l10 6.500-10 6.500z" fill="currentColor"/></svg></button></div>
 </section>
 <section id="svc">
   <div class="sv-stick">
-    <p class="sv-h">Seven specialities to put AI to work in your business</p>
+    <div class="sv-h"><h2>Our services</h2><p>Seven ways we can help you. Use the arrows to see them all.</p></div>
     <div class="sv-band"><div class="sv-list">{"".join(S)}</div><div class="nav2 sv-nav"><button type="button" class="sv-prev" aria-label="Previous service">{LEFT}</button><button type="button" class="sv-next" aria-label="Next service">{RIGHT}</button></div></div>
     <p class="sv-note">Demo screens use simulated data</p>
   </div>
@@ -186,16 +215,18 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
   <p class="pr-vat">France: add 20% VAT. Other countries: VAT shown in the quote.</p>
 </div></section>
 <section id="contact" class="blk">
-  <h2>Tell us where your team loses time</h2>
-  <p class="c-p">A few lines are enough. Your advisor answers you personally.</p>
-  <ul class="soc">{SOCS}</ul>
+  <div class="ct">
+    <div class="ct-l"><h2>Contact us</h2>
+      <p class="c-p">Answer five short questions and see which service fits you, or write to us directly.</p>
+      <ul class="soc">{SOCS}</ul></div>
+    {QZ}
+  </div>
 </section>
-<section id="about" class="cream"><div class="blk ab2">
-  <div class="ab2-t"><h2>A young AI startup, small on purpose</h2>
-    <p class="ab-p">334 Services covers seven specialities, from AI agents to websites. One advisor follows your project from the first exchange to deployment and follow-up.</p>
-    <p class="ab-p">Projects already delivered in rail transport, forecasting and AI automation. <a href="#work">See the projects</a></p></div>
-  <div class="ab2-c"><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195" loading="lazy">
-    <div><h3>Soufiane LACHGUER</h3><p class="ab2-r">CEO of 334 Services</p><p class="ab2-j">Data and AI engineer, forward deployed engineer</p><ul class="ab-ul">{ABUL}</ul><p><a class="pill" href="about.html">Full profile</a></p></div></div>
+<section id="about" class="cream"><div class="blk ab3">
+  <h2>About</h2>
+  <p class="ab-p">334 Services is an AI startup of fewer than 20 people. Seven specialities, with projects already delivered in rail transport, forecasting and AI automation.</p>
+  <div class="ab3-c"><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195" loading="lazy">
+    <p><b>Soufiane LACHGUER</b><span class="ab2-r">CEO of 334 Services</span><span>Data and AI engineer, forward deployed engineer</span></p><a class="pill" href="about.html">Full profile</a></div>
   {FOOT}
 </div></section>
 </main>

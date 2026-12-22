@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import { makeScreens } from "./screens.js";
 import { initUX } from "./ux.js";
 import { initHero } from "./hero.js";
+import { initContact } from "./contact.js";
 
 const root = document.documentElement;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -36,7 +37,7 @@ if (!RM && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: 0.15 });
   $$(".blk h2, .pr, .c-mail, .c-p").forEach((e) => { e.classList.add("rv"); io.observe(e) });
 }
-initUX(); initHero();
+initUX(); initHero(); initContact();
 /* ---------- project detail dialog ---------- */
 const pjDlg = document.createElement("dialog"); pjDlg.className = "pj"; pjDlg.setAttribute("data-lenis-prevent", ""); document.body.appendChild(pjDlg);
 const pjClose = () => pjDlg.close();
@@ -294,7 +295,7 @@ function init() {
     pts.scale.setScalar(mb ? 0.5 + 0.5 * clamp(m - 1) : 1);
     pts.rotation.y = tt * 0.08 + y * 0.0003; pts.rotation.x = 0.15;
     /* logo: hero + contact */
-    const lv = sstep(T3 - vh * 0.5, T3 - vh * 0.05, y) * (mb ? 0 : 1);
+    const lv = 0; // the contact form now sits where the 3D logo was
     const L = clamp(lv);
     logo.visible = L > 0.01; logo.scale.setScalar((mb ? 0.36 : 0.56) * (0.3 + 0.7 * L));
     logo.position.set(mb ? 0 : SG * Math.max(4.05, halfW - 2.05), mb ? 1.5 : 0, 0.3);

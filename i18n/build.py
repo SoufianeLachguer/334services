@@ -73,7 +73,7 @@ def finish(s, lang, page, pdir):
         s = s.replace('srcset="img/', f'srcset="{P}img/').replace('src="img/', f'src="{P}img/').replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"')
     IM = page in IMMP
     if IM and lang != "en":
-        for f in ("app.js", "sub.js", "imm.css", "fonts/fonts.css", "fonts/imm.css", "fonts/mona-latin.woff2"): s = s.replace(f'"{f}"', f'"{P}{f}"')
+        for f in ("app.js", "sub.js", "imm.css", "fonts/fonts.css", "fonts/imm.css", "fonts/mona-latin.woff2", "fonts/unbounded-latin.woff2", "img/line.mp4", "img/line.webp"): s = s.replace(f'"{f}"', f'"{P}{f}"')
     if page != "index.html": s = s.replace('href="index.html#', 'href="classic.html#')
     if IM and page != "index.html": s = re.sub(r"(<title>[^<]*)</title>", r"\1 | 334 Services</title>", s, count=1)
     s = s.replace('href="index.html"', 'href="./"')
