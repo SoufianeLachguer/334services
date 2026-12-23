@@ -140,9 +140,8 @@ for i, (img, alt, t) in enumerate(projs):
     TL = "".join(f'<span>{TOOLI.get(plain(x), "")}{x}</span>' for x in tools[:6])
     BL.append(f'<div class="bk-p bk-b">{TAG}{PIC}<h3>{h3}</h3><p class="bk-g">{HRT}</p></div>')
     BR.append(f'<div class="bk-p bk-f"><div class="bk-m">{TAG}{PIC}<h3>{h3}</h3></div><h4>The need</h4><p class="bk-w">{need}</p><h4>What was done</h4><ul>{"".join("<li>" + x + "</li>" for x in dl)}</ul><p class="bk-t">{TL}</p><p class="bk-g"><a class="bk-a" href="{"forecast.html" if i == 4 else f"service-{rel}.html"}">{"Open the forecast" if i == 4 else "See the related service"}</a> <span class="bk-m">{HRT.replace(f'hc{i}', f'hd{i}')}</span></p></div>'); BT.append(plain(h3))
-# phone assistant of a dental practice (Paris, name kept confidential): a video with sound, subtitles in the language of the page (build.py picks the default one)
-VTR = "".join(f'<track kind="subtitles" src="video/dental-{l}.vtt" srclang="{l}" label="{n}">' for l, n in (("en", "English"), ("fr", "Français"), ("es", "Español"), ("ar", "العربية")))
-VID = f'<video class="vd" controls playsinline preload="none" poster="video/dental.webp" width="718" height="404" aria-label="Video with sound: the AI assistant takes a call for a dental practice"><source src="video/dental.mp4" type="video/mp4">{VTR}</video>'
+# phone assistant of a dental practice (Paris, name kept confidential): one film per language with its subtitles drawn in, made by immersive/video (build.py picks the language)
+VID = '<div class="vd-w"><video class="vd" controls playsinline preload="none" poster="video/call-en.webp" width="1920" height="1080" aria-label="Video with sound: the AI assistant takes a call for a dental practice"><source src="video/call-en-m.mp4" type="video/mp4" media="(max-width:800px)"><source src="video/call-en.mp4" type="video/mp4"></video><button type="button" class="vd-s" hidden>Turn the sound on</button></div>'
 DT, DH = '<p class="bk-c"><b>Confidential client</b><span>Dental practice, Paris</span></p>', "The dental receptionist is an AI"
 DK = re.search(r'<button type="button" class="hrt".*?</button>', BL[0], re.S).group(0).replace('data-like="0"', 'data-like="8"').replace("hc0", "hc8")
 BL.insert(1, f'<div class="bk-p bk-b">{DT}{VID}<h3>{DH}</h3><p class="bk-g">{DK}</p></div>')

@@ -73,7 +73,7 @@ def finish(s, lang, page, pdir):
     if lang != "en":
         for f in ("photo.jpg",): s = s.replace(f'"{f}"', f'"{P}{f}"')
         s = s.replace('srcset="img/', f'srcset="{P}img/').replace('src="img/', f'src="{P}img/').replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"').replace('"logo-h.svg"', f'"{P}logo-h.svg"').replace('href="img/', f'href="{P}img/')
-    s = s.replace(f'srclang="{lang}" label', f'srclang="{lang}" default label')
+    s = s.replace("video/call-en", f"video/call-{lang}")  # one film per language
     if lang != "en": s = s.replace('src="video/', f'src="{P}video/').replace('poster="video/', f'poster="{P}video/')
     IM = page in IMMP
     if IM and lang != "en":

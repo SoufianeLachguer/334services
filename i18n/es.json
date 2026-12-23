@@ -1473,7 +1473,8 @@
   "An honest answer when the caller asks whether it is an AI": "Una respuesta sincera cuando el paciente pregunta si habla con una IA",
   "Listen to it take a call": "Escuche cómo atiende una llamada",
   "A dental practice in Paris, a patient in pain. The assistant rates the urgency, finds a slot and books the appointment. Turn the sound on: the call is in French, with subtitles.": "Una clínica dental de París y un paciente con dolor. La asistente valora la urgencia, encuentra un hueco y da la cita. Suba el volumen: la llamada es en francés, con subtítulos.",
-  "The name of the practice is kept confidential.": "El nombre de la clínica es confidencial."
+  "The name of the practice is kept confidential.": "El nombre de la clínica es confidencial.",
+  "Turn the sound on": "Activar el sonido"
  },
  "js": {
   "Please enter your name.": "Indique su nombre.",
