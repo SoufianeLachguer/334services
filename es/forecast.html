@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demo: previsión, alertas y simulación | 334 Services</title>
-<meta name="description" content="Pruebe un modelo de previsión en su navegador: las próximas 4 semanas con su margen de error, el porqué de cada variación, las anomalías y un simulador de escenarios.">
+<title>Demo: prever, alertar y simular | 334 Services</title>
+<meta name="description" content="Un modelo de previsión para probar en su navegador: cuatro semanas por delante, el porqué de cada variación, los días inusuales y un simulador.">
 <link rel="alternate" hreflang="fr" href="https://soufianelachguer.github.io/334services/fr/forecast.html"><link rel="alternate" hreflang="fr-FR" href="https://soufianelachguer.github.io/334services/fr/forecast.html"><link rel="alternate" hreflang="fr-BE" href="https://soufianelachguer.github.io/334services/fr/forecast.html"><link rel="alternate" hreflang="fr-LU" href="https://soufianelachguer.github.io/334services/fr/forecast.html"><link rel="alternate" hreflang="fr-CH" href="https://soufianelachguer.github.io/334services/fr/forecast.html"><link rel="alternate" hreflang="fr-CA" href="https://soufianelachguer.github.io/334services/fr/forecast.html"><link rel="alternate" hreflang="en" href="https://soufianelachguer.github.io/334services/forecast.html"><link rel="alternate" hreflang="en-GB" href="https://soufianelachguer.github.io/334services/forecast.html"><link rel="alternate" hreflang="en-US" href="https://soufianelachguer.github.io/334services/forecast.html"><link rel="alternate" hreflang="en-CA" href="https://soufianelachguer.github.io/334services/forecast.html"><link rel="alternate" hreflang="es" href="https://soufianelachguer.github.io/334services/es/forecast.html"><link rel="alternate" hreflang="es-ES" href="https://soufianelachguer.github.io/334services/es/forecast.html"><link rel="alternate" hreflang="ar" href="https://soufianelachguer.github.io/334services/ar/forecast.html"><link rel="alternate" hreflang="ar-SA" href="https://soufianelachguer.github.io/334services/ar/forecast.html"><link rel="alternate" hreflang="ar-QA" href="https://soufianelachguer.github.io/334services/ar/forecast.html"><link rel="alternate" hreflang="ar-AE" href="https://soufianelachguer.github.io/334services/ar/forecast.html"><link rel="alternate" hreflang="ar-BH" href="https://soufianelachguer.github.io/334services/ar/forecast.html"><link rel="alternate" hreflang="ar-JO" href="https://soufianelachguer.github.io/334services/ar/forecast.html"><link rel="alternate" hreflang="x-default" href="https://soufianelachguer.github.io/334services/forecast.html">
 <link rel="canonical" href="https://soufianelachguer.github.io/334services/es/forecast.html">
 <meta property="og:url" content="https://soufianelachguer.github.io/334services/es/forecast.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="334 Services">
-<meta property="og:title" content="Demo: previsión, alertas y simulación | 334 Services">
-<meta property="og:description" content="Pruebe un modelo de previsión en su navegador: las próximas 4 semanas con su margen de error, el porqué de cada variación, las anomalías y un simulador de escenarios.">
+<meta property="og:title" content="Demo: prever, alertar y simular | 334 Services">
+<meta property="og:description" content="Un modelo de previsión para probar en su navegador: cuatro semanas por delante, el porqué de cada variación, los días inusuales y un simulador.">
 <meta property="og:image" content="https://soufianelachguer.github.io/334services/og.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../logo.svg">
@@ -59,32 +59,33 @@ ul{list-style:none}
 @media (pointer:coarse),(max-width:40rem){.lang summary,.lang a{min-height:44px}.back,nav a,footer a,.brand,.top>a{display:inline-flex;align-items:center;min-height:44px}.pills button{min-height:44px}input[type=range]{height:44px}select{min-height:44px}.btn,.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(max-width:40rem){.back{display:none!important}}
 </style>
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<link rel="stylesheet" href="../fx.css?v=d7d2ff33">
+<link rel="stylesheet" href="../fx.css?v=9af4d06c">
 </head>
 <body>
 <div class="page">
   <header>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a class="back" href="./">Volver a 334 Services</a><details class="lang"><summary aria-label="Idioma: Español"><img src="../flags/es.svg" alt="" width="22" height="15"> ES</summary><ul><li><a href="../fr/forecast.html" hreflang="fr" lang="fr"><img src="../flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="../forecast.html" hreflang="en" lang="en"><img src="../flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="forecast.html" hreflang="es" lang="es"><img src="../flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="../ar/forecast.html" hreflang="ar" lang="ar"><img src="../flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details></div>
-    <h1>Prever, alertar, simular</h1>
-    <p>Una cadena ficticia de panaderías quiere saber cuántos pedidos preparar en las próximas cuatro semanas. Esta demo entrena un modelo de previsión real en su navegador con dos años de pedidos diarios <strong>simulados</strong>  y muestra lo que entrego a mis clientes: una previsión con su margen de error, una alerta sobre los días anómalos y un simulador de escenarios. Ningún dato sale de su navegador.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a href="./" style="margin-inline-end:auto"><img src="../logo-h.svg" alt="334 Services" width="188" height="30" style="display:block"></a><a class="back" href="./">Volver a 334 Services</a><details class="lang"><summary aria-label="Idioma: Español"><img src="../flags/es.svg" alt="" width="22" height="15"> ES</summary><ul><li><a href="../fr/forecast.html" hreflang="fr" lang="fr"><img src="../flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="../forecast.html" hreflang="en" lang="en"><img src="../flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="forecast.html" hreflang="es" lang="es"><img src="../flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="../ar/forecast.html" hreflang="ar" lang="ar"><img src="../flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details></div>
+    <h1>Prever, alertar y simular</h1>
+    <p>Una cadena de panaderías ficticia quiere saber cuántos pedidos preparar para las próximas cuatro semanas. Esta demo entrena un modelo de previsión real en su navegador, con dos años de pedidos <strong>simulados</strong> y muestra lo que entregamos a nuestros clientes: una previsión con su margen de error, una alerta en los días inusuales y un simulador. Ningún dato sale de su navegador.</p>
   </header>
 
   <div class="box">
     <div class="kpis">
       <div><b class="big" id="k-next">-</b>pedidos previstos en las próximas 4 semanas</div>
-      <div><b class="big" id="k-err">-</b>de error medio diario en las últimas 8 semanas (backtest)</div>
-      <div><b class="big" id="k-gain">-</b>menos error que con «el mismo día de la semana pasada»</div>
+      <div><b class="big" id="k-err">-</b>de error medio diario, comprobado en las últimas 8 semanas</div>
+      <div><b class="big" id="k-gain">-</b>menos error que repitiendo «el mismo día de la semana pasada»</div>
     </div>
     <svg id="chart" dir="ltr" viewBox="0 0 900 300" role="img" aria-label="Pedidos diarios: últimas 12 semanas y previsión a 4 semanas con su margen"></svg>
-    <div class="legend"><span><i style="background:var(--navy)"></i>Pedidos reales</span><span><i style="background:var(--coral)"></i>Previsión</span><span><i style="background:rgba(252,86,60,.22)"></i>Margen del 80 %</span><span><i style="background:#b3261e;border-radius:50%"></i>Anomalía detectada</span></div>
+    <div class="legend"><span><i style="background:var(--navy)"></i>Pedidos reales</span><span><i style="background:var(--coral)"></i>Previsión</span><span><i style="background:rgba(252,86,60,.22)"></i>Margen del 80 %</span><span><i style="background:#b3261e;border-radius:50%"></i>Día inusual</span></div>
   </div>
 
   <div class="grid">
     <section class="box">
       <h2>1. ¿Por qué cambia la previsión?</h2>
-      <p class="note">Compare la próxima semana con una semana media del año pasado. Cada línea muestra lo que suma o resta un factor, leído directamente del modelo.</p>
+      <p class="note">La próxima semana comparada con una semana media del último año. Cada línea indica lo que suma o resta un factor.</p>
       <label for="wk">Semana</label>
       <select id="wk"><option value="0">Próxima semana</option><option value="1">Dentro de 2 semanas</option><option value="2">Dentro de 3 semanas</option><option value="3">Dentro de 4 semanas</option></select>
       <ul class="why" id="why" aria-live="polite"></ul>
@@ -93,7 +94,7 @@ ul{list-style:none}
 
     <section class="box">
       <h2>2. ¿Y si…?</h2>
-      <p class="note">Cambie una hipótesis y la previsión se actualiza.</p>
+      <p class="note">Cambie una hipótesis y la previsión se recalcula.</p>
       <label for="temp">Clima respecto a lo normal: <output id="o-temp">0 °C</output></label>
       <input type="range" id="temp" min="-8" max="8" step="1" value="0">
       <label for="promo">Días de promoción en las próximas 4 semanas: <output id="o-promo">0</output></label>
@@ -103,27 +104,27 @@ ul{list-style:none}
   </div>
 
   <section class="box">
-    <h2>3. Alertas: días anómalos</h2>
-    <p class="note">Días en que los pedidos se alejaron claramente de lo que preveía el modelo (más de 3,5 veces el error habitual). En un proyecto real, cada alerta llega a la persona adecuada con su causa probable.</p>
+    <h2>3. Alertas: los días inusuales</h2>
+    <p class="note">Los días en que los pedidos se alejaron claramente de la previsión (más de 3,5 veces el error habitual). En un proyecto de cliente, se avisa a la persona adecuada, con la causa probable.</p>
     <ul class="alerts" id="alerts"></ul>
   </section>
 
   <section class="box" id="try">
-    <h2>¿Le gustaría verlo con sus propios datos?</h2>
-    <p>Puedo aplicar las mismas previsiones, alertas y simulaciones a sus cifras reales, en Excel, un ERP o una base de datos. Empiece con un diagnóstico de 2 días, descontado del piloto si continúa.</p>
-    <p style="margin-top:1rem"><a class="btn" href="quote.html?s=diagnostic" data-goatcounter-click="demo-try-my-data">Probarlo con mis datos</a></p>
+    <h2>¿Y con sus propios datos?</h2>
+    <p>Podemos hacer lo mismo con sus cifras, estén en Excel, en un ERP o en una base de datos. Para empezar basta un diagnóstico de dos días.</p>
+    <p style="margin-top:1rem"><a class="btn" href="quote.html?s=diagnostic" data-goatcounter-click="demo-try-my-data">Probar con mis datos</a></p>
   </section>
 
   <section class="box">
     <h2>Cómo leer las cifras</h2>
     <ul class="how">
-      <li><strong>Los pedidos previstos en las próximas 4 semanas</strong> es un total: todos los pedidos esperados en los próximos 28 días. Se actualiza al mover los controles de clima o promociones.</li>
+      <li><strong>Los pedidos previstos en las próximas 4 semanas</strong> es un total: todos los pedidos esperados en 28 días. Cambia al mover los controles.</li>
       <li><strong>La línea de escenario bajo los controles</strong> repite ese mismo total, junto con la diferencia respecto a la base (clima normal, sin promociones).</li>
-      <li><strong>El error medio diario</strong> no es un total: es la diferencia habitual, por día, entre la previsión y la realidad en las últimas 8 semanas, que el modelo no había visto.</li>
+      <li><strong>El error medio diario</strong> es la diferencia habitual, en un día, entre la previsión y la realidad. Se calcula sobre 8 semanas que el modelo no había visto.</li>
     </ul>
   </section>
 
-  <p class="note">Cómo funciona: una regresión lineal sobre efectos de calendario (día, estación), temperatura, festivos y promociones, entrenada con 22 meses y probada en las 8 últimas semanas, que nunca vio. Como los datos son simulados, estas cifras describen la demo, no un resultado de cliente. En proyectos reales comparo varios modelos (gradient boosting, ARIMA, LSTM) y me quedo con el más preciso para sus datos. <a href="classic.html#contact">Hablar de sus datos</a></p>
+  <p class="note">Cómo funciona: una regresión lineal tiene en cuenta el calendario, la temperatura, los festivos y las promociones. Se entrena con 22 meses y se prueba en las 8 últimas semanas. Los datos son simulados: estas cifras describen la demo, no un resultado de cliente. En un proyecto real comparamos varios modelos (gradient boosting, ARIMA, LSTM) y nos quedamos con el más preciso para sus datos. <a href="./#contact">Hablemos de sus datos</a></p>
 </div>
 
 <script>

@@ -19,7 +19,7 @@ CODE = {"fr": "FR", "en": "EN", "es": "ES", "ar": "AR"}
 ARIA = {"fr": "Langue : Français", "en": "Language: English", "es": "Idioma: Español", "ar": "اللغة: العربية"}
 SVCP = tuple("service-%s.html" % k for k in ("fde", "software", "responder", "predict", "automation", "site", "seo"))
 IMMP = ("index.html", "about.html") + SVCP
-FULL = ("index.html", "classic.html", "forecast.html", "quote.html", "about.html") + SVCP
+FULL = ("index.html", "forecast.html", "quote.html", "about.html") + SVCP
 SMALL = ("support.html", "privacy.html", "legal.html", "terms.html", "cookies.html")
 missing = set()
 
@@ -70,11 +70,11 @@ def finish(s, lang, page, pdir):
     P = prefix(lang)
     if lang != "en":
         for f in ("photo.jpg",): s = s.replace(f'"{f}"', f'"{P}{f}"')
-        s = s.replace('srcset="img/', f'srcset="{P}img/').replace('src="img/', f'src="{P}img/').replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"')
+        s = s.replace('srcset="img/', f'srcset="{P}img/').replace('src="img/', f'src="{P}img/').replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"').replace('"logo-h.svg"', f'"{P}logo-h.svg"').replace('href="img/', f'href="{P}img/')
     IM = page in IMMP
     if IM and lang != "en":
-        for f in ("app.js", "sub.js", "imm.css", "fonts/fonts.css", "fonts/imm.css", "fonts/mona-latin.woff2", "fonts/unbounded-latin.woff2", "img/line.mp4", "img/line.webp"): s = s.replace(f'"{f}"', f'"{P}{f}"')
-    if page != "index.html": s = s.replace('href="index.html#', 'href="classic.html#')
+        for f in ("app.js", "sub.js", "imm.css", "fonts/fonts.css", "fonts/imm.css", "fonts/mona-latin.woff2", "fonts/unbounded-latin.woff2", "img/hero-334.webp", "img/hero-334-m.webp"): s = s.replace(f'"{f}"', f'"{P}{f}"')
+    if page != "index.html": s = s.replace('href="index.html#', 'href="./#')
     if IM and page != "index.html": s = re.sub(r"(<title>[^<]*)</title>", r"\1 | 334 Services</title>", s, count=1)
     s = s.replace('href="index.html"', 'href="./"')
     s = s.replace("<!--LANGMENU-->", menu(lang, page)).replace("<!--SEO-->", seo(lang, page))
@@ -95,6 +95,9 @@ def finish(s, lang, page, pdir):
     for f, v in VER.items(): s = s.replace(f'"{P}{f}"', f'"{P}{f}?v={v}"')
     d = ROOT if lang == "en" else os.path.join(ROOT, lang)
     os.makedirs(d, exist_ok=True)
+    if lang == "ar":  # keep the brand in reading order inside right-to-left text
+        head_, body_ = s.split("<body", 1)
+        s = head_ + "<body" + "".join(x if x.startswith(("<script", "<style")) else re.sub(r">([^<>]*334 Services[^<>]*)<", lambda m: ">" + m.group(1).replace("334 Services", "\u2066334 Services\u2069") + "<", x) for x in re.split(r"(<script.*?</script>|<style.*?</style>)", body_, flags=re.S))
     open(os.path.join(d, page), "w", encoding="utf-8").write(s)
 
 def build(lang, page):
@@ -135,7 +138,7 @@ def build_text(lang, page):
 <body>
 <a class="skip" href="#main">{textpages.SKIP[lang]}</a>
 <header class="hd"><div class="in">
-  <div class="top"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#e9e4e0"/><path d="M15 12l-8 8 8 8M25 12l8 8-8 8" fill="none" stroke="#fc563c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>334 Services</a><a class="back" href="./">{textpages.BACK[lang]}</a><!--LANGMENU--></div>
+  <div class="top"><a class="brand" href="./"><img src="logo-h.svg" alt="334 Services" width="188" height="30"></a><a class="back" href="./">{textpages.BACK[lang]}</a><!--LANGMENU--></div>
   <h1>{d["h1"]}</h1>
   <p class="intro">{d["intro"]}</p>
 </div></header>
@@ -155,18 +158,19 @@ for page in SMALL:
     for lang in LANGS: build_text(lang, page)
 for l in LANGS:
     d = ROOT if l == "en" else os.path.join(ROOT, l)
-    open(os.path.join(d, "immersive.html"), "w").write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>334 Services</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=./"></head><body><a href="./">334 Services</a></body></html>\n')
+    for old in ("immersive.html", "classic.html"):  # former home pages: straight to the new one
+        open(os.path.join(d, old), "w").write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>334 Services</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=./"></head><body><a href="./">334 Services</a></body></html>\n')
 # stubs /en/ (ancien chemin) et 404 multilingue
 os.makedirs(os.path.join(ROOT, "en"), exist_ok=True)
 for page in FULL + SMALL:
     target = "../" + ("" if page == "index.html" else page)
     open(os.path.join(ROOT, "en", page), "w", encoding="utf-8").write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>334 Services</title><meta name="robots" content="noindex"><link rel="canonical" href="{url("en", page)}"><meta http-equiv="refresh" content="0; url={target}"></head><body><a href="{target}">334 Services</a></body></html>\n')
-open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | 334 Services</title><meta name="robots" content="noindex"><style>body{font:1.1rem/1.6 system-ui,sans-serif;background:#e9e4e0;color:#172a39;padding:2rem;max-width:36rem;margin:auto}a{color:#172a39;font-weight:700;display:inline-block;padding:.6rem 0}p{margin:.5rem 0}</style></head><body><h1>Page not found</h1><p><a href="/334services/">Back to 334 Services</a></p><p lang="fr"><a href="/334services/fr/">Retour à l'accueil (Français)</a></p><p lang="es"><a href="/334services/es/">Volver al inicio (Español)</a></p><p lang="ar" dir="rtl"><a href="/334services/ar/">العودة إلى الصفحة الرئيسية</a></p></body></html>\n''')
+open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | 334 Services</title><meta name="robots" content="noindex"><style>body{font:1.1rem/1.6 system-ui,sans-serif;background:#e9e4e0;color:#172a39;padding:2rem;max-width:36rem;margin:auto}a{color:#172a39;font-weight:700;display:inline-block;padding:.6rem 0}p{margin:.5rem 0}</style></head><body><p><img src="/334services/logo-h.svg" alt="334 Services" width="188" height="30"></p><h1>Page not found</h1><p><a href="/334services/">Back to 334 Services</a></p><p lang="fr"><a href="/334services/fr/">Retour à l'accueil (Français)</a></p><p lang="es"><a href="/334services/es/">Volver al inicio (Español)</a></p><p lang="ar" dir="rtl"><a href="/334services/ar/">العودة إلى الصفحة الرئيسية</a></p></body></html>\n''')
 # sitemap
 out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
 for page in FULL + SMALL:
     for l in langs_of(page):
-        out.append(f"  <url><loc>{url(l, page)}</loc><lastmod>2026-12-21</lastmod>")
+        out.append(f"  <url><loc>{url(l, page)}</loc><lastmod>2026-12-23</lastmod>")
         for l2 in langs_of(page): out.append(f'    <xhtml:link rel="alternate" hreflang="{l2}" href="{url(l2, page)}"/>')
         out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url("en", page)}"/>')
         out.append("  </url>")

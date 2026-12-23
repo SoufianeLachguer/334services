@@ -33,7 +33,7 @@ def excel():
     row(10, [c("Total", "bd")] + [c("#REF!" if i == 2 else n(DAY[i]) if i in (0, 3) else "#VALUE!", "r bd" + ("" if i in (0, 3) else " er")) for i in range(5)] + [c("#REF!", "r bd er sel"), c(n(TGT), "r bd"), c()])
     row(11, [c() for _ in range(9)]); row(12, [c("copy into the PowerPoint before 10:00", "nt")] + [c() for _ in range(8)])
     for i in range(13, 25): row(i, [c() for _ in range(9)])
-    return (f'<div class="xl-w" dir="ltr"><div class="x-top"><span class="xi">X</span><span class="as">AutoSave <i></i></span><b>weekly_report_v3_FINAL (2).xlsx</b><span class="sr">{S("<circle cx=9 cy=9 r=5/><path d=M13,13l4,4 />".replace("M13,13l4,4", chr(34)+"M13 13l4 4"+chr(34)))}Search</span><span class="wc"><i>&#8211;</i><i>&#9633;</i><i>&#215;</i></span></div>'
+    return (f'<div class="xl-w" dir="ltr"><div class="x-top"><span class="xi">X</span><span class="as">AutoSave <i></i></span><b>weekly_report_v3_FINAL (2).xlsx</b><span class="sr">{S("<circle cx=9 cy=9 r=5 /><path d=M13,13l4,4 />".replace("M13,13l4,4", chr(34)+"M13 13l4 4"+chr(34)))}Search</span><span class="wc"><i>&#8211;</i><i>&#9633;</i><i>&#215;</i></span></div>'
             f'<div class="x-tabs">{tabs}</div><div class="x-rib">{rib}</div>'
             f'<div class="x-fx"><span class="nb">G10</span><span class="fx">fx</span><span class="fm">=SUM(G4:G9)+\'[sales_old.xlsx]Week 50\'!#REF!</span></div>'
             f'<div class="x-g"><table><tr><th class="cn"></th>{cols}</tr>{"".join(R)}</table></div>'

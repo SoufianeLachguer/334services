@@ -27,7 +27,7 @@ button.lnk:hover{background:rgba(252,86,60,.18);border-color:var(--coral,#fc563c
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{to{stroke-dashoffset:0}}
 .shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.fe{display:block;color:#ff8a76;font-size:.88rem;font-weight:600;margin-top:.3rem}
+.fe{display:block;color:#b92e17;font-size:.88rem;font-weight:600;margin-top:.3rem}
 @media(prefers-reduced-motion:reduce){.btn,.ctl button,.svc-chips button,.rail-ui button{transition:none}.btn::after,.ctl button::after,.svc-chips button::after,.rail-ui button::after{display:none}.fx-rip,.btn[data-state=loading]::before,.shake,.btn .chk path{animation-duration:.01s}}
 @media(pointer:coarse){.btn,.ctl button,.svc-chips button{min-height:48px}}
 /* rounded cards everywhere */
@@ -39,25 +39,11 @@ button.lnk:hover{background:rgba(252,86,60,.18);border-color:var(--coral,#fc563c
 input,select,textarea{border-radius:14px!important}
 .hd .lang summary,.lang summary{border-radius:999px}
 
-/* one dark identity on the secondary pages (quote, forecast, legal) */
-html.dk:not(.ix){color-scheme:dark}
-html.dk:not(.ix):root,html.dk:not(.ix) :root{--paper:#172a39;--navy:#e9e4e0;--soft:#233b4f;--mute:#bfc4c6;--line:rgba(233,228,224,.22)}
-html.dk:not(.ix) body{background:#172a39;color:#e9e4e0}
-html.dk:not(.ix) input,html.dk:not(.ix) select,html.dk:not(.ix) textarea{background:#1f3548;color:#e9e4e0;border-color:rgba(233,228,224,.3)}
-html.dk:not(.ix) input::placeholder,html.dk:not(.ix) textarea::placeholder{color:#9aa5ab}
-html.dk:not(.ix) .btn{background:var(--coral);border-color:var(--coral);color:#172a39}
-html.dk:not(.ix) .btn.ghost,html.dk:not(.ix) .btn.sec{background:transparent;color:#e9e4e0;border-color:rgba(233,228,224,.5)}
-html.dk:not(.ix) .svc-chips button{background:#1f3548;color:#e9e4e0;border-color:rgba(233,228,224,.3)}
-html.dk:not(.ix) .svc-chips button[aria-checked=true]{background:var(--coral);color:#172a39;border-color:var(--coral)}
-html.dk:not(.ix) .done,html.dk:not(.ix) .lang ul{background:#1f3548;color:#e9e4e0}
-html.dk:not(.ix) .lang li a{color:#e9e4e0}
-html.dk:not(.ix) .lang li a:hover{background:#172a39}
-html.dk:not(.ix) .hd{background:#101f2b}
-html.dk:not(.ix) a{color:#e9e4e0}
-html.dk:not(.ix) .qdoc,html.dk:not(.ix) .qdoc *{color-scheme:light}
-html.dk:not(.ix) .err{color:#ff9b8a}
-html.dk:not(.ix) .hd,html.dk:not(.ix) .hd h1,html.dk:not(.ix) .hd p,html.dk:not(.ix) .hd a,html.dk:not(.ix) .brand,html.dk:not(.ix) .lang summary{color:#e9e4e0}
-html.dk:not(.ix) .lang summary{background:#1f3548;border-color:rgba(233,228,224,.35)}
+/* secondary pages (quote, forecast, legal): cream page, navy text, coral for the main action */
+.btn{background:var(--coral,#fc563c);border-color:var(--coral,#fc563c);color:#172a39}
+.btn.ghost,.btn.sec{background:transparent;color:#172a39;border-color:rgba(23,42,57,.5)}
+.svc-chips button[aria-checked=true]{background:#172a39;color:#e9e4e0;border-color:#172a39}
+output{color:#b92e17!important}
 .pv-re{border-radius:999px;transition:transform .38s cubic-bezier(.34,1.56,.64,1),background-color .2s}.pv-re:hover{transform:translateY(-2px)}.pv-re:active{transform:scale(.94)}.pv-re:focus-visible{outline:3px solid #fc563c;outline-offset:3px}
 .rail-modes button,.rail-modes button:focus-visible{border-radius:999px}
 .rail-modes button{transition:transform .38s cubic-bezier(.34,1.56,.64,1),background-color .2s}
@@ -69,7 +55,7 @@ html:not(.js) #hud{display:none!important}
 
 /* quote button: flattens into a progress bar, fills, then comes back as a button with a check */
 #go{transition:height .4s cubic-bezier(.34,1.3,.64,1),min-height .4s cubic-bezier(.34,1.3,.64,1),margin .4s cubic-bezier(.34,1.3,.64,1),padding .4s,color .15s,background-color .25s,transform .38s cubic-bezier(.34,1.56,.64,1);min-width:min(22rem,100%)}
-html.dk #go[data-state=loading]{min-height:12px;height:12px;margin-block:18px;padding-block:0;color:transparent!important;background:#2c4a63!important;border-color:#2c4a63!important;white-space:nowrap}
+#go[data-state=loading]{min-height:12px;height:12px;margin-block:18px;padding-block:0;color:transparent!important;background:#cfc7c1!important;border-color:#cfc7c1!important;white-space:nowrap}
 #go[data-state=loading]::before{content:"";position:absolute;inset:-2px;width:auto;height:auto;border:0;border-radius:99px;background:#fc563c;transform:scaleX(var(--p,0))!important;transform-origin:0 50%;animation:none;transition:transform .35s ease-out}
 [dir=rtl] #go[data-state=loading]::before{transform-origin:100% 50%}
 @media(prefers-reduced-motion:reduce){#go,#go[data-state=loading]::before{transition:none}}

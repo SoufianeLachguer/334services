@@ -59,16 +59,17 @@ ul{list-style:none}
 @media (pointer:coarse),(max-width:40rem){.lang summary,.lang a{min-height:44px}.back,nav a,footer a,.brand,.top>a{display:inline-flex;align-items:center;min-height:44px}.pills button{min-height:44px}input[type=range]{height:44px}select{min-height:44px}.btn,.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(max-width:40rem){.back{display:none!important}}
 </style>
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<link rel="stylesheet" href="fx.css?v=d7d2ff33">
+<link rel="stylesheet" href="fx.css?v=9af4d06c">
 </head>
 <body>
 <div class="page">
   <header>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a class="back" href="./">Back to 334 Services</a><details class="lang"><summary aria-label="Language: English"><img src="flags/gb.svg" alt="" width="22" height="15"> EN</summary><ul><li><a href="fr/forecast.html" hreflang="fr" lang="fr"><img src="flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="forecast.html" hreflang="en" lang="en"><img src="flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="es/forecast.html" hreflang="es" lang="es"><img src="flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="ar/forecast.html" hreflang="ar" lang="ar"><img src="flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a href="./" style="margin-inline-end:auto"><img src="logo-h.svg" alt="334 Services" width="188" height="30" style="display:block"></a><a class="back" href="./">Back to 334 Services</a><details class="lang"><summary aria-label="Language: English"><img src="flags/gb.svg" alt="" width="22" height="15"> EN</summary><ul><li><a href="fr/forecast.html" hreflang="fr" lang="fr"><img src="flags/fr.svg" alt="" width="22" height="15"> Français</a></li><li><a href="forecast.html" hreflang="en" lang="en"><img src="flags/gb.svg" alt="" width="22" height="15"> English</a></li><li><a href="es/forecast.html" hreflang="es" lang="es"><img src="flags/es.svg" alt="" width="22" height="15"> Español</a></li><li><a href="ar/forecast.html" hreflang="ar" lang="ar"><img src="flags/sa.svg" alt="" width="22" height="15"> العربية</a></li></ul></details></div>
     <h1>Forecast, warn, simulate</h1>
-    <p>A fictional bakery chain wants to know how many orders to prepare over the next four weeks. This demo fits a real forecasting model in your browser on two years of <strong>simulated</strong> daily orders, then shows the three things I deliver to clients: a forecast with its error margin, an early warning on unusual days, and a what-if simulator. Nothing is sent over the internet.</p>
+    <p>A fictional bakery chain wants to know how many orders to prepare over the next four weeks. This demo fits a real forecasting model in your browser on two years of <strong>simulated</strong> daily orders, then shows the three things we deliver to clients: a forecast with its error margin, an early warning on unusual days, and a what-if simulator. Nothing is sent over the internet.</p>
   </header>
 
   <div class="box">
@@ -110,7 +111,7 @@ ul{list-style:none}
 
   <section class="box" id="try">
     <h2>Want this on your own data?</h2>
-    <p>I can run the same forecast, warnings and what-if on your real figures, in Excel, an ERP or a database. Start with a 2-day diagnostic, deducted from the pilot if you continue.</p>
+    <p>We can run the same forecast, warnings and what-if on your real figures, in Excel, an ERP or a database. A 2-day diagnostic is enough to start.</p>
     <p style="margin-top:1rem"><a class="btn" href="quote.html?s=diagnostic" data-goatcounter-click="demo-try-my-data">Test it on my data</a></p>
   </section>
 
@@ -123,7 +124,7 @@ ul{list-style:none}
     </ul>
   </section>
 
-  <p class="note">How it works: a linear regression on calendar effects (weekday, season), temperature, public holidays and promotions, trained on 22 months and tested on the last 8 weeks it never saw. The data is simulated, so these figures describe the demo, not a client result. On real projects I compare several models (gradient boosting, ARIMA, LSTM) and keep the one that is most accurate on your data. <a href="classic.html#contact">Talk about your data</a></p>
+  <p class="note">How it works: a linear regression on calendar effects (weekday, season), temperature, public holidays and promotions, trained on 22 months and tested on the last 8 weeks it never saw. The data is simulated, so these figures describe the demo, not a client result. On real projects we compare several models (gradient boosting, ARIMA, LSTM) and keep the one that is most accurate on your data. <a href="./#contact">Talk about your data</a></p>
 </div>
 
 <script>

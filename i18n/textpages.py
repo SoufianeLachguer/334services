@@ -6,37 +6,37 @@ BACK = {"fr": "Retour à 334 Services", "en": "Back to 334 Services", "es": "Vol
 PAGES = {
 "support.html": {
  "robots": "index,follow",
- "en": {"title": "Support", "desc": "How to reach 334 Services, what to expect, and what the Run plan covers.", "h1": "Support", "intro": "How to reach me, and what to expect.",
+ "en": {"title": "Support", "desc": "How to reach 334 Services, what to expect, and what follow-up covers.", "h1": "Support", "intro": "How to reach us, and what to expect.",
   "sections": [
-   ("How to reach me", [("ul", [f"Email: {MAIL}", f"A call: choose 15, 30 or 60 minutes at {CAL}", f'<a href="{LI}">LinkedIn company page</a>'])]),
+   ("How to reach us", [("ul", [f"Email: {MAIL}", f"A call: choose 15, 30 or 60 minutes at {CAL}", f'<a href="{LI}">LinkedIn company page</a>'])]),
    ("Quotes", ["Every quote request receives a detailed quote within 48 hours."]),
-   ("What the Run plan covers", ["Retraining, accuracy tracking, alert tuning and support as your data changes. From €90/month, no minimum term, cancel any month."]),
+   ("What follow-up covers", ["Retraining, accuracy tracking, alert tuning and support as your data changes. No minimum term, cancel any month."]),
    ("What is not covered", ["New features and new data sources are quoted separately before any work starts."]),
-   ("Time zone", ["Booking times are shown in your own time zone. My reference time zone is Europe/Paris."]),
+   ("Time zone", ["Booking times are shown in your own time zone. Our reference time zone is Europe/Paris."]),
   ]},
- "fr": {"title": "Support", "desc": "Comment joindre 334 Services, à quoi vous attendre et ce que couvre le suivi.", "h1": "Support", "intro": "Comment me joindre, et à quoi vous attendre.",
+ "fr": {"title": "Support", "desc": "Comment joindre 334 Services, à quoi vous attendre et ce que couvre le suivi.", "h1": "Support", "intro": "Comment nous joindre, et dans quels délais.",
   "sections": [
-   ("Comment me joindre", [("ul", [f"E-mail : {MAIL}", f"Un appel : choisissez 15, 30 ou 60 minutes sur {CAL}", f'<a href="{LI}">Page LinkedIn de l\'entreprise</a>'])]),
-   ("Devis", ["Chaque demande de devis reçoit un devis détaillé sous 48 heures."]),
-   ("Ce que couvre le suivi (Run)", ["Réentraînement, suivi de la précision, réglage des alertes et support à mesure que vos données évoluent. À partir de 90 €/mois, sans engagement, résiliable chaque mois."]),
+   ("Comment nous joindre", [("ul", [f"E-mail : {MAIL}", f"Un appel : choisissez 15, 30 ou 60 minutes sur {CAL}", f'<a href="{LI}">Page LinkedIn de l\'entreprise</a>'])]),
+   ("Devis", ["Vous recevez un devis détaillé sous 48 heures."]),
+   ("Ce que couvre le suivi", ["Réentraînement, suivi de la précision, réglage des alertes et support à mesure que vos données évoluent. Sans engagement, résiliable chaque mois."]),
    ("Ce qui n'est pas couvert", ["Les nouvelles fonctionnalités et les nouvelles sources de données font l'objet d'un devis séparé avant tout travail."]),
-   ("Fuseau horaire", ["Les créneaux de rendez-vous s'affichent dans votre fuseau horaire. Mon fuseau de référence est Europe/Paris."]),
+   ("Fuseau horaire", ["Les créneaux de rendez-vous s'affichent dans votre fuseau horaire. Notre fuseau de référence est Europe/Paris."]),
   ]},
- "es": {"title": "Soporte", "desc": "Cómo contactar con 334 Services, qué esperar y qué cubre el seguimiento.", "h1": "Soporte", "intro": "Cómo contactarme y qué esperar.",
+ "es": {"title": "Soporte", "desc": "Cómo contactar con 334 Services, qué esperar y qué cubre el seguimiento.", "h1": "Soporte", "intro": "Cómo contactarnos y en qué plazos.",
   "sections": [
-   ("Cómo contactarme", [("ul", [f"Correo: {MAIL}", f"Una llamada: elija 15, 30 o 60 minutos en {CAL}", f'<a href="{LI}">Página de LinkedIn de la empresa</a>'])]),
-   ("Presupuestos", ["Cada solicitud de presupuesto recibe un presupuesto detallado en 48 horas."]),
-   ("Qué cubre el seguimiento (Run)", ["Reentrenamiento, seguimiento de la precisión, ajuste de alertas y soporte a medida que cambian sus datos. Desde 90 €/mes, sin permanencia, cancelable cada mes."]),
+   ("Cómo contactarnos", [("ul", [f"Correo: {MAIL}", f"Una llamada: elija 15, 30 o 60 minutos en {CAL}", f'<a href="{LI}">Página de LinkedIn de la empresa</a>'])]),
+   ("Presupuestos", ["Recibe un presupuesto detallado en 48 horas."]),
+   ("Qué cubre el seguimiento", ["Reentrenamiento, seguimiento de la precisión, ajuste de alertas y soporte a medida que cambian sus datos. Sin permanencia, cancelable cualquier mes."]),
    ("Qué no está cubierto", ["Las nuevas funcionalidades y las nuevas fuentes de datos se presupuestan aparte antes de empezar cualquier trabajo."]),
-   ("Zona horaria", ["Los horarios de reserva se muestran en su zona horaria. Mi zona horaria de referencia es Europe/Paris."]),
+   ("Zona horaria", ["Los horarios de reserva se muestran en su zona horaria. Nuestra zona horaria de referencia es Europe/Paris."]),
   ]},
- "ar": {"title": "الدعم", "desc": "كيف تتواصل مع 334 Services، وماذا تتوقع، وما الذي تغطيه خدمة المتابعة.", "h1": "الدعم", "intro": "كيف تتواصل معي، وماذا تتوقع.",
+ "ar": {"title": "الدعم", "desc": "كيف تتواصل مع 334 Services، وماذا تتوقع، وما الذي تغطيه خدمة المتابعة.", "h1": "الدعم", "intro": "طرق التواصل معنا ومواعيد الرد.",
   "sections": [
-   ("كيف تتواصل معي", [("ul", [f"البريد الإلكتروني: {MAIL}", f"مكالمة: اختر 15 أو 30 أو 60 دقيقة عبر {CAL}", f'<a href="{LI}">صفحة الشركة على LinkedIn</a>'])]),
-   ("عروض الأسعار", ["يصلك عرض سعر مفصل خلال 48 ساعة من كل طلب."]),
-   ("ما الذي تغطيه المتابعة (Run)", ["إعادة التدريب، ومتابعة الدقة، وضبط التنبيهات، والدعم مع تطور بياناتك. ابتداءً من 90 € شهريًا، دون حد أدنى للمدة، ويمكن الإلغاء في أي شهر."]),
-   ("ما لا تشمله", ["تُسعَّر الميزات الجديدة ومصادر البيانات الجديدة بشكل منفصل قبل بدء أي عمل."]),
-   ("المنطقة الزمنية", ["تظهر مواعيد الحجز بحسب منطقتك الزمنية. منطقتي الزمنية المرجعية هي Europe/Paris."]),
+   ("كيف تتواصلون معنا", [("ul", [f"البريد الإلكتروني: {MAIL}", f"مكالمة: اختر 15 أو 30 أو 60 دقيقة عبر {CAL}", f'<a href="{LI}">صفحة الشركة على LinkedIn</a>'])]),
+   ("العروض", ["تتلقون عرضاً مفصلاً خلال 48 ساعة."]),
+   ("ما الذي تغطيه المتابعة", ["إعادة التدريب، ومتابعة الدقة، وضبط التنبيهات، والدعم مع تطور بياناتك. دون حد أدنى للمدة، ويمكن الإلغاء في أي شهر."]),
+   ("ما لا تشمله", ["يُقدَّم عرض منفصل للميزات ومصادر البيانات الجديدة قبل بدء أي عمل."]),
+   ("المنطقة الزمنية", ["تظهر مواعيد الحجز بحسب منطقتك الزمنية. منطقتنا الزمنية المرجعية هي Europe/Paris."]),
   ]},
 },
 "privacy.html": {
@@ -44,7 +44,7 @@ PAGES = {
  "en": {"title": "Privacy", "desc": "What data this site collects, why, and your rights.", "h1": "Privacy", "intro": "What this site does and does not collect.",
   "sections": [
    ("Who is responsible", [f"Soufiane Lachguer, for 334 Services. Contact: {MAIL}"]),
-   ("Forms", ["The quote and contact forms work inside your browser. Nothing is sent until you send the email yourself, and the email contains only what you typed. I use it to answer your request, and I delete it on request."]),
+   ("Forms", ["The quote and contact forms work inside your browser. Nothing is sent until you send the email yourself, and the email contains only what you typed. We use it to answer your request, and delete it if you ask."]),
    ("Audience measurement", ["The site uses GoatCounter, which sets no cookies and stores no personal identifier. It counts visits, pages, referring sites, countries, and clicks on the main buttons."]),
    ("Booking a call", ["Calls are booked on Cal.com, which collects the name and email you enter there, under its own privacy policy."]),
    ("Fonts", ["The fonts are hosted on this site, so loading a page does not contact Google."]),
@@ -54,7 +54,7 @@ PAGES = {
  "fr": {"title": "Confidentialité", "desc": "Les données que ce site collecte, pourquoi, et vos droits.", "h1": "Confidentialité", "intro": "Ce que ce site collecte, et ce qu'il ne collecte pas.",
   "sections": [
    ("Responsable", [f"Soufiane Lachguer, pour 334 Services. Contact : {MAIL}"]),
-   ("Formulaires", ["Les formulaires de devis et de contact fonctionnent dans votre navigateur. Rien n'est envoyé tant que vous n'envoyez pas vous-même l'e-mail, et il ne contient que ce que vous avez saisi. Je l'utilise pour répondre à votre demande et je le supprime sur demande."]),
+   ("Formulaires", ["Les formulaires de devis et de contact fonctionnent dans votre navigateur. Rien n'est envoyé tant que vous n'envoyez pas vous-même l'e-mail, et il ne contient que ce que vous avez saisi. Il sert à répondre à votre demande et nous le supprimons si vous le souhaitez."]),
    ("Mesure d'audience", ["Le site utilise GoatCounter, qui ne dépose aucun cookie et ne stocke aucun identifiant personnel. L'outil compte les visites, les pages, les sites d'origine, les pays et les clics sur les boutons principaux."]),
    ("Prise de rendez-vous", ["Les appels se réservent sur Cal.com, qui collecte le nom et l'e-mail que vous y saisissez, selon sa propre politique de confidentialité."]),
    ("Polices", ["Les polices sont hébergées sur ce site : l'ouverture d'une page ne contacte pas Google."]),
@@ -64,7 +64,7 @@ PAGES = {
  "es": {"title": "Privacidad", "desc": "Qué datos recoge este sitio, para qué y cuáles son sus derechos.", "h1": "Privacidad", "intro": "Lo que este sitio recoge y lo que no.",
   "sections": [
    ("Responsable", [f"Soufiane Lachguer, para 334 Services. Contacto: {MAIL}"]),
-   ("Formularios", ["Los formularios de presupuesto y de contacto funcionan dentro de su navegador. No se envía nada hasta que usted mismo envía el correo, y este solo contiene lo que usted ha escrito. Lo uso para responder a su solicitud y lo elimino si me lo pide."]),
+   ("Formularios", ["Los formularios de presupuesto y de contacto funcionan dentro de su navegador. No se envía nada hasta que usted mismo envía el correo, y este solo contiene lo que usted ha escrito. Lo usamos para responder a su solicitud y lo eliminamos si nos lo pide."]),
    ("Medición de audiencia", ["El sitio usa GoatCounter, que no instala cookies ni guarda ningún identificador personal. Cuenta visitas, páginas, sitios de origen, países y clics en los botones principales."]),
    ("Reserva de llamadas", ["Las llamadas se reservan en Cal.com, que recoge el nombre y el correo que usted introduce allí, según su propia política de privacidad."]),
    ("Tipografías", ["Las tipografías están alojadas en este sitio: abrir una página no contacta con Google."]),
@@ -73,8 +73,8 @@ PAGES = {
   ]},
  "ar": {"title": "الخصوصية", "desc": "ما البيانات التي يجمعها هذا الموقع، ولماذا، وما حقوقك.", "h1": "الخصوصية", "intro": "ما يجمعه هذا الموقع وما لا يجمعه.",
   "sections": [
-   ("الجهة المسؤولة", [f"سفيان لشكر، لصالح 334 Services. للتواصل: {MAIL}"]),
-   ("النماذج", ["تعمل نماذج طلب السعر والتواصل داخل متصفحك. لا يُرسَل أي شيء قبل أن ترسل الرسالة بنفسك، ولا تحتوي إلا على ما كتبته. أستخدمها للرد على طلبك، وأحذفها إذا طلبت ذلك."]),
+   ("الجهة المسؤولة", [f"Soufiane Lachguer، لصالح 334 Services. للتواصل: {MAIL}"]),
+   ("النماذج", ["تعمل نماذج طلب العرض والتواصل داخل متصفحك. لا يُرسَل أي شيء قبل أن ترسل الرسالة بنفسك، ولا تحتوي إلا على ما كتبته. نستخدمها للرد على طلبكم، ونحذفها إذا طلبتم ذلك."]),
    ("قياس الزيارات", ["يستخدم الموقع أداة GoatCounter التي لا تضع ملفات تعريف الارتباط ولا تحفظ أي معرّف شخصي. وهي تحصي الزيارات والصفحات والمواقع المُحيلة والدول والنقرات على الأزرار الرئيسية."]),
    ("حجز المكالمات", ["تُحجز المكالمات عبر Cal.com الذي يجمع الاسم والبريد الإلكتروني اللذين تدخلهما هناك وفق سياسة الخصوصية الخاصة به."]),
    ("الخطوط", ["الخطوط مستضافة على هذا الموقع، لذلك لا يتصل متصفحك بـ Google عند فتح الصفحة."]),
@@ -128,20 +128,18 @@ SKIP = {"fr": "Aller au contenu", "en": "Skip to content", "es": "Saltar al cont
 def footer_nav(lang, current):
     links = "".join(f'<a href="{p}">{textpages2.NAV[p][lang]}</a>' for p in textpages2.NAV if p != current)
     return f'<nav class="legal" aria-label="Legal">{links}</nav>'
-CSS += "\n.legal{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}.legal a{font-weight:500}\n.skip{position:absolute;top:-4rem;left:.5rem;background:#fc563c;color:#172a39;padding:.6rem 1rem;z-index:9}.skip:focus{top:.5rem}\n@media(prefers-color-scheme:dark){:root{--paper:#172a39;--navy:#e9e4e0;--soft:#233b4f;--mute:#bfc4c6;--line:rgba(233,228,224,.25)}.lang ul{background:#233b4f}}\n@media print{.top,.legal{display:none}body{background:#fff;color:#000}}"
+CSS += "\n.legal{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}.legal a{font-weight:500}\n.skip{position:absolute;top:-4rem;left:.5rem;background:#fc563c;color:#172a39;padding:.6rem 1rem;z-index:9}.skip:focus{top:.5rem}\n@media print{.top,.legal{display:none}body{background:#fff;color:#000}}"
 
 CSS += """
 body{padding:0}
-.hd{background:var(--navy);color:var(--paper);padding:1.2rem 1.5rem 3.2rem}
+.hd{padding:1.2rem 1.5rem 2rem}
 .in{max-width:46rem;margin:auto}
 .hd .top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--paper);font:700 1.1rem "Bricolage Grotesque",system-ui,sans-serif;direction:ltr;margin-inline-end:auto}
-.brand svg{width:2rem;height:2rem}
-.hd a{color:var(--paper)}.hd .back{font-weight:500;opacity:.85;font-size:.95rem}
-.hd h1{color:var(--paper);margin-top:2.6rem}
-.hd .intro{color:#cfd3d4;max-width:36rem}
-.hd .lang summary{background:transparent;color:var(--paper);border-color:rgba(233,228,224,.4)}
-.hd .lang ul{background:var(--paper)}.hd .lang li a{color:var(--navy)}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:700 1.1rem "Bricolage Grotesque",system-ui,sans-serif;direction:ltr;margin-inline-end:auto}
+.brand img{display:block}
+.hd .back{font-weight:500;opacity:.85;font-size:.95rem}
+.hd h1{margin-top:2.6rem}
+.hd .intro{max-width:36rem}
 .page{padding:1rem 1.5rem 3rem}
 .page>*{max-width:46rem;margin-inline:auto}
 .page h2{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2rem}

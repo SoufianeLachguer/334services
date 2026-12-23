@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Request a quote | 334 Services</title>
-<meta name="description" content="Tell us about your project and receive a quote request summary as a PDF. Free detailed quote within 48 hours.">
+<meta name="description" content="Tell us about your project and receive a detailed quote within 48 hours.">
 <!--SEO-->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="334 Services">
 <meta property="og:title" content="Request a quote | 334 Services">
-<meta property="og:description" content="Tell us about your project and receive a quote request summary as a PDF. Free detailed quote within 48 hours.">
+<meta property="og:description" content="Tell us about your project and receive a detailed quote within 48 hours.">
 <meta property="og:image" content="https://soufianelachguer.github.io/334services/og.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="logo.svg">
@@ -61,7 +61,7 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 .qdoc{padding:44px 52px 40px;min-height:1120px;position:relative}
 .qdoc header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #fc563c;padding-bottom:16px}
 .qdoc .brand{display:flex;gap:12px;align-items:center}
-.qdoc .brand img{width:46px;height:46px}
+.qdoc .brand img{display:block;width:213px;height:34px;margin-bottom:8px}
 .qdoc .brand b{display:block;font:800 22px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
 .qdoc .brand span{color:#4c585d;font-size:11.5px}
 .qdoc .meta{text-align:end;font-size:11.5px;color:#4c585d}
@@ -72,8 +72,6 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 .qdoc table{width:100%;border-collapse:collapse}
 .qdoc td{padding:6px 8px;border-bottom:1px solid #eee7e2;vertical-align:top}
 .qdoc td:first-child{width:36%;color:#4c585d;font-weight:600}
-.qdoc .price{display:flex;justify-content:space-between;align-items:center;background:#172a39;color:#fff;border-radius:8px;padding:14px 16px;margin-top:12px}
-.qdoc .price b{font:800 16px "Bricolage Grotesque",sans-serif;text-align:end}
 .qdoc .txt{white-space:pre-wrap}
 .qdoc .note{font-size:11px;color:#4c585d;margin-top:10px;max-width:470px}
 .qdoc .stamp{position:absolute;inset-inline-end:64px;bottom:58px;width:150px;height:150px;border:4px double #fc563c;border-radius:50%;color:#fc563c;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);opacity:.88;font-family:"Bricolage Grotesque",sans-serif}
@@ -93,14 +91,15 @@ input[type=checkbox]{width:auto;margin:0 .5rem 0 0;vertical-align:middle}
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 footer a{display:inline-block;padding:.7rem .3rem}
+@media(max-width:40rem){.back{display:none!important}}
 </style>
 <script data-goatcounter="https://334services.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="page">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a class="back" href="index.html">Back to 334 Services</a><!--LANGMENU--></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem"><a href="index.html" style="margin-inline-end:auto"><img src="logo-h.svg" alt="334 Services" width="188" height="30" style="display:block"></a><a class="back" href="index.html">Back to 334 Services</a><!--LANGMENU--></div>
   <h1>Request a quote</h1>
-  <p class="intro">60 seconds, 4 fields. I reply with a detailed quote within 48 hours.</p>
+  <p class="intro">60 seconds, 4 fields. We reply with a detailed quote within 48 hours.</p>
 
   <form id="q" novalidate>
     <fieldset>
@@ -165,19 +164,18 @@ footer a{display:inline-block;padding:.7rem .3rem}
       </div>
       </fieldset>
       <fieldset>
-        <legend>Goal, timing and budget</legend>
+        <legend>Goal and timing</legend>
         <div class="grid">
           <div class="full"><label for="goal">What result would make the project a success?</label><input id="goal"></div>
         <div><label for="start">Desired start</label><select id="start"><option value="">Choose</option><option>As soon as possible</option><option>Within a month</option><option>In 1 to 3 months</option><option>Later</option></select></div>
         <div><label for="mode">Way of working</label><select id="mode"><option value="">Choose</option><option>Remote</option><option>Hybrid</option><option>On site</option></select></div>
-        <div class="full"><label for="budget">Budget range (excl. VAT)</label><select id="budget"><option value="">Not defined yet</option><option>Less than €3,000</option><option>€3,000 to €8,000</option><option>€8,000 to €20,000</option><option>More than €20,000</option></select></div>
         </div>
       </fieldset>
     </details>
 
     <div class="consent">
       <label><input type="checkbox" id="nda">I would like an NDA before sharing data</label>
-      <p class="hint">I use what you write only to answer this request. <a href="privacy.html">Privacy</a></p>
+      <p class="hint">We use what you write only to answer this request. <a href="privacy.html">Privacy</a></p>
     </div>
 
     <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none">
@@ -187,7 +185,7 @@ footer a{display:inline-block;padding:.7rem .3rem}
 
   <div class="done" id="done" role="status">
     <h2 class="disp" id="done-h">Your request is ready</h2>
-    <p id="done-p">Your PDF summary has been downloaded. Last step: send me your request. The email is already written with all your answers, so you only need to press send.</p>
+    <p id="done-p">Your PDF summary has been downloaded. Last step: send us your request. The email is already written with all your answers, so you only need to press send.</p>
     <div class="actions"><a class="btn" id="send" href="#" data-goatcounter-click="quote-email-sent">Send my request by email</a><button class="btn ghost" type="button" id="copy" data-goatcounter-click="quote-copied">Copy my request</button><button class="btn ghost" type="button" id="again">Download the PDF again</button></div>
     <p class="hint">No email app opens? Copy your request and paste it into an email to <a href="mailto:334service@gmail.com">334service@gmail.com</a>. Attaching the PDF is optional.</p>
   </div>
@@ -198,30 +196,22 @@ footer a{display:inline-block;padding:.7rem .3rem}
     <span data-t="slow">One second, please, then send again.</span>
     <span data-t="send_btn">Send my request</span>
     <span data-t="sent_h">Request sent</span>
-    <span data-t="sent_p">Thank you. I read it myself and reply within 48 hours. Your reference:</span>
+    <span data-t="sent_p">Thank you. We reply within 48 hours. Your reference:</span>
     <span data-t="required">Please fill in the fields marked with a star.</span>
     <span data-t="email">Please enter a valid email address.</span>
     <span data-t="file">334-Services-quote-request</span>
     <span data-t="subject">Quote request</span>
     <span data-t="mailbody">Hello, here is my quote request.</span>
     <span data-t="copied">Copied. Paste it into an email to 334service@gmail.com.</span>
-    <span data-t="vat">excl. VAT</span>
     <span data-t="none">Not specified</span>
     <span data-t="yes">Yes</span>
     <span data-t="no">No</span>
-    <span data-p="fde">from €400/day</span>
-    <span data-p="quickwin">from €890</span>
-    <span data-p="pilot">Pilot from €2,900</span>
-    <span data-p="diagnostic">€490, deducted from the pilot</span>
-    <span data-p="run">from €90/month</span>
-    <span data-p="mission">from €400/day</span>
-    <span data-p="quote">On quote, after the diagnostic</span>
   </div>
 </div>
 
 <div id="doc" aria-hidden="true"><div class="qdoc">
   <header>
-    <div class="brand"><img src="logo.svg" alt=""><div><b dir="ltr">334 Services</b><span>Data &amp; AI Engineering | Forward Deployed Engineer</span><br><span>334service@gmail.com · soufianelachguer.github.io/334services</span></div></div>
+    <div class="brand"><div><img src="logo-h.svg" alt="334 Services" width="213" height="34"><span>Data &amp; AI Engineering | Forward Deployed Engineer</span><br><span>334service@gmail.com · soufianelachguer.github.io/334services</span></div></div>
     <div class="meta"><strong>Quote request</strong>Reference: <span id="d-ref"></span><br>Date: <span id="d-date"></span></div>
   </header>
 
@@ -243,10 +233,8 @@ footer a{display:inline-block;padding:.7rem .3rem}
       <tr><td>Format</td><td id="d-format"></td></tr>
       <tr><td>Start</td><td id="d-start"></td></tr>
       <tr><td>Way of working</td><td id="d-mode"></td></tr>
-      <tr><td>Budget</td><td id="d-budget"></td></tr>
       <tr><td>NDA</td><td id="d-nda"></td></tr>
-    </table></div>
-    <div class="price"><span>Indicative price</span><b id="d-price"></b></div></div>
+    </table></div></div>
   </div>
 
   <h2>The need</h2>
@@ -264,8 +252,8 @@ footer a{display:inline-block;padding:.7rem .3rem}
   </table></div>
 
   <h2>Next steps</h2>
-  <p>1. You send this request to 334service@gmail.com. 2. I reply within 48 hours with questions or a 15-minute call. 3. You receive a detailed, fixed-scope quote.</p>
-  <p class="note">This document summarises a quote request. The indicative price is a starting point and does not constitute a binding offer: the final price is set in the detailed quote.</p>
+  <p>1. You send this request to 334service@gmail.com. 2. We reply within 48 hours with questions or a 15-minute call. 3. You receive a detailed, fixed-scope quote.</p>
+  <p class="note">This document summarises a quote request. It is not a binding offer.</p>
 
   <div class="stamp" dir="ltr"><span>334 Services</span><b>334</b><span>Data &amp; AI</span><small id="d-stamp"></small></div>
   <footer><span dir="ltr">334 Services · Soufiane Lachguer</span><span>Paris, France · 334service@gmail.com</span> · <a href="legal.html">Legal notice</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a></footer>
@@ -275,7 +263,6 @@ footer a{display:inline-block;padding:.7rem .3rem}
 <script>
 const $ = id => document.getElementById(id);
 const t = k => document.querySelector(`#tx [data-t="${k}"]`).textContent.trim();
-const price = k => { const v = document.querySelector(`#tx [data-p="${k}"]`).textContent.trim(); return v.includes("€") ? v + " " + t("vat") : v; };
 const MAIL = "334service@gmail.com";
 const ENDPOINT = "__FORM_ENDPOINT__";
 const form = $("q");
@@ -317,14 +304,6 @@ window.syncChips();
 const txt = id => { const el = $(id); return el.tagName === "SELECT" ? (el.value === "" && el.selectedIndex <= 0 ? "" : el.options[el.selectedIndex].text) : el.value.trim(); };
 const show = (id, v) => $("d-" + id).textContent = v || t("none");
 
-function indicative() {
-  const f = $("format").value, s = $("service").value;
-  if (f) return price(f === "pilot" ? "pilot" : f);
-  if (s === "fde") return price("fde");
-  if (["software", "automation", "site", "seo"].includes(s)) return price("quickwin");
-  if (["forecast", "responder"].includes(s)) return price("pilot");
-  return price("quote");
-}
 
 let pdfOpts, summary = "";
 const GO = $("go"), GO_TXT = GO.textContent;
@@ -348,13 +327,12 @@ form.addEventListener("submit", async e => {
   const ref = "Q-" + now.toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
   const date = now.toLocaleDateString(document.documentElement.lang, {day: "numeric", month: "long", year: "numeric"});
   $("d-ref").textContent = ref; $("d-date").textContent = date; $("d-stamp").textContent = now.toLocaleDateString("en-GB");
-  ["company", "name", "role", "email", "phone", "sector", "size", "service", "format", "start", "mode", "budget", "problem", "goal", "history", "users", "tools"].forEach(k => show(k, txt(k)));
+  ["company", "name", "role", "email", "phone", "sector", "size", "service", "format", "start", "mode", "problem", "goal", "history", "users", "tools"].forEach(k => show(k, txt(k)));
   show("loc", [txt("city"), txt("country")].filter(Boolean).join(", "));
   show("tz", TZ ? TZ + (TZOFF ? " (" + TZOFF + ")" : "") : "");
   show("rl", txt("rlang"));
   show("nda", $("nda").checked ? t("yes") : t("no"));
   show("sources", [...$("sources").querySelectorAll(":checked")].map(c => c.parentNode.textContent.trim()).join(", "));
-  $("d-price").textContent = indicative();
 
   const slug = txt("company").normalize("NFD").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const file = [t("file"), slug, ref].filter(Boolean).join("-") + ".pdf";
@@ -371,7 +349,6 @@ form.addEventListener("submit", async e => {
     const box = h.nextElementSibling; if (!box || !box.querySelector("tr")) return;
     lines.push("", "== " + h.textContent.trim() + " ==");
     box.querySelectorAll("tr").forEach(r => { const v = r.cells[1].textContent.trim(); if (v !== t("none")) lines.push(r.cells[0].textContent.trim() + ": " + v); });
-    if (box.nextElementSibling && box.nextElementSibling.classList.contains("price")) { const pr = box.nextElementSibling; lines.push(pr.firstElementChild.textContent.trim() + ": " + pr.lastElementChild.textContent.trim()); }
   });
   summary = [t("mailbody"), "", ref].concat(lines).join("\n");
   const body = summary.length > 1800 ? summary.slice(0, 1800) + "\n[...]" : summary;

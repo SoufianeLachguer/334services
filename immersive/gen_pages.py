@@ -30,8 +30,8 @@ for i, (sid, x) in enumerate(svcs):
 
 projs = re.findall(r'<article class="case proj"><figure class="pv".*?<img src="([^"]*)"[^>]*alt="([^"]*)".*?<div class="ptxt">(.*?)</div></article>', src, re.S)
 assert len(projs) == 8
-plans = re.findall(r'<article class="case"><h3>(.*?)</h3><p class="price">(.*?)</p><p>(.*?)</p><p class="inc">(.*?)</p></article>', src, re.S)
-assert len(plans) == 5
+
+
 
 CAL = "https://cal.com/services-334-6i5db9/quick-call"
 ARW = lambda d: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="%s" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' % d
@@ -39,7 +39,7 @@ LEFT, RIGHT = ARW("M15 5l-7 7 7 7"), ARW("M9 5l7 7-7 7")
 
 def nav(home):
     p = "" if home else "./"
-    items = [("svc", "Services"), ("work", "Projects"), ("pricing", "Pricing"), ("contact", "Contact"), ("about", "About")]
+    items = [("svc", "Services"), ("work", "Projects"), ("contact", "Contact"), ("about", "About")]
     return '<nav class="nv" aria-label="Sections"><a class="nv-h" href="%s" data-s="hero" aria-label="Home page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2L12 4l8.500 7.200V20a.8.8 0 0 1-.8.8h-5.200v-6h-5v6H4.300a.8.8 0 0 1-.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>' % ("#hero" if home else "./") + "".join('<a href="%s#%s" data-s="%s"%s>%s</a>' % (p, k, k, ' aria-current="true"' if (not home and k == "svc" and PAGE_SVC) else "", t) for k, t in items) + "</nav>"
 
 PAGE_SVC = False
@@ -51,8 +51,9 @@ def head(title, desc, extra="", og=True):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#172a39">
-<link rel="icon" href="logo.svg">
+<meta name="theme-color" content="#e9e4e0">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/imm.css">
@@ -65,10 +66,10 @@ def head(title, desc, extra="", og=True):
 '''
 
 def header(home):
-    return '<header class="hd"><a class="brand" href="./"><img src="logo.svg" alt="" width="28" height="28"> 334 Services</a>' + nav(home) + "<!--LANGMENU--></header>\n"
+    return '<header class="hd"><a class="brand" href="./"><img src="logo-h.svg" alt="334 Services" width="163" height="26"></a>' + nav(home) + "<!--LANGMENU--></header>\n"
 
 PROG = '<div id="prog" aria-hidden="true"><span class="pbar"><i></i></span><b>0%</b></div>\n'
-FOOT = '<p class="foot">334 Services, by Soufiane Lachguer · Paris, France · <a href="support.html">Support</a> · <a href="legal.html">Legal notice</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <a href="classic.html">Classic version</a></p>'
+FOOT = '<p class="foot">334 Services, by Soufiane Lachguer · Paris, France · <a href="support.html">Support</a> · <a href="legal.html">Legal notice</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a></p>'
 GCS = g(r'<script data-goatcounter[^>]*></script>')
 PROFILE_ALT = "Soufiane Lachguer"
 
@@ -85,8 +86,8 @@ def voice(h):
 # ------------------------------------------------------------------ HOME
 # opening screen: once per visit, CSS only (it always ends, even if app.js fails)
 LDJS = '<script>try{if(sessionStorage.getItem("334ld"))document.documentElement.className+=" nl";sessionStorage.setItem("334ld","1")}catch(e){}</script>'
-CH = lambda d: '<svg viewBox="0 0 34 56" aria-hidden="true"><path d="%s" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>' % d
-LOADER = '<div id="ld" aria-hidden="true"><div class="ld-l" dir="ltr"><span class="ld-a">' + CH("M28 6L6 28l22 22") + '</span><span class="ld-n"><b>334</b><b>334</b></span><span class="ld-b">' + CH("M6 6l22 22L6 50") + '</span></div></div>\n'
+LG = re.findall(r' d="([^"]+)"', open(R + "logo-h.svg", encoding="utf-8").read())
+LOADER = f'<div id="ld" aria-hidden="true"><svg viewBox="0 0 592.41 160"><path class="ld-d" d="{LG[0]}"/><path class="ld-b" d="{LG[1]}"/></svg></div>\n'
 # exploded view: what an AI assistant is made of, top layer first
 I = lambda d: '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">%s</g></svg>' % d
 LAY = [("Conversation", "Your team or your clients ask in plain words", I('<path d="M8 10h32v22H22l-8 7v-7H8z"/><path d="M16 18h16M16 24h10"/>')),
@@ -97,7 +98,7 @@ LAY = [("Conversation", "Your team or your clients ask in plain words", I('<path
        ("Monitoring", "Answers, errors and costs you can check", I('<path d="M6 40h36M12 40V26M21 40V14M30 40V22M39 40V8"/>'))]
 XR = "".join(f'<li style="--i:{i}"><b>{a}</b><span>{b}</span></li>' for i, (a, b, c) in enumerate(LAY))
 XL = "".join(f'<span class="xl{" hot" if i == 2 else ""}" style="--i:{i}">{c}</span>' for i, (a, b, c) in enumerate(LAY))
-XRAY = f'''<section id="inside" class="cream"><div class="blk xr-g">
+XRAY = f'''<section id="inside" class="dk"><div class="blk xr-g">
   <div class="xr-t"><h2>What is inside an AI assistant</h2>
     <p class="ab-p">Six parts, built and tested one by one. Scroll to take it apart and put it back together.</p>
     <p class="h-cta"><a class="pill solid" href="service-responder.html">See AI assistants</a></p></div>
@@ -121,19 +122,12 @@ def LOGO(name, fill, defs=""):
     d = re.search(r' d="([^"]+)"', open(R + "immersive/logos/%s.svg" % name, encoding="utf-8").read()).group(1)
     return f'<svg viewBox="0 0 24 24" aria-hidden="true">{defs}<path fill="{fill}" d="{d}"/></svg>'
 CK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-# estimated starting prices, asked for by Soufix on 2026-12-22 (to be adjusted by him)
-PLANS = [("Standard", "Automate one repetitive task", "€890", "then €90/month for follow-up", ["Automated reporting, or a chatbot on your website", "Connected to 2 of your tools", "Live in about 2 weeks", "Training and documentation for your team"], "service-automation.html"),
-         ("Plus", "Put AI to work across a department", "€2,900", "then €190/month for follow-up", ["Everything in Standard", "AI assistant on your documents, or lead and appointment responder", "Forecasts and alerts on your data", "Connected to 5 of your tools", "A person approves the sensitive steps"], "service-responder.html"),
-         ("Ultra", "Audit, design and build the whole system", "€7,900", "then €390/month for follow-up", ["Everything in Plus", "Full audit of your processes and data", "Futuristic animated website with its chatbot", "Custom business application", "Visibility on Google and in AI answers"], "service-software.html")]
 ABUL = re.findall(r"<ul>(.*?)</ul>", re.search(r'<section id="about" class="wrap">.*?<div class="about">(.*?)</div>\s*</section>', src, re.S).group(1), re.S)[0]
-PL = [f'<article class="pl{" hot" if i == 1 else ""}" data-tilt><h3>{n}</h3><p class="pl-d">{d}</p><p class="pl-p"><small>from</small><b>{p}</b><span>{m}</span></p><ul>{"".join("<li>" + CK + "<span>" + x + "</span></li>" for x in li)}</ul><p class="pl-go"><a class="pill" href="{u}">See what is included</a></p></article>' for i, (n, d, p, m, li, u) in enumerate(PLANS)]
 XRAY2 = re.sub(r'\s*<p class="h-cta">.*?</p>', '', XRAY, flags=re.S)  # shown on the AI assistant page
 # hero: full-screen pictures (rendered for 334 in Blender, screens show the site's own demos)
 SHOTS = [("a", "Prediction and data", "service-predict.html"), ("d", "Specialised AI responder", "service-responder.html"), ("b", "AI automation and reporting", "service-automation.html"), ("c", "SEO and AI answers", "service-seo.html")]
 CAPS = "".join(f'<a class="hc{" on" if i == 0 else ""}" data-i="{i}" href="{u}">{t}</a>' for i, (k, t, u) in enumerate(SHOTS))
 CHV = lambda d: '<svg viewBox="0 0 40 70" aria-hidden="true"><path d="%s" fill="none" stroke="currentColor" stroke-width="13" stroke-linejoin="miter"/></svg>' % d
-# the animation has four chapters, in the order of the film (immersive/blender/anim.py)
-LINE = "".join(f'<button type="button" class="hl" data-i="{i}"><b>{a}</b><span>{b}</span><i></i></button>' for i, (a, b) in enumerate([("E-mails", "answered for you"), ("Excel files", "turned into live reports"), ("Invoices", "entered and checked"), ("Requests", "become appointments")]))
 # advisor: the four steps, one picture each
 STEPS = [("b", "First exchange", "Your advisor listens, asks questions and frames the need."), ("c", "Design and build", "The right speciality builds it, tested on your real cases."), ("d", "Deployment", "Installed in your tools, with your team trained."), ("a", "Follow-up", "Results tracked and adjusted as your work changes.")]
 ACC = "".join(f'<li class="ac{" on" if i == 0 else ""}"><button type="button" aria-expanded="{"true" if i == 0 else "false"}"><img src="img/step-{k}.webp" alt="" width="760" height="860" loading="lazy"><span class="ac-n">{i+1}</span><span class="ac-t"><b>{t}</b><span>{x}</span></span></button></li>' for i, (k, t, x) in enumerate(STEPS))
@@ -168,6 +162,8 @@ QZ = f'''<form class="qz" novalidate data-to="334service@gmail.com">
       <fieldset class="qz-s on"><legend>Your company</legend>
         <label class="qz-f"><span>Company name</span><input type="text" name="company" autocomplete="organization" maxlength="120"></label>
         <p class="qz-e" data-e="company" hidden>Enter the name of your company.</p>
+        <label class="qz-f"><span>Work e-mail</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="160"></label>
+        <p class="qz-e" data-e="email" hidden>Enter a valid e-mail address, for example name@company.com.</p>
         <div class="qz-f cb"><label for="qz-sec">Business sector</label><input id="qz-sec" type="text" name="sector" role="combobox" aria-expanded="false" aria-controls="qz-lb" aria-autocomplete="list" autocomplete="off" placeholder="Search for a sector" maxlength="80">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <ul id="qz-lb" role="listbox" aria-label="Business sector" hidden>{"".join(f'<li role="option" id="qz-o{i}" aria-selected="false">{x}</li>' for i, x in enumerate(SECT))}</ul><p class="qz-n" hidden>No match. We will keep the sector you typed.</p></div>
@@ -184,13 +180,14 @@ QZ = f'''<form class="qz" novalidate data-to="334service@gmail.com">
     </form>'''
 HEAD_SEO = "\n".join(filter(None, [g(r'<meta property="og:type"[^>]*>'), g(r'<meta property="og:site_name"[^>]*>'), g(r'<meta property="og:title"[^>]*>'), g(r'<meta property="og:description"[^>]*>'), g(r'<meta property="og:image"[^>]*>'), g(r'<meta name="twitter:card"[^>]*>'), g(r'<!--redir-->.*?<!--/redir-->'), g(r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@type":"ProfessionalService".*?</script>'), GCS]))
 home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta name="description" content="([^"]*)"', src).group(1), HEAD_SEO + LDJS) + LOADER + header(True) + PROG + '<canvas id="gl" aria-hidden="true"></canvas>\n<main id="main">\n' + f'''<section class="hy" id="hero">
-  <video class="hy-v" muted loop playsinline autoplay preload="auto" poster="img/line.webp" width="1440" height="810" aria-label="Animation: e-mails, spreadsheets, invoices and requests enter the 334 machine and come out as finished work"><source src="img/line.mp4" type="video/mp4"></video>
+  <picture class="hy-bg"><source media="(max-aspect-ratio:4/5)" srcset="img/hero-334-m.webp"><img src="img/hero-334.webp" alt="334 in 3D between two chevrons, crossed by the signals of a neural network" width="1600" height="900" fetchpriority="high"></picture>
+  <canvas class="hy-gl" aria-hidden="true"></canvas>
   <div class="hy-top">
     <h1><span class="ln"><span>Your repetitive work</span></span><span class="ln"><span>ends here.</span></span></h1>
     <div class="hy-r"><p>334 Services is an AI agency. Seven specialities, one advisor from the first exchange to follow-up.</p>
-      <p class="h-cta"><a class="pill solid" href="#svc">See the services</a> <a class="pill" href="#pricing">See the pricing</a></p></div>
+      <p class="h-cta"><a class="pill solid" href="#svc">See the services</a> <a class="pill" href="#contact">Contact us</a></p></div>
   </div>
-  <div class="hy-s"><div class="hy-l">{LINE}</div><button type="button" class="hy-pp" aria-label="Pause the animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M6 4h3v12H6zM11 4h3v12h-3z" fill="currentColor"/><path class="pg" d="M6 3.500l10 6.500-10 6.500z" fill="currentColor"/></svg></button></div>
+  <div class="hy-s"><button type="button" class="hy-pp" aria-label="Pause the animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M6 4h3v12H6zM11 4h3v12h-3z" fill="currentColor"/><path class="pg" d="M6 3.500l10 6.500-10 6.500z" fill="currentColor"/></svg></button></div>
 </section>
 <section id="svc">
   <div class="sv-stick">
@@ -207,13 +204,6 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
   <div class="cyl-cap" aria-live="polite">{"".join(CP)}</div>
   {"".join(PD)}
 </section>
-<section id="pricing" class="cream"><div class="blk">
-  <h2>Automate your company</h2>
-  <p class="pl-s">Three levels, depending on how far you want to go.</p>
-  <div class="pl-g">{"".join(PL)}</div>
-  <p class="pr-vat">Estimated starting prices, excl. VAT. The final price is fixed before we start. Follow-up is optional, with no minimum term.</p>
-  <p class="pr-vat">France: add 20% VAT. Other countries: VAT shown in the quote.</p>
-</div></section>
 <section id="contact" class="blk">
   <div class="ct">
     <div class="ct-l"><h2>Contact us</h2>
@@ -222,11 +212,11 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
     {QZ}
   </div>
 </section>
-<section id="about" class="cream"><div class="blk ab3">
+<section id="about" class="dk"><div class="blk ab3">
   <h2>About</h2>
   <p class="ab-p">334 Services is an AI startup of fewer than 20 people. Seven specialities, with projects already delivered in rail transport, forecasting and AI automation.</p>
   <div class="ab3-c"><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195" loading="lazy">
-    <p><b>Soufiane LACHGUER</b><span class="ab2-r">CEO of 334 Services</span><span>Data and AI engineer, forward deployed engineer</span></p><a class="pill" href="about.html">Full profile</a></div>
+    <p><b>Soufiane LACHGUER</b><span class="ab2-r">Founder and CEO of 334 Services</span><span>Data and AI engineer, forward deployed engineer</span></p><a class="pill" href="about.html">Full profile</a></div>
   {FOOT}
 </div></section>
 </main>
@@ -247,7 +237,7 @@ about = head("Soufiane Lachguer, your contact", "Data and AI engineer and forwar
     <figure class="ab-ph" data-pp><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195"></figure>
     <div class="ab-tx">
       <h1>Soufiane Lachguer</h1>
-      <p class="ab-name">CEO of 334 Services. Data and AI engineer, forward deployed engineer</p>
+      <p class="ab-name">Founder and CEO of 334 Services. Data and AI engineer, forward deployed engineer</p>
       <p class="ab-p">From the first exchange to deployment and follow-up, the same advisor is in charge of your project.</p>
       <ul class="ab-ul">{uls[0]}</ul>
       <h2 class="h3like">Tools and languages</h2>
@@ -281,10 +271,9 @@ for d in SV:
   <p class="sv-n">{d["name"]}</p>
   <h1>{d["h3"]}</h1>
   <p class="lead">{d["pb"]}</p>
-  <p class="sv-pr">{d["entry"]}</p>
   <p class="h-cta">{btns}</p>
 </section>
-<section class="cream"><div class="blk two">
+<section class="dk"><div class="blk two">
   <div><h2>What you get</h2><ul class="dl">{d["dl"]}</ul></div>
   <div><h2>How it works</h2><ol class="steps">{d["steps"]}</ol></div>
 </div></section>

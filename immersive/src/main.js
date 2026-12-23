@@ -118,7 +118,7 @@ function init() {
   const SG = root.dir === "rtl" ? -1 : 1;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6));
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  renderer.setClearColor(0x172a39, 1);
+  renderer.setClearColor(0xe9e4e0, 1);
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100); cam.position.set(0, 0, 9);
   const pm = new THREE.PMREMGenerator(renderer);
@@ -144,7 +144,7 @@ function init() {
   g.setAttribute("aX", new THREE.BufferAttribute(rnd, 4));
   const U = { uA: { value: 0 }, uB: { value: 0 }, uT: { value: 0 }, uM: { value: 0 }, uMouse: { value: new THREE.Vector2(99, 99) }, uPx: { value: renderer.getPixelRatio() }, uSv: { value: 0 }, uMob: { value: 0 }, uMa: { value: 0 } };
   const pmat = new THREE.ShaderMaterial({
-    uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: U, transparent: true, depthWrite: false, 
     vertexShader: `
       attribute vec3 aR; attribute vec3 aW; attribute vec4 aX;
       uniform float uA,uT,uM,uPx,uSv,uMob,uMa,uB; uniform vec2 uMouse;
@@ -176,7 +176,7 @@ function init() {
       void main(){
         vec2 c = gl_PointCoord-0.5; float d = length(c); if(d>0.5) discard;
         float a = smoothstep(0.5,0.0,d);
-        vec3 col = mix(vec3(0.80,0.82,0.83), vec3(0.988,0.337,0.235), vC);
+        vec3 col = mix(vec3(0.17,0.29,0.39), vec3(0.988,0.337,0.235), vC);
         gl_FragColor = vec4(col, a*0.8*vF);
       }`,
   });
