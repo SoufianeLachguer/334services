@@ -121,10 +121,33 @@ XRAY = f'''<section id="inside" class="dk"><div class="blk xr-g">
 def LOGO(name, fill, defs=""):
     d = re.search(r' d="([^"]+)"', open(R + "immersive/logos/%s.svg" % name, encoding="utf-8").read()).group(1)
     return f'<svg viewBox="0 0 24 24" aria-hidden="true">{defs}<path fill="{fill}" d="{d}"/></svg>'
-TOOLI = {"Python": LOGO("python", "#3776AB"), "n8n": LOGO("n8n", "#EA4B71")}
+TOOLI = {"Python": LOGO("python", "#3776AB"), "n8n": LOGO("n8n", "#EA4B71"), "Scala": LOGO("scala", "#DC322F"), "Pandas": LOGO("pandas", "#150458"), "scikit-learn": LOGO("scikitlearn", "#E8791B"), "Jira": LOGO("jira", "#0052CC"), "HubSpot": LOGO("hubspot", "#FF5C35"), "Google Cloud": LOGO("googlecloud", "#4285F4"), "JavaScript": LOGO("javascript", "#B59B00")}
 S, BL, BR, BT = [], [], [], []
 # who each project was made for: a logo with the division, or one line
-WHO = [("SNCF Voyageurs", "img/client-sncf-voyageurs.png", 460, 320, "TER division"), ("Confidential client",), ("Confidential client",), ("SNCF Voyageurs, Transilien", "img/client-transilien.png", 600, 187, "SNCF Voyageurs, Transilien division")] + [("Personal project",)] * 4
+CF = "Client whose name is kept confidential"
+WHO = [("SNCF Voyageurs, TER", "img/client-ter.webp", 640, 164, "TER division"), (CF, "img/client-confidential-agents.webp", 560, 234, ""), (CF, "img/client-confidential-forecast.webp", 560, 364, ""), ("SNCF Voyageurs, Transilien", "img/client-transilien.webp", 800, 186, "Transilien division")] + [("Personal project",)] * 4
+# technologies: only what the text or the screen of the project shows
+TECH = [["Python", "SQL", "Scala", "LightGBM", "LLM", "RAG", "Power BI", "Power Apps", "Power Automate", "Météo-France data"],
+        ["n8n", "Python", "LLM", "RAG", "Vector database", "Webhooks", "HubSpot", "Jira", "ERP", "Human validation"],
+        ["Python", "Pandas", "scikit-learn", "LSTM", "Random Forest", "ARIMA", "Feature engineering", "NOAA data", "MAE / RMSE"],
+        ["SQL", "Python", "Power BI", "Consistency rules", "Anomaly detection", "Mobile alerts"],
+        ["JavaScript", "Linear regression", "Backtesting", "Prediction interval", "Anomaly detection", "What-if simulation"],
+        ["Collaborative filtering", "NLP", "MovieLens", "IMDb", "Rotten Tomatoes", "Preprocessing", "EDA", "MAE / RMSE", "AWS", "Google Cloud"],
+        ["CNN", "Deep learning", "Face detection", "Conv2D", "MaxPooling", "ReLU", "Image preprocessing", "Confusion matrix"],
+        ["NLP", "Text classification", "Intent recognition", "Entity recognition", "Sentiment analysis", "Conversation memory", "Human escalation", "Real-time web interface"]]
+# results: the figures of the demonstration screens, always shown with NOTE. Never present them as measured at a client.
+RES = [[("+42%", "traffic announced for the next day"), ("+18 min", "delay expected, wind and events combined"), ("76%", "delay risk between 4:30 and 7:30 pm")],
+       [("98.4%", "of requests sorted correctly"), ("$0.024", "of AI cost per request"), ("−39%", "on that cost after optimisation")],
+       [("0.88 °C", "mean error with LSTM, the best model"), ("1.14 °C", "with Random Forest"), ("1.79 °C", "with ARIMA")],
+       [("94.2%", "of duty days respect the rest period"), ("92.5%", "respect the rest between two shifts"), ("3", "anomalies flagged, two of them critical")],
+       [("±15", "orders of mean daily error"), ("62%", "less error than “same day last week”"), ("8 weeks", "of test the model had never seen")],
+       [("96%", "match for the first film suggested"), ("42", "swipes to build the taste profile"), ("6", "films suggested")],
+       [("89.4%", "accuracy"), ("88.7%", "precision"), ("89.1%", "recall")],
+       [("98%", "confidence on the intent detected"), ("4", "readings per message: intent, entities, sentiment, context"), ("1", "switch to hand over to a person")]]
+NOTE = "Example figures from the demonstration, not results measured at a client."
+NOTES = {4: "Calculated by the demo on simulated orders.", 5: "Example figures from the demonstration.", 6: "Example figures from the demonstration.", 7: "Example figures from the demonstration."}
+def RESH(rows, note): return '<h4>Results</h4><dl class="bk-r">' + "".join(f"<div><dt>{b}</dt><dd>{a}</dd></div>" for a, b in rows) + f'</dl><p class="bk-x">{note}</p>'
+def TECHH(l): return '<h4>Technologies</h4><p class="bk-t">' + "".join(f'<span>{TOOLI.get(x, "")}{x}</span>' for x in l) + "</p>"
 for d in SV:
     S.append(f'<article class="sv-item" data-i="{d["i"]}" id="{d["sid"]}"><p class="sv-n">{d["name"]}</p><h3>{d["h3"]}</h3><p class="sv-pb">{d["pb"]}</p><p class="sv-go"><a class="pill" href="{d["page"]}">Learn more</a></p></article>')
 for i, (img, alt, t) in enumerate(projs):
@@ -133,20 +156,21 @@ for i, (img, alt, t) in enumerate(projs):
     where = re.search(r'<p class="where">(.*?)</p>', t, re.S); did = re.search(r'<ul class="did">(.*?)</ul>', t, re.S)
     prv = re.search(r'<p class="proves">(.*?)</p>', t, re.S); go2 = re.search(r'<p class="go"><a class="btn" href="([^"]*)"', t, re.S)
     W0 = WHO[i]; dl = re.findall(r"<li>(.*?)</li>", did.group(1), re.S)[:3] if did else []; bim = "img/book-" + os.path.basename(img).replace("-1600", "").split(".")[0].replace("project-", "") + ".webp"
-    TAG = '<p class="bk-c">' + (f'<img src="{W0[1]}" alt="{W0[0]}" width="{W0[2]}" height="{W0[3]}"><span>{W0[4]}</span>' if len(W0) > 1 else f"<b>{W0[0]}</b>") + "</p>"
+    TAG = '<p class="bk-c">' + (f'<img src="{W0[1]}" alt="{W0[0]}" width="{W0[2]}" height="{W0[3]}">' + (f"<span>{W0[4]}</span>" if W0[4] else "") if len(W0) > 1 else f"<b>{W0[0]}</b>") + "</p>"
     HRT = f'<button type="button" class="hrt" data-like="{i}" aria-pressed="false" aria-label="Save this project"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="hc{i}"><path d="M12 20.500C5 15.500 2.800 12 2.800 8.700A4.900 4.900 0 0 1 12 6.300a4.900 4.900 0 0 1 9.200 2.400c0 3.300-2.200 6.800-9.200 11.800z"/></clipPath></defs><g clip-path="url(#hc{i})"><path class="hf" d="M-24 4q6-3 12 0t12 0 12 0 12 0 12 0 12 0V30H-24z"/></g><path class="ho" d="M12 20.500C5 15.500 2.800 12 2.800 8.700A4.900 4.900 0 0 1 12 6.300a4.900 4.900 0 0 1 9.200 2.400c0 3.300-2.200 6.800-9.200 11.800z"/></svg></button>'
     PIC = f'<figure class="im-s"><img data-src="{bim}" alt="{alt}" width="1344" height="756"></figure>'
     q = (re.search(r"\?s=([a-z]+)", go2.group(1)) if go2 else None); rel = {"auto": "automation"}.get(q.group(1), q.group(1)) if q else "predict"
-    TL = "".join(f'<span>{TOOLI.get(plain(x), "")}{x}</span>' for x in tools[:6])
     BL.append(f'<div class="bk-p bk-b">{TAG}{PIC}<h3>{h3}</h3><p class="bk-g">{HRT}</p></div>')
-    BR.append(f'<div class="bk-p bk-f"><div class="bk-m">{TAG}{PIC}<h3>{h3}</h3></div><h4>The need</h4><p class="bk-w">{need}</p><h4>What was done</h4><ul>{"".join("<li>" + x + "</li>" for x in dl)}</ul><p class="bk-t">{TL}</p><p class="bk-g"><a class="bk-a" href="{"forecast.html" if i == 4 else f"service-{rel}.html"}">{"Open the forecast" if i == 4 else "See the related service"}</a> <span class="bk-m">{HRT.replace(f'hc{i}', f'hd{i}')}</span></p></div>'); BT.append(plain(h3))
+    BR.append(f'<div class="bk-p bk-f"><div class="bk-m">{TAG}{PIC}<h3>{h3}</h3></div><h4>The need</h4><p class="bk-w">{need}</p><h4>What was done</h4><ul>{"".join("<li>" + x + "</li>" for x in dl)}</ul>{RESH(RES[i], NOTES.get(i, NOTE))}{TECHH(TECH[i])}<p class="bk-g"><a class="bk-a" href="{"forecast.html" if i == 4 else f"service-{rel}.html"}">{"Open the forecast" if i == 4 else "See the related service"}</a> <span class="bk-m">{HRT.replace(f'hc{i}', f'hd{i}')}</span></p></div>'); BT.append(plain(h3))
 # phone assistant of a dental practice (Paris, name kept confidential): one film per language with its subtitles drawn in, made by immersive/video (build.py picks the language)
 VID = '<div class="vd-w"><video class="vd" controls playsinline preload="none" poster="video/call-en.webp" width="1920" height="1080" aria-label="Video with sound: the AI assistant takes a call for a dental practice"><source src="video/call-en-m.mp4" type="video/mp4" media="(max-width:800px)"><source src="video/call-en.mp4" type="video/mp4"></video><button type="button" class="vd-s" hidden>Turn the sound on</button></div>'
-DT, DH = '<p class="bk-c"><b>Confidential client</b><span>Dental practice, Paris</span></p>', "The dental receptionist is an AI"
+DT, DH = '<p class="bk-c"><img src="img/client-confidential-dental.webp" alt="Client whose name is kept confidential" width="560" height="498"><span>Dental practice, Paris</span></p>', "The dental receptionist is an AI"
 DK = re.search(r'<button type="button" class="hrt".*?</button>', BL[0], re.S).group(0).replace('data-like="0"', 'data-like="8"').replace("hc0", "hc8")
 BL.insert(1, f'<div class="bk-p bk-b">{DT}{VID}<h3>{DH}</h3><p class="bk-g">{DK}</p></div>')
-BR.insert(1, f'<div class="bk-p bk-f"><div class="bk-m">{DT}{VID}<h3>{DH}</h3></div><h4>The need</h4><p class="bk-w">Answer every call, spot the emergencies and book appointments without interrupting a treatment.</p><h4>What was done</h4><ul><li>A voice assistant that picks up, asks for the reason and has the patient rate the pain</li><li>Two slots offered from the calendar, then the appointment confirmed and the patient’s details noted</li><li>An honest answer when the caller asks whether it is an AI</li></ul><p class="bk-g"><a class="bk-a" href="service-responder.html#call">See the related service</a> <span class="bk-m">{DK.replace("hc8", "hd8")}</span></p></div>')
+BR.insert(1, f'<div class="bk-p bk-f"><div class="bk-m">{DT}{VID}<h3>{DH}</h3></div><h4>The need</h4><p class="bk-w">Answer every call, spot the emergencies and book appointments without interrupting a treatment.</p><h4>What was done</h4><ul><li>A voice assistant that picks up, asks for the reason and has the patient rate the pain</li><li>Two slots offered from the calendar, then the appointment confirmed and the patient’s details noted</li><li>An honest answer when the caller asks whether it is an AI</li></ul>{RESH([("1 min 18", "for the whole call"), ("2", "slots offered to the patient"), ("1", "appointment confirmed, no human involved")], "Measured on the call in the video.")}{TECHH(["Voice AI", "Speech recognition", "Speech synthesis", "LLM", "Online calendar", "Urgency rules"])}<p class="bk-g"><a class="bk-a" href="service-responder.html#call">See the related service</a> <span class="bk-m">{DK.replace("hc8", "hd8")}</span></p></div>')
 BT.insert(1, DH)
+ORD = [0, 4, 1, 2, 3, 5, 6, 7, 8]  # his order: TER, Transilien, dental practice, AI agents, forecast, then personal projects
+BL, BR, BT = ([x[k] for k in ORD] for x in (BL, BR, BT))
 CALLV = f'''<section class="blk simb" id="call"><h2>Listen to it take a call</h2>
   <p class="ab-p">A dental practice in Paris, a patient in pain. The assistant rates the urgency, finds a slot and books the appointment. Turn the sound on: the call is in French, with subtitles.</p>
   {VID}
