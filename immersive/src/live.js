@@ -1,8 +1,9 @@
 /* Loads the product simulations when they come near the screen. A page holds one or two ([data-simx]); the home page holds a switcher. */
+import { initCaptions } from "./captions.js";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let lib; const load = (src) => (window.Sims ? Promise.resolve() : (lib ||= new Promise((ok, no) => { const e = document.createElement("script"); e.src = src; e.onload = ok; e.onerror = no; document.head.append(e); })));
 export function initLive() {
-  stepAside();
+  initCaptions(); stepAside();
   const near = (e, f) => { if (!("IntersectionObserver" in window)) return f(); const io = new IntersectionObserver((x) => { if (x[0].isIntersecting) { io.disconnect(); f(); } }, { rootMargin: "500px 0px" }); io.observe(e); };
   $$("[data-simx]").forEach((b) => near(b, () => load(b.dataset.js).then(() => window.Sims.mount(b, b.dataset.simx))));
   const w = $(".pick"); if (!w) return; const box = $(".pick-v", w), tabs = $$("[data-kind]", w), more = $(".pick-m", w); let on = null, cur = "";

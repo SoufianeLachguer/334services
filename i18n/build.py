@@ -73,6 +73,8 @@ def finish(s, lang, page, pdir):
     if lang != "en":
         for f in ("photo.jpg",): s = s.replace(f'"{f}"', f'"{P}{f}"')
         s = s.replace('srcset="img/', f'srcset="{P}img/').replace('src="img/', f'src="{P}img/').replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"').replace('"logo-h.svg"', f'"{P}logo-h.svg"').replace('href="img/', f'href="{P}img/')
+    s = s.replace(f'srclang="{lang}" label', f'srclang="{lang}" default label')
+    if lang != "en": s = s.replace('src="video/', f'src="{P}video/').replace('poster="video/', f'poster="{P}video/')
     IM = page in IMMP
     if IM and lang != "en":
         for f in ("app.js", "sub.js", "sims.js", "sims3d.js", "sims.css", "imm.css", "fonts/fonts.css", "fonts/imm.css", "fonts/mona-latin.woff2", "fonts/unbounded-latin.woff2", "img/hero-334.webp", "img/hero-334-m.webp"): s = s.replace(f'"{f}"', f'"{P}{f}"')

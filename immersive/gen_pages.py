@@ -140,6 +140,18 @@ for i, (img, alt, t) in enumerate(projs):
     TL = "".join(f'<span>{TOOLI.get(plain(x), "")}{x}</span>' for x in tools[:6])
     BL.append(f'<div class="bk-p bk-b">{TAG}{PIC}<h3>{h3}</h3><p class="bk-g">{HRT}</p></div>')
     BR.append(f'<div class="bk-p bk-f"><div class="bk-m">{TAG}{PIC}<h3>{h3}</h3></div><h4>The need</h4><p class="bk-w">{need}</p><h4>What was done</h4><ul>{"".join("<li>" + x + "</li>" for x in dl)}</ul><p class="bk-t">{TL}</p><p class="bk-g"><a class="bk-a" href="{"forecast.html" if i == 4 else f"service-{rel}.html"}">{"Open the forecast" if i == 4 else "See the related service"}</a> <span class="bk-m">{HRT.replace(f'hc{i}', f'hd{i}')}</span></p></div>'); BT.append(plain(h3))
+# phone assistant of a dental practice (Paris, name kept confidential): a video with sound, subtitles in the language of the page (build.py picks the default one)
+VTR = "".join(f'<track kind="subtitles" src="video/dental-{l}.vtt" srclang="{l}" label="{n}">' for l, n in (("en", "English"), ("fr", "Français"), ("es", "Español"), ("ar", "العربية")))
+VID = f'<video class="vd" controls playsinline preload="none" poster="video/dental.webp" width="718" height="404" aria-label="Video with sound: the AI assistant takes a call for a dental practice"><source src="video/dental.mp4" type="video/mp4">{VTR}</video>'
+DT, DH = '<p class="bk-c"><b>Confidential client</b><span>Dental practice, Paris</span></p>', "The dental receptionist is an AI"
+DK = re.search(r'<button type="button" class="hrt".*?</button>', BL[0], re.S).group(0).replace('data-like="0"', 'data-like="8"').replace("hc0", "hc8")
+BL.insert(1, f'<div class="bk-p bk-b">{DT}{VID}<h3>{DH}</h3><p class="bk-g">{DK}</p></div>')
+BR.insert(1, f'<div class="bk-p bk-f"><div class="bk-m">{DT}{VID}<h3>{DH}</h3></div><h4>The need</h4><p class="bk-w">Answer every call, spot the emergencies and book appointments without interrupting a treatment.</p><h4>What was done</h4><ul><li>A voice assistant that picks up, asks for the reason and has the patient rate the pain</li><li>Two slots offered from the calendar, then the appointment confirmed and the patient’s details noted</li><li>An honest answer when the caller asks whether it is an AI</li></ul><p class="bk-g"><a class="bk-a" href="service-responder.html#call">See the related service</a> <span class="bk-m">{DK.replace("hc8", "hd8")}</span></p></div>')
+BT.insert(1, DH)
+CALLV = f'''<section class="blk simb" id="call"><h2>Listen to it take a call</h2>
+  <p class="ab-p">A dental practice in Paris, a patient in pain. The assistant rates the urgency, finds a slot and books the appointment. Turn the sound on: the call is in French, with subtitles.</p>
+  {VID}
+  <p class="tiny">The name of the practice is kept confidential.</p></section>'''
 # leaves of the book: the cover, then the text of a project on the front and the picture of the next one on the back
 CVR = '<div class="bk-p bk-f bk-cv"><img src="logo-h.svg" alt="334 Services" width="163" height="26"><p class="bk-ti">Work delivered</p><p class="bk-op">Open the book</p></div>'
 FR, BK = [CVR] + BR, BL + ['<div class="bk-p bk-b bk-pl"><img src="logo.svg" alt="" width="160" height="160"></div>']
@@ -356,7 +368,7 @@ for d in SV:
     links = d["links"]
     others = [l for l in links[1:] if "quote" not in l[0]]  # the first link of the data source is the old quote page
     btns = '<a class="pill solid" href="#request">Request this service</a> ' + ('<a class="pill" href="#simulation">Try the simulation</a> ' if d["slug"] in SIM else "") + "".join(f'<a class="pill" href="{h}">{t}</a> ' for h, t in others) + BOOK()
-    proto = SIMU(d["slug"]) + (SIMU("report", "Your reporting, ready before the meeting", "The whole group on one page: click a region, see what caused the gap, and get the committee report.", "reporting") if d["slug"] == "automation" else "")
+    proto = SIMU(d["slug"]) + (SIMU("report", "Your reporting, ready before the meeting", "The whole group on one page: click a region, see what caused the gap, and get the committee report.", "reporting") if d["slug"] == "automation" else CALLV if d["slug"] == "responder" else "")
     more = "".join(f'<a class="oc" href="{o["page"]}"><span>{o["name"]}</span><b>{o["h3"]}</b></a>' for o in SV if o["i"] != d["i"])
     title = plain(d["h3"])
     page = head(title, plain(d["pb"]), GCS) + header(False) + PROG + '<main id="main" class="sp">\n' + f'''<section class="blk sp-h">

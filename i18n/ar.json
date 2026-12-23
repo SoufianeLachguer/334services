@@ -1453,7 +1453,17 @@
   "Rene Lonkowsky": "Rene Lonkowsky",
   "Thibaut120094": "Thibaut120094",
   "This is Edinburgh": "This is Edinburgh",
-  "jacky ding": "jacky ding"
+  "jacky ding": "jacky ding",
+  "Dental practice, Paris": "عيادة أسنان، باريس",
+  "Video with sound: the AI assistant takes a call for a dental practice": "فيديو مع الصوت: المساعدة الذكية ترد على مكالمة لعيادة أسنان",
+  "The dental receptionist is an AI": "على الهاتف، موظفة الاستقبال ذكاء اصطناعي",
+  "Answer every call, spot the emergencies and book appointments without interrupting a treatment.": "الرد على كل مكالمة ورصد الحالات العاجلة وحجز المواعيد دون مقاطعة العلاج.",
+  "A voice assistant that picks up, asks for the reason and has the patient rate the pain": "مساعدة صوتية ترد وتسأل عن السبب وتطلب تقدير شدة الألم",
+  "Two slots offered from the calendar, then the appointment confirmed and the patient’s details noted": "اقتراح موعدين حسب جدول العيادة، ثم تأكيد الموعد وتسجيل بيانات المريض",
+  "An honest answer when the caller asks whether it is an AI": "إجابة صريحة عندما يسأل المريض إن كان يتحدث مع ذكاء اصطناعي",
+  "Listen to it take a call": "استمعوا إليها وهي ترد على الهاتف",
+  "A dental practice in Paris, a patient in pain. The assistant rates the urgency, finds a slot and books the appointment. Turn the sound on: the call is in French, with subtitles.": "عيادة أسنان في باريس ومريض يتألم. تقيّم المساعدة مدى الاستعجال، وتجد موعداً وتحجزه. ارفعوا الصوت: المكالمة بالفرنسية مع ترجمة.",
+  "The name of the practice is kept confidential.": "اسم العيادة سرّي."
  },
  "js": {
   "Please enter your name.": "يرجى كتابة اسمك.",

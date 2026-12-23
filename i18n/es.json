@@ -1463,7 +1463,17 @@
   "Rene Lonkowsky": "Rene Lonkowsky",
   "Thibaut120094": "Thibaut120094",
   "This is Edinburgh": "This is Edinburgh",
-  "jacky ding": "jacky ding"
+  "jacky ding": "jacky ding",
+  "Dental practice, Paris": "Clínica dental, París",
+  "Video with sound: the AI assistant takes a call for a dental practice": "Vídeo con sonido: la asistente de IA atiende una llamada para una clínica dental",
+  "The dental receptionist is an AI": "Al teléfono, la recepcionista es una IA",
+  "Answer every call, spot the emergencies and book appointments without interrupting a treatment.": "Atender cada llamada, detectar las urgencias y dar citas sin interrumpir un tratamiento.",
+  "A voice assistant that picks up, asks for the reason and has the patient rate the pain": "Una asistente de voz que descuelga, pregunta el motivo y pide valorar el dolor",
+  "Two slots offered from the calendar, then the appointment confirmed and the patient’s details noted": "Dos huecos propuestos según la agenda, la cita confirmada y los datos del paciente anotados",
+  "An honest answer when the caller asks whether it is an AI": "Una respuesta sincera cuando el paciente pregunta si habla con una IA",
+  "Listen to it take a call": "Escuche cómo atiende una llamada",
+  "A dental practice in Paris, a patient in pain. The assistant rates the urgency, finds a slot and books the appointment. Turn the sound on: the call is in French, with subtitles.": "Una clínica dental de París y un paciente con dolor. La asistente valora la urgencia, encuentra un hueco y da la cita. Suba el volumen: la llamada es en francés, con subtítulos.",
+  "The name of the practice is kept confidential.": "El nombre de la clínica es confidencial."
  },
  "js": {
   "Please enter your name.": "Indique su nombre.",
