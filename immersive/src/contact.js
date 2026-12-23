@@ -2,7 +2,7 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 import { initCombo } from "./combo.js";
 export function initContact() {
-  const f = $(".qz"); if (!f) return;
+  const f = $("#contact .qz"); if (!f) return;
   const steps = $$(".qz-s", f), bar = $(".qz-b", f), back = $(".qz-p", f), next = $(".qz-x", f), co = f.elements.company, sec = f.elements.sector, em = f.elements.email; let cur = 0;
   const err = (n, on) => { const e = $(`[data-e="${n}"]`, f); e.hidden = !on; const i = f.elements[n]; if (i && i.setAttribute) i.setAttribute("aria-invalid", on); return on; };
   initCombo($(".cb", f), () => err("sector", false));

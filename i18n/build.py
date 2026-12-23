@@ -22,6 +22,7 @@ IMMP = ("index.html", "about.html") + SVCP
 FULL = ("index.html", "forecast.html", "about.html") + SVCP
 SMALL = ("support.html", "privacy.html", "legal.html", "terms.html", "cookies.html")
 missing = set()
+FAQT = json.load(open(os.path.join(ROOT, "i18n", "faq.json"), encoding="utf-8"))  # written by immersive/gen_pages.py from faq.js
 
 def langs_of(page): return LANGS
 def folder(l): return "" if l == "en" else l + "/"
@@ -106,11 +107,11 @@ def build(lang, page):
     if lang != "en" or page != "index.html": s = re.sub(r"<!--redir-->.*?<!--/redir-->\n?", "", s, flags=re.S)
     if lang != "en":
         t = json.load(open(os.path.join(ROOT, "i18n", lang + ".json"), encoding="utf-8"))
-        s = tr_text(s, t["text"])
+        s = tr_text(s, {**FAQT[lang], **t["text"]})
         for en, x in t["js"].items(): s = s.replace(en, x)
         if page == "forecast.html":
             s = re.sub(r'const LOC = "en-GB";\nconst TX = \{.*?\n\};\n', lambda _: t["demo"], s, flags=re.S)
-    if page == "classic.html":
+    if page in ("classic.html", "index.html"):
         qa = re.findall(r'<details class="faq"><summary>(.*?)</summary><p>(.*?)</p></details>', s, re.S)
         ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in qa]}
         s = s.replace("<!--FAQLD-->", '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>")

@@ -49,6 +49,20 @@ function magnets() {
   addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; if (!q) { q = true; requestAnimationFrame(run); } }, { passive: true });
 }
 
+/* menu of the narrow screens */
+function mobileMenu() {
+  const m = $(".mn"); if (!m) return; const s = $("summary", m);
+  document.addEventListener("click", (e) => { if (m.open && (!m.contains(e.target) || e.target.closest(".mn a"))) m.open = false; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.open) { m.open = false; s.focus(); } });
+}
+
+/* booking links on a service page tell Cal.com which service the meeting is about (its "notes" field) */
+function bookingNotes() {
+  const l = $(".cal-l"), n = $(".sp-h .sv-n"); if (!l || !n) return; const t = l.textContent.replace("{s}", n.textContent.trim());
+  const set = (e) => { const a = e.target.closest && e.target.closest('a[href^="https://cal.com/"]'); if (a && !a.search) a.href += "?notes=" + encodeURIComponent(t); };
+  ["pointerdown", "focusin", "click"].forEach((k) => document.addEventListener(k, set, true)); $$('a[href^="https://cal.com/"]').forEach((a) => set({ target: a }));
+}
+
 /* language menu: grows out of its button and folds back into it */
 function langMenu() {
   const m = $(".lang"); if (!m) return; const s = $("summary", m); let tm = 0;
@@ -143,4 +157,4 @@ function tilt() {
   });
 }
 
-export function initUX() { navPill(); magnets(); langMenu(); exploded(); portrait(); beforeAfter(); accordion(); tilt(); }
+export function initUX() { navPill(); magnets(); langMenu(); mobileMenu(); bookingNotes(); exploded(); portrait(); beforeAfter(); accordion(); tilt(); }

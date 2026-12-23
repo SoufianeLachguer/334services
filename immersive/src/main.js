@@ -6,6 +6,7 @@ import { makeScreens } from "./screens.js";
 import { initUX } from "./ux.js";
 import { initHero } from "./hero.js";
 import { initContact } from "./contact.js";
+import { initTry } from "./sim.js";
 
 const root = document.documentElement;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -37,7 +38,7 @@ if (!RM && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: 0.15 });
   $$(".blk h2, .pr, .c-mail, .c-p").forEach((e) => { e.classList.add("rv"); io.observe(e) });
 }
-initUX(); initHero(); initContact();
+initUX(); initHero(); initContact(); initTry();
 /* ---------- project detail dialog ---------- */
 const pjDlg = document.createElement("dialog"); pjDlg.className = "pj"; pjDlg.setAttribute("data-lenis-prevent", ""); document.body.appendChild(pjDlg);
 const pjClose = () => pjDlg.close();
@@ -301,14 +302,13 @@ function init() {
     logo.position.set(mb ? 0 : SG * Math.max(4.05, halfW - 2.05), mb ? 1.5 : 0, 0.3);
     logo.rotation.y = Math.sin(tt * 0.6) * 0.5 + Math.min(y * 0.00002, 0.15) + mouseS.x * 0.5; logo.rotation.x = mouseS.y * -0.4 + Math.sin(tt * 0.6) * 0.1;
     /* devices */
-    const vis = sstep(T1 - vh * 0.9, T1 - vh * 0.15, y) * (1 - sstep(T1 + vh * 0.15, T1 + vh * 0.85, y));
-    dev.visible = vis > 0.001;
-    const rise = (1 - ease3(vis));
+    /* they stay in the free space of the section and scroll with it, so they never pass over a title or a card */
+    dev.visible = y > T1 - vh && y < T1 + vh;
     /* fit the devices into the free area above the band, measured from the real layout */
-    const topPx = mb ? 66 : 76, bt = band.getBoundingClientRect().top, availPx = Math.max(110, bt - topPx - 10), p2w = (2 * halfH) / H;
+    const topPx = mb ? svH.getBoundingClientRect().bottom + 4 : svc.getBoundingClientRect().top + 76, bt = band.getBoundingClientRect().top, availPx = Math.max(110, bt - topPx - 10), p2w = (2 * halfH) / H;
     const ds = Math.max(0.28, Math.min(availPx * p2w / 3.05, (2 * halfW * 0.9) / 4.6, 1.1));
     const cyPx = topPx + availPx / 2, worldY = (1 - 2 * cyPx / H) * halfH;
-    dev.position.set(SG * (mb ? -0.05 : 0.45) * ds, worldY - 1.15 * ds - rise * 6, 0); dev.scale.setScalar(ds);
+    dev.position.set(SG * (mb ? -0.05 : 0.45) * ds, worldY - 1.15 * ds, 0); dev.scale.setScalar(ds);
     const open = sstep(T1 - vh * 0.7, T1 - vh * 0.2, y);
     lid.rotation.x = 1.55 - (1.55 + 0.2) * (RM ? 1 : open);
     lap.rotation.y = SG * -0.38 + mouseS.x * 0.18 + (RM ? 0 : Math.sin(tt * 0.5) * 0.04); lap.rotation.x = 0.2 + mouseS.y * -0.05 - kick * 0.12; lap.scale.setScalar(1 + kick * 0.05); lid.rotation.x -= kick * 0.1;
@@ -337,7 +337,7 @@ function init() {
     setItem(k); tScr = RM ? 12 : 0; needs = true;
   };
   prevB && prevB.addEventListener("click", () => select(cur - 1, true)); nextB && nextB.addEventListener("click", () => select(cur + 1, true));
-  let sx = null; const band = $(".sv-band");
+  let sx = null; const band = $(".sv-band"), svH = $(".sv-h");
   band.addEventListener("pointerdown", (e) => { sx = e.clientX }); band.addEventListener("pointerup", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) select(cur + (e.clientX < sx ? 1 : -1) * SG, true); sx = null });
   addEventListener("keydown", (e) => { if (U.uSv.value < 0.5 || document.querySelector("dialog[open]") || /input|textarea|select/i.test(e.target.tagName)) return; if (e.key === "ArrowRight") select(cur + SG, true); if (e.key === "ArrowLeft") select(cur - SG, true); });
   addEventListener("pagehide", () => { run = false });

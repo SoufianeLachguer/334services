@@ -1288,7 +1288,17 @@
   "Start now": "ابدؤوا الآن",
   "334 Services is an AI agency. Eight specialities, one advisor from the first exchange to follow-up.": "334 Services وكالة متخصصة في الذكاء الاصطناعي. ثمانية تخصصات، ومستشار واحد يرافقكم من أول لقاء إلى ما بعد التسليم.",
   "Eight ways we can help you. Use the arrows to see them all.": "ثماني طرق لتوفير وقتكم. تصفّحوها بالأسهم.",
-  "334 Services is an AI startup of fewer than 20 people. Eight specialities, with projects already delivered in rail transport, forecasting and AI automation.": "334 Services شركة ناشئة متخصصة في الذكاء الاصطناعي تضم أقل من 20 شخصاً. نجمع ثمانية تخصصات، ولدينا مشاريع منجزة في قطاع السكك الحديدية والتوقعات والأتمتة."
+  "334 Services is an AI startup of fewer than 20 people. Eight specialities, with projects already delivered in rail transport, forecasting and AI automation.": "334 Services شركة ناشئة متخصصة في الذكاء الاصطناعي تضم أقل من 20 شخصاً. نجمع ثمانية تخصصات، ولدينا مشاريع منجزة في قطاع السكك الحديدية والتوقعات والأتمتة.",
+  "Learn more": "معرفة المزيد",
+  "Menu": "القائمة",
+  "Frequent questions": "أسئلة متكررة",
+  "See it with your own company": "شاهدوا النتيجة باسم شركتكم",
+  "Enter a name and a sector. The simulation is built in front of you, with nothing to install and no account.": "أدخلوا اسمًا وقطاعًا، وتُبنى المحاكاة أمامكم دون تثبيت أي شيء ودون حساب.",
+  "What would you like to see?": "ماذا تودّون أن تشاهدوا؟",
+  "Customer assistant": "مساعد للعملاء",
+  "Document assistant": "مساعد الوثائق",
+  "3D ad": "إعلان ثلاثي الأبعاد",
+  "Meeting about: {s}": "موعد بخصوص: {s}"
  },
  "js": {
   "Please enter your name.": "يرجى كتابة اسمك.",

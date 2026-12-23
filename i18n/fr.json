@@ -1300,7 +1300,17 @@
   "Start now": "Commencer",
   "334 Services is an AI agency. Eight specialities, one advisor from the first exchange to follow-up.": "334 Services est une agence IA. Huit expertises, et un seul interlocuteur du premier échange au suivi.",
   "Eight ways we can help you. Use the arrows to see them all.": "Huit façons de vous faire gagner du temps. Parcourez-les avec les flèches.",
-  "334 Services is an AI startup of fewer than 20 people. Eight specialities, with projects already delivered in rail transport, forecasting and AI automation.": "334 Services est une startup spécialisée en IA, de moins de 20 personnes. Nous réunissons huit expertises, avec des projets déjà menés dans le ferroviaire, la prévision et l’automatisation."
+  "334 Services is an AI startup of fewer than 20 people. Eight specialities, with projects already delivered in rail transport, forecasting and AI automation.": "334 Services est une startup spécialisée en IA, de moins de 20 personnes. Nous réunissons huit expertises, avec des projets déjà menés dans le ferroviaire, la prévision et l’automatisation.",
+  "Learn more": "En savoir plus",
+  "Menu": "Menu",
+  "Frequent questions": "Questions fréquentes",
+  "See it with your own company": "Voyez-le avec votre entreprise",
+  "Enter a name and a sector. The simulation is built in front of you, with nothing to install and no account.": "Indiquez un nom et un secteur. La simulation se construit sous vos yeux, sans installation ni compte.",
+  "What would you like to see?": "Que souhaitez-vous voir ?",
+  "Customer assistant": "Assistant client",
+  "Document assistant": "Assistant documentaire",
+  "3D ad": "Publicité 3D",
+  "Meeting about: {s}": "Rendez-vous à propos de : {s}"
  },
  "js": {
   "Please enter your name.": "Merci d'indiquer votre nom.",

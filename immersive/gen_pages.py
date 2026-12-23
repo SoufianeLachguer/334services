@@ -1,7 +1,7 @@
 """Generates src/index.html (home), src/about.html and src/service-*.html from the content of src/classic.html.
 Run:  python3 immersive/gen_pages.py   then   python3 i18n/build.py
 No text is invented here: every sentence comes from classic.html or is a new string translated in i18n/*.json."""
-import re, os, sys
+import json, re, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import report
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
@@ -65,8 +65,12 @@ def head(title, desc, extra="", og=True):
 <a class="skip" href="#main">Skip to content</a>
 '''
 
+def MENU(home):
+    p = "" if home else "./"
+    return '<details class="mn"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 8h16M4 16h16"/><path class="m2" d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="Menu">' + "".join(f'<a href="{p}#{k}">{t}</a>' for k, t in [("svc", "Services"), ("try", "Try a simulation"), ("work", "Projects"), ("faq", "Frequent questions"), ("contact", "Contact"), ("about", "About")]) + BOOK(True) + "</nav></details>"
+
 def header(home):
-    return '<header class="hd"><a class="brand" href="./"><img src="logo-h.svg" alt="334 Services" width="163" height="26"></a>' + nav(home) + "<!--LANGMENU--></header>\n"
+    return '<header class="hd"><a class="brand" href="./"><img src="logo-h.svg" alt="334 Services" width="163" height="26"></a>' + nav(home) + "<!--LANGMENU-->" + MENU(home) + "</header>\n"
 
 PROG = '<div id="prog" aria-hidden="true"><span class="pbar"><i></i></span><b>0%</b></div>\n'
 FOOT = '<p class="foot">334 Services, by Soufiane Lachguer · Paris, France · <a href="support.html">Support</a> · <a href="legal.html">Legal notice</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a></p>'
@@ -105,11 +109,9 @@ XRAY = f'''<section id="inside" class="dk"><div class="blk xr-g">
   <div class="xr"><div class="xr-s" aria-hidden="true"><div class="xr-i">{XL}</div></div><ol class="xr-l">{XR}</ol></div>
 </div></section>
 '''
-SIMS = ("fde", "software", "responder", "automation", "saas-3d")
-SL = lambda d: f' <a class="pill" href="{d["page"]}#simulation">Try the simulation</a>' if d["slug"] in SIMS else ""
 S, CC, CP, PD = [], [], [], []
 for d in SV:
-    S.append(f'<article class="sv-item" data-i="{d["i"]}" id="{d["sid"]}"><p class="sv-n">{d["name"]}</p><h3>{d["h3"]}</h3><p class="sv-pb">{d["pb"]}</p><p class="sv-go"><a class="pill" href="{d["page"]}">Discover this service</a>{SL(d)}</p></article>')
+    S.append(f'<article class="sv-item" data-i="{d["i"]}" id="{d["sid"]}"><p class="sv-n">{d["name"]}</p><h3>{d["h3"]}</h3><p class="sv-pb">{d["pb"]}</p><p class="sv-go"><a class="pill" href="{d["page"]}">Learn more</a></p></article>')
 for i, (img, alt, t) in enumerate(projs):
     h3 = re.search(r"<h3>(.*?)</h3>", t, re.S).group(1); need = re.search(r'<p class="need">(.*?)</p>', t, re.S).group(1)
     tm = re.search(r'<ul class="tools">(.*?)</ul>', t, re.S); tools = re.findall(r"<li>(.*?)</li>", tm.group(1), re.S) if tm else ["Python", "Forecast"]
@@ -202,6 +204,23 @@ def REQ(d):
     <div class="rq-no" role="alert" hidden><p>The request could not be sent. Your answers are kept: send them by e-mail instead.</p><a class="pill" href="mailto:334service@gmail.com">Send by e-mail</a></div>
     <p class="tiny">Your answers are sent through FormSubmit and used only to reply to you. <a href="privacy.html">Privacy</a></p>
   </form></section>'''
+# home page: try a simulation from a company name and a sector, then the questions people ask first
+TRYK = [("responder", "Customer assistant"), ("fde", "Document assistant"), ("software", "Custom software"), ("automation", "Automation"), ("saas-3d", "3D ad")]
+TRY = f'''<section id="try" class="blk">
+  <h2>See it with your own company</h2>
+  <p class="wk-sub">Enter a name and a sector. The simulation is built in front of you, with nothing to install and no account.</p>
+  <div class="try"><form class="try-f qz" novalidate>
+    <label class="qz-f"><span>Company name</span><input type="text" name="company" autocomplete="organization" maxlength="60"></label><p class="qz-e" data-e="company" hidden>Enter the name of your company.</p>
+    {COMBO("try")}<p class="qz-e" data-e="sector" hidden>Choose or type your sector.</p>
+    <fieldset><legend>What would you like to see?</legend><div class="qz-o">{"".join(f'<label><input type="radio" name="kind" value="{k}"{" checked" if not i else ""}><span>{t}</span></label>' for i, (k, t) in enumerate(TRYK))}</div></fieldset>
+    <button type="submit" class="pill solid">Start the simulation</button></form>
+    <div class="try-r"><div class="try-v" aria-hidden="true"><div class="v-wh"><i></i><i></i><i></i><span class="v-u">Your company</span></div><div class="try-i"><img src="img/sim/shop.webp" alt="" width="1024" height="683" loading="lazy"><b></b></div></div><div class="try-c"></div></div></div>
+</section>
+'''
+FAQ_JS = 'import(process.argv[1]).then(m=>console.log(JSON.stringify(Object.fromEntries(Object.entries(m.FAQ).map(([l,d])=>[l,[1,3,8,11,23,22].map(i=>d.qa[i].slice(0,2))])))))'
+FQ = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", FAQ_JS, "file://" + os.path.abspath(R + "immersive/src/faq.js")]))
+json.dump({l: {a: b for x, y in zip(FQ["en"], FQ[l]) for a, b in zip(x, y)} for l in ("fr", "es", "ar")}, open(R + "i18n/faq.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+FAQS = '<section id="faq" class="blk"><h2>Frequent questions</h2><div class="fqs">' + "".join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in FQ["en"]) + "</div></section>\n"
 QZ = f'''<form class="qz" novalidate data-to="334service@gmail.com">
       <div class="qz-b" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="{len(QS)+2}" aria-valuenow="1"><i></i></div>
       <fieldset class="qz-s on"><legend>Your company</legend>
@@ -222,7 +241,7 @@ QZ = f'''<form class="qz" novalidate data-to="334service@gmail.com">
       <span class="qz-sub" hidden>Contact request</span>
     </form>'''
 HEAD_SEO = "\n".join(filter(None, [g(r'<meta property="og:type"[^>]*>'), g(r'<meta property="og:site_name"[^>]*>'), g(r'<meta property="og:title"[^>]*>'), g(r'<meta property="og:description"[^>]*>'), g(r'<meta property="og:image"[^>]*>'), g(r'<meta name="twitter:card"[^>]*>'), g(r'<!--redir-->.*?<!--/redir-->'), g(r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@type":"ProfessionalService".*?</script>'), GCS]))
-home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta name="description" content="([^"]*)"', src).group(1), HEAD_SEO + LDJS) + LOADER + header(True) + PROG + '<canvas id="gl" aria-hidden="true"></canvas>\n<main id="main">\n' + f'''<section class="hy" id="hero">
+home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta name="description" content="([^"]*)"', src).group(1), HEAD_SEO + LDJS + "<!--FAQLD-->") + LOADER + header(True) + PROG + '<canvas id="gl" aria-hidden="true"></canvas>\n<main id="main">\n' + f'''<section class="hy" id="hero">
   <picture class="hy-bg"><source media="(max-aspect-ratio:4/5)" srcset="img/hero-334-m.webp"><img src="img/hero-334.webp" alt="334 in 3D between two chevrons, crossed by the signals of a neural network" width="1600" height="900" fetchpriority="high"></picture>
   <canvas class="hy-gl" aria-hidden="true"></canvas>
   <div class="hy-top">
@@ -239,7 +258,7 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
     <p class="sv-note">Demo screens use simulated data</p>
   </div>
 </section>
-{BA}<section id="work" class="blk">
+{TRY}{BA}<section id="work" class="blk">
   <h2>Work delivered</h2>
   <p class="wk-sub">Click a project to see the need, what was built and the result.</p>
   <div class="cyl" role="group" aria-roledescription="carousel" aria-label="Projects"><div class="cyl-stage"><div class="cyl-ring">{"".join(CC)}</div></div></div>
@@ -247,7 +266,7 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
   <div class="cyl-cap" aria-live="polite">{"".join(CP)}</div>
   {"".join(PD)}
 </section>
-<section id="contact" class="blk">
+{FAQS}<section id="contact" class="blk">
   <div class="ct">
     <div class="ct-l"><h2>Contact us</h2>
       <p class="c-p">Answer five short questions and see which service fits you, or write to us directly.</p>
@@ -315,7 +334,7 @@ for d in SV:
   <p class="sv-n">{d["name"]}</p>
   <h1>{d["h3"]}</h1>
   <p class="lead">{d["pb"]}</p>
-  <p class="h-cta">{btns}</p>
+  <p class="h-cta">{btns}</p><span class="cal-l" hidden>Meeting about: {{s}}</span>
 </section>
 <section class="dk"><div class="blk two">
   <div><h2>What you get</h2><ul class="dl">{d["dl"]}</ul></div>
