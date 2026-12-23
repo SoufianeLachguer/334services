@@ -1,0 +1,35 @@
+{
+ "fr": {
+  "Company assistant": "Assistant interne",
+  "Field planning": "Planning des interventions",
+  "Customer service": "Service client",
+  "Supplier invoices": "Factures fournisseurs",
+  "Group performance": "Pilotage du groupe",
+  "Demand and stock": "Ventes et stocks",
+  "Search and AI answers": "Google et réponses des IA",
+  "3D website": "Site en 3D",
+  "3D ad, 15 seconds": "Pub 3D de 15 secondes"
+ },
+ "es": {
+  "Company assistant": "Asistente interno",
+  "Field planning": "Agenda de servicios",
+  "Customer service": "Atención al cliente",
+  "Supplier invoices": "Facturas de proveedores",
+  "Group performance": "Resultados del grupo",
+  "Demand and stock": "Demanda y existencias",
+  "Search and AI answers": "Google y respuestas de IA",
+  "3D website": "Web en 3D",
+  "3D ad, 15 seconds": "Anuncio 3D de 15 segundos"
+ },
+ "ar": {
+  "Company assistant": "مساعد الشركة",
+  "Field planning": "جدول الزيارات الميدانية",
+  "Customer service": "خدمة العملاء",
+  "Supplier invoices": "فواتير المورّدين",
+  "Group performance": "أداء المجموعة",
+  "Demand and stock": "الطلب والمخزون",
+  "Search and AI answers": "البحث وإجابات الذكاء الاصطناعي",
+  "3D website": "موقع ثلاثي الأبعاد",
+  "3D ad, 15 seconds": "إعلان ثلاثي الأبعاد، 15 ثانية"
+ }
+}

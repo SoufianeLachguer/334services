@@ -78,11 +78,11 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc stro
 
   <div class="box">
     <div class="kpis">
-      <div><b class="big" id="k-next">-</b>طلبًا متوقعًا خلال الأسابيع الأربعة القادمة</div>
+      <div><b class="big" id="k-next">-</b>طلباً متوقعاً خلال الأسابيع الأربعة القادمة</div>
       <div><b class="big" id="k-err">-</b>متوسط الخطأ اليومي، محسوباً على آخر 8 أسابيع</div>
       <div><b class="big" id="k-gain">-</b>خطأ أقل مقارنةً باعتماد «اليوم نفسه من الأسبوع الماضي»</div>
     </div>
-    <svg id="chart" dir="ltr" viewBox="0 0 900 300" role="img" aria-label="الطلبات اليومية: آخر 12 أسبوعًا والتوقع لأربعة أسابيع مع هامشه"></svg>
+    <svg id="chart" dir="ltr" viewBox="0 0 900 300" role="img" aria-label="الطلبات اليومية: آخر 12 أسبوعاً والتوقع لأربعة أسابيع مع هامشه"></svg>
     <div class="legend"><span><i style="background:var(--navy)"></i>الطلبات الفعلية</span><span><i style="background:var(--coral)"></i>التنبؤ</span><span><i style="background:rgba(252,86,60,.22)"></i>هامش 80٪</span><span><i style="background:#b3261e;border-radius:50%"></i>يوم غير معتاد</span></div>
   </div>
 
@@ -136,11 +136,11 @@ body,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc stro
 const LOC = "ar-u-nu-latn";
 const TX = {
   growth: "النمو على المدى الطويل", weekday: "أيام الأسبوع والعطل", season: "الموسم ودرجة الحرارة",
-  promo: "العروض الترويجية", nopromo: "العروض الترويجية (لا شيء مخطط)", orders: "طلبًا", holiday: "عطلة رسمية:",
-  weekOf: (d, tot, base, pct) => `أسبوع ${d}: ${tot} طلبًا متوقعًا، مقابل ${base} في أسبوع متوسط من العام الماضي (${pct}).`,
-  scenario: (tot, diff, pct) => `مع هذا السيناريو: <strong>${tot}</strong> طلبًا خلال 4 أسابيع، ${diff} مقارنةً بالمرجع (${pct}). خطّط للموظفين والمخزون على هذا الأساس.`,
+  promo: "العروض الترويجية", nopromo: "العروض الترويجية (لا شيء مخطط)", orders: "طلباً", holiday: "عطلة رسمية:",
+  weekOf: (d, tot, base, pct) => `أسبوع ${d}: ${tot} طلباً متوقعاً، مقابل ${base} في أسبوع متوسط من العام الماضي (${pct}).`,
+  scenario: (tot, diff, pct) => `مع هذا السيناريو: <strong>${tot}</strong> طلباً خلال 4 أسابيع، ${diff} مقارنةً بالمرجع (${pct}). خطّط للموظفين والمخزون على هذا الأساس.`,
   baseline: "المرجع: طقس عادي، دون عروض.",
-  alert: (y, exp) => `${y} طلبًا، والمتوقع ${exp}`, none: "لا توجد أيام غير عادية.", promoTag: "عرض", today: "اليوم"
+  alert: (y, exp) => `${y} طلباً، والمتوقع ${exp}`, none: "لا توجد أيام غير عادية.", promoTag: "عرض", today: "اليوم"
 };
 // ---------- données simulées (graine fixe : mêmes chiffres à chaque visite)
 let seed = 334;
@@ -269,6 +269,6 @@ update();
 </script>
 <script>(function(){var m=document.querySelector(".lang");if(!m)return;document.querySelectorAll(".lang a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("334lang",a.getAttribute("hreflang"))}catch(e){}})});function c(){m.removeAttribute("open")}document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.open){c();m.querySelector("summary").focus()}});document.addEventListener("click",function(e){if(m.open&&!m.contains(e.target))c()});addEventListener("scroll",function(){if(m.open)c()},{passive:true})})();</script>
 <script defer src="../fx.js?v=4ed8e941"></script>
-<script defer src="../chat.js?v=8cf15b24"></script>
+<script defer src="../chat.js?v=6b2a2e7f"></script>
 </body>
 </html>

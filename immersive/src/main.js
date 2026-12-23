@@ -6,7 +6,7 @@ import { makeScreens } from "./screens.js";
 import { initUX } from "./ux.js";
 import { initHero } from "./hero.js";
 import { initContact } from "./contact.js";
-import { initTry } from "./sim.js";
+import { initLive } from "./live.js";
 import { initMicro } from "./micro.js";
 import { initBook } from "./book.js";
 
@@ -17,8 +17,6 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 /* ---------- text dictionary for canvas screens ---------- */
-const TX = {}; $$("#tx [data-k]").forEach((e) => (TX[e.dataset.k] = e.textContent.trim()));
-const T = (k) => TX[k] || k;
 
 /* ---------- progress counter, reveal, work hover (work without WebGL too) ---------- */
 const prog = $("#prog"), progI = $("i", prog), progB = $("b", prog);
@@ -35,21 +33,9 @@ function spy() {
   navL.forEach((a, i) => a.classList.toggle("on", i === on));
 }
 addEventListener("scroll", spy, { passive: true }); addEventListener("load", spy); spy();
+const br = $(".brand"), short = () => br.classList.toggle("mini", scrollY > innerHeight * 0.55); addEventListener("scroll", short, { passive: true }); short();
 navL.forEach((a) => a.addEventListener("click", () => { navL.forEach((b) => b.classList.toggle("on", b === a)); }));
-initUX(); initHero(); initContact(); initTry(); initMicro(); initBook();
-/* ---------- project detail dialog ---------- */
-const pjDlg = document.createElement("dialog"); pjDlg.className = "pj"; pjDlg.setAttribute("data-lenis-prevent", ""); document.body.appendChild(pjDlg);
-const pjClose = () => pjDlg.close();
-function openPj(i) {
-  const src = $$(".pj-data")[i]; if (!src) return;
-  pjDlg.innerHTML = '<button type="button" class="pj-x" aria-label="' + (TX.close || "Close") + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>' + src.innerHTML;
-  $(".pj-x", pjDlg).addEventListener("click", pjClose);
-  pjDlg.showModal(); pjDlg.scrollTop = 0; root.classList.add("modal");
-}
-pjDlg.addEventListener("click", (e) => { if (e.target === pjDlg) pjClose(); });
-pjDlg.addEventListener("close", () => root.classList.remove("modal"));
-document.addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openPj(+b.dataset.open); });
-
+initUX(); initHero(); initContact(); initLive(); initMicro(); initBook();
 /* ---------- WebGL ---------- */
 let renderer;
 try {
@@ -158,7 +144,7 @@ function init() {
   const num = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.6), new THREE.MeshBasicMaterial({ map: ltex, transparent: true, toneMapped: false, depthWrite: false })); num.position.z = 0.1; logo.add(num);
 
   /* --- screens --- */
-  const sc = makeScreens(T);
+  const sc = makeScreens();
   const tl = new THREE.CanvasTexture(sc.dc), tp = new THREE.CanvasTexture(sc.mc);
   [tl, tp].forEach((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4 });
 
@@ -276,7 +262,7 @@ function init() {
     ph.rotation.y = -0.2 + mouseS.x * 0.2 + (RM ? 0 : (1 - pin) * 6.28 + kick * kick * 6.28); ph.rotation.x = 0.05 + mouseS.y * -0.05;
     ph.scale.setScalar(mb ? 0.85 : 1);
     /* screens: redraw at 30fps when visible */
-    if (dev.visible && (now - lastDraw > 33 || needs)) { sc.draw(Math.max(0, idx), tScr); tl.needsUpdate = true; tp.needsUpdate = true; lastDraw = now }
+    if (dev.visible && (now - lastDraw > 33 || needs)) { if (sc.draw(Math.max(0, idx), tScr)) { tl.needsUpdate = true; tp.needsUpdate = true; } lastDraw = now }
     updProg();
     /* the full-screen hero covers this scene: draw it only once the page has moved */
     if (y > 2 || warm < 4) { warm++; renderer.render(scene, cam); }

@@ -1,4 +1,4 @@
-/* Micro-interactions of every page: button squeeze, loading shimmer, basket fly, sticky booking bar, sliding tabs, count-up, scroll reveal, filling heart.
+/* Micro-interactions of every page: button squeeze, loading shimmer, sticky booking bar, sliding tabs, count-up, scroll reveal, filling heart.
    The instant form tick and Send to Sent are in forms.js. */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -14,24 +14,6 @@ function squeeze() {
 /* 2. shimmer: a band of light runs over a picture until it is there */
 function shimmer() { $$("img[loading=lazy]").forEach((i) => { if (i.complete && i.naturalWidth) return; i.classList.add("shm"); const d = () => i.classList.remove("shm"); i.addEventListener("load", d); i.addEventListener("error", d); }); }
 
-/* 3. basket of services: the chosen service flies into the basket of the header */
-const KEY = "334basket";
-export const basketNames = () => { const h = $(".bkt"); if (!h) return []; const l = get(KEY).map((k) => { const e = $(`[data-k="${k}"] b`, h); return e ? e.textContent : ""; }).filter(Boolean); return l.length ? [[$(".bkt-t", h).textContent, l.join(", ")]] : []; };
-function basket() {
-  const h = $(".bkt"); if (!h) return; const n = $(".bkt-n", h), sm = $("summary", h), add = $(".bk-add");
-  const draw = () => { const l = get(KEY); n.textContent = l.length; n.hidden = !l.length; $$("[data-k]", h).forEach((e) => { e.hidden = !l.includes(e.dataset.k); }); $(".bkt-0", h).hidden = !!l.length; $(".bkt-go", h).hidden = !l.length; if (add) { const i = l.includes(add.dataset.add); add.setAttribute("aria-pressed", i); add.classList.toggle("in", i); } };
-  $$("[data-k] button", h).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); put(KEY, get(KEY).filter((k) => k !== b.parentNode.dataset.k)); draw(); sm.focus(); }));
-  if (add) add.addEventListener("click", () => {
-    const k = add.dataset.add, l = get(KEY); if (l.includes(k)) { h.open = true; return; } l.push(k);
-    const land = () => { put(KEY, l); draw(); h.classList.remove("bump"); void h.offsetWidth; h.classList.add("bump"); }; if (RM || !add.animate) return land();
-    const a = add.getBoundingClientRect(), b = sm.getBoundingClientRect(), f = document.createElement("div"); f.className = "fly"; f.innerHTML = $("svg", add).outerHTML; const t = document.createElement("span"); t.textContent = $(".sp-h .sv-n").textContent; f.append(t); document.body.append(f);
-    const w = f.offsetWidth, x0 = a.left + a.width / 2 - w / 2, y0 = a.top, x1 = b.left + b.width / 2 - w / 2, y1 = b.top + b.height / 2 - f.offsetHeight / 2, K = [];
-    for (let i = 0; i <= 20; i++) { const p = i / 20, q = 1 - p, cy = Math.min(y0, y1) - 40; K.push({ transform: `translate(${q * q * x0 + 2 * q * p * ((x0 + x1) / 2) + p * p * x1}px,${q * q * y0 + 2 * q * p * cy + p * p * y1}px) rotate(${p * 14}deg) scale(${1 - 0.82 * p * p})`, opacity: p > 0.94 ? 0.3 : 1 }); }
-    f.animate(K, { duration: 850, easing: "cubic-bezier(.45,.05,.55,.95)" }).onfinish = () => { f.remove(); land(); };
-  });
-  document.addEventListener("click", (e) => { if (h.open && (!h.contains(e.target) || e.target.closest(".bkt-go"))) if (!e.target.closest(".bk-add")) h.open = false; });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && h.open) { h.open = false; sm.focus(); } }); draw();
-}
 /* 4. booking bar: stays at the bottom once the first screen has passed, leaves when a form, a simulation or the services are on screen */
 function bookBar() {
   const b = $(".bbar"); if (!b) return; const Z = $$("#contact,#request,#svc,#trades,#try,#work,#about"); let q = false;
@@ -51,8 +33,8 @@ function reveal() {
   if (!("IntersectionObserver" in window)) return;
   const num = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { num.unobserve(e.target); countUp(e.target, +e.target.dataset.n); } }), { threshold: 0.6 }); $$("[data-n]").forEach((e) => num.observe(e)); if (RM) return;
   const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e, i) => { e.target.style.transitionDelay = Math.min(i, 6) * 80 + "ms"; e.target.classList.add("in"); io.unobserve(e.target); setTimeout(() => { e.target.classList.remove("rv", "in"); e.target.style.transitionDelay = ""; }, 1700); }), { threshold: 0.12 });
-  $$(".blk h2,.wk-sub,.c-p,.nums li,.tds,.rvs,.try-f,.try-r,.faq,.ct .soc li,.ct .soc a,#contact .qz,.ab3-c,.dl li,.steps li,.oc,.dm,.sm-f,.rq,.blk>.ab-p").forEach((e) => { if (e.closest(".bk,.xr,dialog")) return; e.classList.add("rv"); io.observe(e); });
+  $$(".blk h2,.wk-sub,.c-p,.nums li,.tds,.rvs,.pick-t,.faq,.ct .soc li,.ct .soc a,#contact .qz,.ab3-c,.dl li,.steps li,.oc,.rq,.blk>.ab-p").forEach((e) => { if (e.closest(".bk,.xr,dialog")) return; e.classList.add("rv"); io.observe(e); });
 }
 /* 10. heart: fills from the bottom like a liquid, kept on this device only */
 function hearts() { const l = get("334likes"); $$(".hrt").forEach((b) => { const k = b.dataset.like; b.setAttribute("aria-pressed", l.includes(k)); b.addEventListener("click", () => { const i = l.indexOf(k); if (i < 0) l.push(k); else l.splice(i, 1); put("334likes", l); b.setAttribute("aria-pressed", i < 0); b.classList.toggle("lkd", i < 0); }); }); }
-export function initMicro() { squeeze(); shimmer(); basket(); bookBar(); reveal(); hearts(); }
+export function initMicro() { squeeze(); shimmer(); bookBar(); reveal(); hearts(); }

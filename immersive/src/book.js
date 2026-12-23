@@ -13,7 +13,7 @@ export function initBook() {
   const go = (d) => { const n = Math.max(0, Math.min(N, s + d)); if (n === s) return; const l = L[d > 0 ? s : n]; l.classList.remove("mv"); void l.offsetWidth; l.classList.add("mv"); s = n; paint(); };
   L.forEach((l) => l.addEventListener("transitionend", (e) => { if (e.target === l) l.classList.remove("mv"); }));
   prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
-  b.addEventListener("click", (e) => { if (moved || e.target.closest("a,.hrt,[data-open]")) return; if (s === 0) return go(1); const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, back = RTL ? x > 0.5 : x < 0.5; if (tall.matches) { const edge = RTL ? x > 0.75 : x < 0.25; go(edge ? -1 : 1); } else go(back ? -1 : 1); });
+  b.addEventListener("click", (e) => { if (moved || e.target.closest("a,.hrt")) return; if (s === 0) return go(1); const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, back = RTL ? x > 0.5 : x < 0.5; if (tall.matches) { const edge = RTL ? x > 0.75 : x < 0.25; go(edge ? -1 : 1); } else go(back ? -1 : 1); });
   b.addEventListener("pointerdown", (e) => { sw = [e.clientX, e.clientY]; moved = false; });
   b.addEventListener("pointerup", (e) => { if (!sw) return; const x = e.clientX - sw[0], y = e.clientY - sw[1]; sw = null; if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.4) { moved = true; go((x < 0) !== RTL ? 1 : -1); setTimeout(() => (moved = false), 50); } });
   b.addEventListener("dragstart", (e) => e.preventDefault());

@@ -3,10 +3,8 @@ Run:  python3 immersive/gen_pages.py   then   python3 i18n/build.py
 No text is invented here: every sentence comes from classic.html or is a new string translated in i18n/*.json."""
 import json, re, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import report
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 src = open(R + "src/classic.html", encoding="utf-8").read()
-TX = open(R + "immersive/tx.html", encoding="utf-8").read()
 
 def g(rx):
     m = re.search(rx, src, re.S); return m.group(0) if m else ""
@@ -58,6 +56,7 @@ def head(title, desc, extra="", og=True):
 <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/imm.css">
 <link rel="stylesheet" href="imm.css">
+<link rel="stylesheet" href="sims.css">
 <!--SEO-->
 {extra}
 </head>
@@ -69,14 +68,10 @@ def MENU(home):
     p = "" if home else "./"
     return '<details class="mn"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 8h16M4 16h16"/><path class="m2" d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="Menu">' + "".join(f'<a href="{p}#{k}">{t}</a>' for k, t in [("svc", "Services"), ("try", "Try a simulation"), ("work", "Projects"), ("reviews", "Client reviews"), ("faq", "Frequent questions"), ("contact", "Contact"), ("about", "About")]) + BOOK(True) + "</nav></details>"
 
-BAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5zM8 9l3-5M16 9l-3-5M9.500 13v3.500M14.500 13v3.500" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-def BASKET(home):
-    li = "".join(f'<li data-k="{d["slug"]}" hidden><b>{d["name"]}</b><button type="button" aria-label="Remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg></button></li>' for d in SV)
-    return f'<details class="bkt"><summary aria-label="My selection">{BAG}<span class="bkt-n" hidden>0</span></summary><div class="bkt-p"><p class="bkt-t">My selection</p><p class="bkt-0">No service chosen yet. Add one from its page.</p><ul>{li}</ul><a class="pill solid bkt-go" href="{"" if home else "./"}#contact" hidden>Request these services</a></div></details>'
 def BAR(t): return f'<div class="bbar"><b>{t}</b>{BOOK(True)}</div>'
 
 def header(home):
-    return '<header class="hd"><a class="brand" href="./"><img src="logo-h.svg" alt="334 Services" width="163" height="26"></a>' + nav(home) + BASKET(home) + "<!--LANGMENU-->" + MENU(home) + "</header>\n"
+    return '<header class="hd"><a class="brand' + ("" if home else " mini") + '" href="./" aria-label="334 Services"><span><img src="logo-h.svg" alt="" width="163" height="26"></span></a>' + nav(home) + "<!--LANGMENU-->" + MENU(home) + "</header>\n"
 
 PROG = '<div id="prog" aria-hidden="true"><span class="pbar"><i></i></span><b>0%</b></div>\n'
 FOOT = '<p class="foot">334 Services, by Soufiane Lachguer · Paris, France · <a href="support.html">Support</a> · <a href="legal.html">Legal notice</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a></p>'
@@ -92,12 +87,11 @@ VOICE = {"I audit and clean your history.": "We audit and clean your history.", 
  "You get the dashboard and alerts, and I hand over.": "You get the dashboard and alerts, then we hand over.", "Tell me where your team loses time": "Tell us where your team loses time"}
 SECS = json.load(open(R + "immersive/src/sectors.json", encoding="utf-8"))  # [name, look, family of examples]
 W = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", "import(process.argv[1]).then(m=>console.log(JSON.stringify(m.WORLD)))", "file://" + os.path.abspath(R + "immersive/src/simworld.js")]))
-def IMN():
-    seen, cr = set(), []
-    for x, k, _ in SECS:
-        if k in seen: continue
-        seen.add(k); a, u = W[k]["by"]; cr.append(f'<li><span>{x}</span><a href="{u}" target="_blank" rel="noopener">{a}</a></li>')
-    return '<div class="im-n" id="images"><p><b aria-hidden="true">*</b> <span>Illustration images. The sector photos come from Flickr, under the CC BY 2.0 licence, resized and with adjusted contrast: they show neither our clients nor our premises, and their authors do not endorse us. The visuals of projects and services are illustrations made with simulated data, not real screenshots. Names and brands visible in them belong to their owners. The SNCF Voyageurs and Transilien logos show where our founder worked on two of the projects: they belong to SNCF, which does not endorse this site.</span></p><details><summary>Photo credits</summary><ul>' + "".join(cr) + '</ul><p><a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></p></details></div>'
+SMT = "They show neither our clients nor our premises, and their authors do not endorse us."
+def IMN(ks=()):
+    cr = ", ".join(f'<a href="{W[k]["by"][1]}" target="_blank" rel="noopener">{W[k]["by"][0]}</a>' for k in ks)
+    ph = f'<span>Photos of the six fields: Flickr,</span> {cr} <span>(</span><a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a><span>, resized).</span> <span>{SMT}</span> <span>The SNCF Voyageurs and Transilien logos show where our founder worked on two projects. They belong to SNCF, which does not endorse this site.</span> ' if ks else ""
+    return f'<p class="im-n" id="images"><b aria-hidden="true">*</b> <span>Illustration images.</span> {ph}<span>The simulations use invented companies, people and figures. Product names belong to their owners.</span></p>'
 
 def voice(h):
     for a, b in VOICE.items(): h = h.replace(">" + a + "<", ">" + b + "<")
@@ -124,10 +118,13 @@ XRAY = f'''<section id="inside" class="dk"><div class="blk xr-g">
   <div class="xr"><div class="xr-s" aria-hidden="true"><div class="xr-i">{XL}</div></div><ol class="xr-l">{XR}</ol></div>
 </div></section>
 '''
-S, BL, BR, BT, PD = [], [], [], [], []
+def LOGO(name, fill, defs=""):
+    d = re.search(r' d="([^"]+)"', open(R + "immersive/logos/%s.svg" % name, encoding="utf-8").read()).group(1)
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{defs}<path fill="{fill}" d="{d}"/></svg>'
+TOOLI = {"Python": LOGO("python", "#3776AB"), "n8n": LOGO("n8n", "#EA4B71")}
+S, BL, BR, BT = [], [], [], []
 # who each project was made for: a logo with the division, or one line
 WHO = [("SNCF Voyageurs", "img/client-sncf-voyageurs.png", 460, 320, "TER division"), ("Confidential client",), ("Confidential client",), ("SNCF Voyageurs, Transilien", "img/client-transilien.png", 600, 187, "SNCF Voyageurs, Transilien division")] + [("Personal project",)] * 4
-WHERE = {0: "By our founder, at SNCF Voyageurs, TER division", 1: "Confidential client", 2: "Confidential client", 3: "By our founder, at SNCF Voyageurs, Transilien division", 4: "Personal project"}
 for d in SV:
     S.append(f'<article class="sv-item" data-i="{d["i"]}" id="{d["sid"]}"><p class="sv-n">{d["name"]}</p><h3>{d["h3"]}</h3><p class="sv-pb">{d["pb"]}</p><p class="sv-go"><a class="pill" href="{d["page"]}">Learn more</a></p></article>')
 for i, (img, alt, t) in enumerate(projs):
@@ -138,18 +135,15 @@ for i, (img, alt, t) in enumerate(projs):
     W0 = WHO[i]; dl = re.findall(r"<li>(.*?)</li>", did.group(1), re.S)[:3] if did else []; bim = "img/book-" + os.path.basename(img).replace("-1600", "").split(".")[0].replace("project-", "") + ".webp"
     TAG = '<p class="bk-c">' + (f'<img src="{W0[1]}" alt="{W0[0]}" width="{W0[2]}" height="{W0[3]}"><span>{W0[4]}</span>' if len(W0) > 1 else f"<b>{W0[0]}</b>") + "</p>"
     HRT = f'<button type="button" class="hrt" data-like="{i}" aria-pressed="false" aria-label="Save this project"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="hc{i}"><path d="M12 20.500C5 15.500 2.800 12 2.800 8.700A4.900 4.900 0 0 1 12 6.300a4.900 4.900 0 0 1 9.200 2.400c0 3.300-2.200 6.800-9.200 11.800z"/></clipPath></defs><g clip-path="url(#hc{i})"><path class="hf" d="M-24 4q6-3 12 0t12 0 12 0 12 0 12 0 12 0V30H-24z"/></g><path class="ho" d="M12 20.500C5 15.500 2.800 12 2.800 8.700A4.900 4.900 0 0 1 12 6.300a4.900 4.900 0 0 1 9.200 2.400c0 3.300-2.200 6.800-9.200 11.800z"/></svg></button>'
-    BL.append(f'<div class="bk-p bk-b"><figure class="im-s"><img data-src="{bim}" alt="{alt}" width="1344" height="756"></figure><h4>What was done</h4><ul>{"".join("<li>" + x + "</li>" for x in dl)}</ul></div>')
-    BR.append(f'<div class="bk-p bk-f">{TAG}<figure class="im-s bk-m"><img data-src="{bim}" alt="" width="1344" height="756"></figure><h3>{h3}</h3><p class="bk-w">{need}</p><p class="bk-t">{"".join("<span>" + x + "</span>" for x in tools[:4])}</p><p class="bk-g"><button type="button" class="pill solid" data-open="{i}">See the details</button> {HRT}</p></div>'); BT.append(plain(h3))
+    PIC = f'<figure class="im-s"><img data-src="{bim}" alt="{alt}" width="1344" height="756"></figure>'
     q = (re.search(r"\?s=([a-z]+)", go2.group(1)) if go2 else None); rel = {"auto": "automation"}.get(q.group(1), q.group(1)) if q else "predict"
-    cta = f'<p class="pj-cta"><a class="pill solid" href="service-{rel}.html">See the related service</a></p>'
-    PD.append(f'<div class="pj-data" data-i="{i}" hidden><div class="pj-img im-s"><img src="{bim}" alt="{alt}" width="1344" height="756" loading="lazy">{cta}</div><div class="pj-body"><p class="where">{WHERE.get(i) or (where.group(1) if where else "")}</p><h3>{h3}</h3><h4>The need</h4><p>{need}</p><h4>What was done</h4><ul class="did">{did.group(1) if did else ""}</ul><h4>The result</h4><p class="ph">{{Result to add: figures, time saved, client feedback}}</p><ul class="tools">{"".join("<li>"+x+"</li>" for x in tools)}</ul><p class="proves">{prv.group(1) if prv else ""}</p></div></div>')
+    TL = "".join(f'<span>{TOOLI.get(plain(x), "")}{x}</span>' for x in tools[:6])
+    BL.append(f'<div class="bk-p bk-b">{TAG}{PIC}<h3>{h3}</h3><p class="bk-g">{HRT}</p></div>')
+    BR.append(f'<div class="bk-p bk-f"><div class="bk-m">{TAG}{PIC}<h3>{h3}</h3></div><h4>The need</h4><p class="bk-w">{need}</p><h4>What was done</h4><ul>{"".join("<li>" + x + "</li>" for x in dl)}</ul><p class="bk-t">{TL}</p><p class="bk-g"><a class="bk-a" href="{"forecast.html" if i == 4 else f"service-{rel}.html"}">{"Open the forecast" if i == 4 else "See the related service"}</a> <span class="bk-m">{HRT.replace(f'hc{i}', f'hd{i}')}</span></p></div>'); BT.append(plain(h3))
 # leaves of the book: the cover, then the text of a project on the front and the picture of the next one on the back
 CVR = '<div class="bk-p bk-f bk-cv"><img src="logo-h.svg" alt="334 Services" width="163" height="26"><p class="bk-ti">Work delivered</p><p class="bk-op">Open the book</p></div>'
 FR, BK = [CVR] + BR, BL + ['<div class="bk-p bk-b bk-pl"><img src="logo.svg" alt="" width="160" height="160"></div>']
 BOOKL = "".join(f'<div class="bk-l" data-i="{i}" data-t="{([""] + BT)[i]}">{a}{b}</div>' for i, (a, b) in enumerate(zip(FR, BK)))
-def LOGO(name, fill, defs=""):
-    d = re.search(r' d="([^"]+)"', open(R + "immersive/logos/%s.svg" % name, encoding="utf-8").read()).group(1)
-    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{defs}<path fill="{fill}" d="{d}"/></svg>'
 CK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ABUL = re.findall(r"<ul>(.*?)</ul>", re.search(r'<section id="about" class="wrap">.*?<div class="about">(.*?)</div>\s*</section>', src, re.S).group(1), re.S)[0]
 XRAY2 = re.sub(r'\s*<p class="h-cta">.*?</p>', '', XRAY, flags=re.S)  # shown on the AI assistant page
@@ -160,18 +154,6 @@ CHV = lambda d: '<svg viewBox="0 0 40 70" aria-hidden="true"><path d="%s" fill="
 # advisor: the four steps, one picture each
 STEPS = [("b", "First exchange", "Your advisor listens, asks questions and frames the need."), ("c", "Design and build", "The right speciality builds it, tested on your real cases."), ("d", "Deployment", "Installed in your tools, with your team trained."), ("a", "Follow-up", "Results tracked and adjusted as your work changes.")]
 ACC = "".join(f'<li class="ac{" on" if i == 0 else ""}"><button type="button" aria-expanded="{"true" if i == 0 else "false"}"><img src="img/step-{k}.webp" alt="" width="760" height="860" loading="lazy"><span class="ac-n">{i+1}</span><span class="ac-t"><b>{t}</b><span>{x}</span></span></button></li>' for i, (k, t, x) in enumerate(STEPS))
-BA = f'''<section id="before" class="blk ba-s">
-  <h2>Your Monday Excel, turned into a live report</h2>
-  <p class="wk-sub">Drag the handle to compare.</p>
-  <div class="ba" style="--x:50%">
-    <div class="ba-p ba-a" aria-hidden="true">{report.pbi()}</div>
-    <div class="ba-p ba-b" aria-hidden="true">{report.excel()}</div>
-    <span class="ba-l" aria-hidden="true"><i></i></span>
-    <input type="range" min="0" max="100" value="50" aria-label="Compare the Excel file with the automated report">
-  </div>
-  <p class="tiny">Simulated data. Excel and Power BI are trademarks of Microsoft.</p>
-</section>
-'''
 # contact: direct links, each with its logo
 SOC = [("Gmail", "mailto:334service@gmail.com", '<svg viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.320 2.690 6 6 6"/><path fill="#34a853" d="M120 108h14c3.320 0 6-2.690 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.420-8.470-11.650-14.400-7.200"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.600-4.200c-5.940-4.450-14.400-.220-14.400 7.200"/></svg>'),
        ("Facebook", "https://www.facebook.com/people/334-Services/61597856373382/", LOGO("facebook", "#0866FF")), ("Instagram", "https://www.instagram.com/334.services/", LOGO("instagram", "url(#ig)", '<defs><radialGradient id="ig" cx=".3" cy="1.05" r="1.2"><stop offset="0" stop-color="#fd5"/><stop offset=".25" stop-color="#ff7a3c"/><stop offset=".5" stop-color="#ff2e63"/><stop offset=".75" stop-color="#c837ab"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs>')),
@@ -194,18 +176,18 @@ def COMBO(k):
           <ul id="{k}-lb" role="listbox" aria-label="Business sector" data-lenis-prevent hidden>{"".join(f'<li role="option" id="{k}-o{i}" aria-selected="false">{x}</li>' for i, x in enumerate(SECT))}</ul><p class="qz-n" hidden>No match. We will keep the sector you typed.</p></div>'''
 CALI = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 5h13v11.500h-13zM3.500 8.500h13M7 3v3.500M13 3v3.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 def BOOK(solid=False): return f'<a class="pill{" solid" if solid else ""}" href="{CAL}" target="_blank" rel="noopener">{CALI}Book an appointment</a>'
-# on-the-spot simulations (immersive/src/sim.js): one per service that can be shown with only a company name and a sector
-SIM = {"fde": "Ask questions to an assistant that reads your company documents and quotes its source.", "software": "Move tasks forward on a follow-up board made for your team.",
-       "responder": "Talk to the assistant your customers would find on your website, and book an appointment with it.", "automation": "Watch an e-mail being read, sorted and answered, with your approval at the end.", "site": "Walk through a 3D website made with your name and your sector. Click a tab, a letter or a card.", "saas-3d": "Watch a 3D ad preview with the name of your company, in landscape or vertical format."}
-S3 = ' data-s3="site3d.js"'
-def SIMU(k): return f'''<section class="blk" id="simulation"><h2>Try it with your company</h2>
-  <p class="ab-p">{SIM[k]}</p>
-  <div class="sm" data-sim="{k}"{S3 if k == "site" else ""}><form class="sm-f qz" novalidate>
-    <div><label class="qz-f"><span>Company name</span><input type="text" name="company" autocomplete="organization" maxlength="60"></label><p class="qz-e" data-e="company" hidden>Enter the name of your company.</p></div>
-    <div>{COMBO("sm")}<p class="qz-e" data-e="sector" hidden>Choose or type your sector.</p></div>
-    <button type="submit" class="pill solid">Start the simulation</button></form>
-    <div class="sm-o" tabindex="-1" hidden></div></div>
-  <p class="tiny">Simulation with invented answers. What you type here stays in your browser.</p></section>'''
+# product simulations (immersive/src/sims, sims3d): the texts of the products live there, in four languages
+SIMN = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", "const m={};for(const l of ['en','fr','es','ar']){const d=(await import(process.argv[1]+l+'.js'))[l];m[l]=Object.fromEntries(Object.entries(d).filter(([k])=>k!='ui').map(([k,v])=>[k,v.title]))}console.log(JSON.stringify(m))", "file://" + os.path.abspath(R + "immersive/src/sims") + "/"]))
+json.dump({l: {SIMN["en"][k]: SIMN[l][k] for k in SIMN["en"]} for l in ("fr", "es", "ar")}, open(R + "i18n/sims.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+JS3 = ' data-js="sims.js" data-s3="sims3d.js"'
+SIM = {"fde": "An assistant that knows your contracts and procedures, answers with its source and prepares the next step.", "software": "A planning tool built around the way your teams work, ready for the days when nothing goes as planned.",
+       "responder": "One inbox for WhatsApp, e-mail and your website. The assistant solves what it can and hands the rest to your team.", "automation": "Invoices read, checked against the order and posted, with a person deciding whenever something does not match.",
+       "predict": "What you will sell, when you will run out, and how much to order. Move the sliders and the forecast follows.", "site": "A product site your visitors can turn, open and customise. This one is for a watch: yours will be about you.",
+       "seo": "Why AI assistants quote others instead of you, what to change on the page, and how we follow the result.", "saas-3d": "A complete 15-second film drawn in 3D, in the three formats your campaigns need."}
+def SIMU(k, h="Try it with your company", x=None, i="simulation"): return f'''<section class="blk simb" id="{i}"><h2>{h}</h2>
+  <p class="ab-p">{x or SIM[k]}</p>
+  <div class="simx" data-simx="{k}"{JS3}></div>
+  <p class="tiny">Simulated data. The company name you type stays in your browser.</p></section>'''
 NEXT = '<p class="qz-nv"><button type="button" class="pill qz-p" hidden>Back</button><button type="submit" class="qz-x"><span>Next step</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>'
 # request form (immersive/src/request.js): two fields, one question about the service, one about timing
 ASK = {"fde": ("What should we work on with your team?", ["Questions about our documents", "AI agents for repeated tasks", "Connecting AI to our tools", "Training the team"]),
@@ -238,32 +220,25 @@ def REQ(d):
     <p class="qz-e" data-e="pick" hidden>Choose an answer to continue.</p>
     {NEXT}
   </form></section>'''
-# home page: try a simulation from a company name and a sector, then the questions people ask first
-TRYK = [("responder", "A customer writes at 11 p.m. and gets an answer"), ("site", "Our website comes alive in 3D"), ("fde", "Our documents answer our questions"), ("software", "The whole team follows its work on one screen"), ("automation", "An e-mail is handled without re-typing anything"), ("saas-3d", "Our company stars in a 3D ad"), ("idea", "Something else: describe your idea")]
+# home page: the simulations side by side, then six fields that each open the simulation closest to their problem
+PICK = [("responder", "responder"), ("fde", "fde"), ("report", "automation"), ("automation", "automation"), ("software", "software"), ("predict", "predict"), ("site", "site"), ("saas-3d", "saas-3d"), ("seo", "seo")]
 TRY = f'''<section id="try" class="blk">
   <h2>See it with your own company</h2>
-  <p class="wk-sub">Type a name, pick a scene and watch it happen. Nothing to install, no account.</p>
-  <div class="try"><form class="try-f qz" novalidate data-ai="__AI_ENDPOINT__">
-    <label class="qz-f"><span>Company name</span><input type="text" name="company" autocomplete="organization" maxlength="60"></label><p class="qz-e" data-e="company" hidden>Enter the name of your company.</p>
-    {COMBO("try")}<p class="qz-e" data-e="sector" hidden>Choose or type your sector.</p>
-    <fieldset><legend>What would you like to see happen?</legend><div class="qz-o try-k">{"".join(f'<label><input type="radio" name="kind" value="{k}"><span>{t}</span></label>' for k, t in TRYK)}</div>
-      <div class="try-id" hidden><label class="qz-f"><span>Your idea, in your own words</span><textarea name="idea" rows="3" maxlength="400" placeholder="For example: customers book a table and choose their dish in 3D"></textarea></label><p class="qz-e" data-e="idea" hidden>Describe your idea in a few words.</p></div>
-      <p class="qz-e" data-e="kind" hidden>Choose what you would like to see.</p></fieldset>
-    <button type="submit" class="pill solid" data-need="Writing your simulation, about 20 seconds">Start the simulation</button></form>
-    <div class="try-r"><div class="try-v"{S3}><div class="v-wh"><i></i><i></i><i></i><span class="v-u">Your company</span></div><div class="try-3"></div></div></div></div>
+  <p class="wk-sub">Nine products, ready to try. Write your company name at the top of the window and it becomes yours.</p>
+  <div class="pick"><div class="pick-t" role="group" aria-label="Choose a simulation">{"".join(f'<button type="button" data-kind="{k}" data-href="service-{p}.html{"#reporting" if k == "report" else ""}" aria-pressed="false">{SIMN["en"][k]}</button>' for k, p in PICK)}</div>
+    <div class="pick-v"{JS3}></div>
+    <p class="h-cta pick-c"><a class="pill solid pick-m" href="service-responder.html">See this service</a> <a class="pill" href="#contact">Describe another need</a></p></div>
+  <p class="tiny">Simulated data. The company name you type stays in your browser.</p>
 </section>
 '''
-# trades first in line, and the showroom: put the address of a finished 3D demo in DEMOS and its card links to it
-DEMOS = {"food": "", "home": "", "football": ""}
-TRADES = [("food", 24, "responder", "Restaurants", "Tables booked at any hour, and a menu that makes people hungry.", "your dish on the table, seen through the phone"),
-          ("home", 22, "responder", "Estate agencies", "Every enquiry answered straight away, and the visit goes into the calendar.", "a flat visited from the sofa"),
-          ("football", 37, "site", "Football clubs", "Tickets, news and supporters’ questions in one place.", "the view from the seat before buying the ticket"),
-          ("gym", 40, "automation", "Gyms", "Trial sessions confirmed and members reminded, without anyone typing.", ""),
-          ("law", 18, "fde", "Law firms", "The right clause found in seconds, with its source.", "")]
-def TD(k, i, kind, t, x, demo):
-    d = f'<a class="td-d" href="{DEMOS[k]}">See the 3D demo</a>' if DEMOS.get(k) else f'<p class="td-d"><b>3D demo in preparation</b><span>{demo}</span></p>' if demo else ""
-    return f'<li class="td im-s{" on" if k == TRADES[0][0] else ""}"><img src="img/sim/{k}.webp" alt="" width="1024" height="683" loading="lazy"><div class="td-t"><h3><button type="button" aria-expanded="{"true" if k == TRADES[0][0] else "false"}">{t}</button></h3><div class="td-x"><p>{x}</p>{d}<a class="pill" href="#try" data-sector="{i}" data-kind="{kind}">See it for this trade</a></div></div></li>'
-TRD = f'<section id="trades" class="blk"><h2>Made for your trade</h2><p class="wk-sub">Five trades we start with. The simulation covers more than 50 others.</p><ul class="tds">{"".join(TD(*x) for x in TRADES)}</ul></section>\n'
+TRADES = [("factory", "predict", "Industry and energy", "A part is missing and the whole line stops. The forecast warns you weeks earlier and suggests how much to order.", "See the stock forecast"),
+          ("truck", "software", "Transport and logistics", "A driver is off sick at 8 a.m. The day is reorganised in one click and customers get their new time.", "See the planning tool"),
+          ("jewel", "site", "Luxury and retail", "Your product turns, opens and changes colour under your customer’s eyes, before they even visit the shop.", "See the 3D website"),
+          ("town", "automation", "Construction and property", "Hundreds of supplier invoices a month, each one checked against its order before anyone pays.", "See the invoice check"),
+          ("office", "fde", "Finance, law and consulting", "The right clause, in the right contract, with the page to prove it. Your confidential files stay under your access rules.", "See the company assistant"),
+          ("hotel", "responder", "Hotels, restaurants and leisure", "Guests write at 11 p.m. They get a real answer, and your team takes over when it matters.", "See the customer service")]
+def TD(n, k, sim, t, x, a): return f'<li class="td im-s{"" if n else " on"}"><img src="img/sim/{k}.webp" alt="" width="1024" height="683" loading="lazy"><div class="td-t"><h3><button type="button" aria-expanded="{"false" if n else "true"}">{t}</button></h3><div class="td-x"><p>{x}</p><a class="td-a" href="#try" data-sim="{sim}">{a}</a></div></div></li>'
+TRD = f'<section id="trades" class="blk"><h2>Made for your trade</h2><p class="wk-sub">Every field has its own daily headache. Here are six of them, and what we build for each.</p><ul class="tds">{"".join(TD(n, *x) for n, x in enumerate(TRADES))}</ul></section>\n'
 # reviews: immersive/reviews.json holds [{"stars": 5, "text": "...", "name": "...", "company": "..."}], only real ones, published with the client's agreement
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800l2.900 5.900 6.500.900-4.700 4.600 1.100 6.500L12 17.600l-5.800 3.100 1.100-6.500L2.600 9.600l6.500-.900z"/></svg>'
 def STARS(k): return "".join(('<i class="on">' if n < k else "<i>") + STAR + "</i>" for n in range(5))
@@ -276,7 +251,6 @@ RVS = f'''<section id="reviews" class="blk"><div class="rvs"><div><h2>Client rev
 FAQ_JS = 'import(process.argv[1]).then(m=>console.log(JSON.stringify(Object.fromEntries(Object.entries(m.FAQ).map(([l,d])=>[l,[20,7,3,8,25,22].map(i=>d.qa[i].slice(0,2))])))))'
 FQ = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", FAQ_JS, "file://" + os.path.abspath(R + "immersive/src/faq.js")]))
 json.dump({l: {a: b for x, y in zip(FQ["en"], FQ[l]) for a, b in zip(x, y)} for l in ("fr", "es", "ar")}, open(R + "i18n/faq.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-NUMS = '<ul class="nums">' + "".join(f'<li><b><span data-n="{n}">{n}</span>{"+" if n == 50 else ""}</b><span>{t}</span></li>' for n, t in [(len(SV), "specialities"), (len(SIM), "simulations to try"), (50, "sectors"), (4, "languages")]) + "</ul>"
 FAQS = '<section id="faq" class="blk"><h2>Frequent questions</h2><div class="fqs">' + "".join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in FQ["en"]) + "</div></section>\n"
 QZ = f'''<form class="qz" novalidate data-to="334service@gmail.com" data-endpoint="__FORM_ENDPOINT__">
       <div class="qz-b" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="{len(QS)+2}" aria-valuenow="1"><i></i></div>
@@ -296,6 +270,7 @@ QZ = f'''<form class="qz" novalidate data-to="334service@gmail.com" data-endpoin
       {NEXT}
       <span class="qz-sub" hidden>Contact request</span>
     </form>'''
+RDV = f'<a class="rdv" href="{CAL}" target="_blank" rel="noopener">{CALI}<span>Book an appointment</span></a>'
 HEAD_SEO = "\n".join(filter(None, [g(r'<meta property="og:type"[^>]*>'), g(r'<meta property="og:site_name"[^>]*>'), g(r'<meta property="og:title"[^>]*>'), g(r'<meta property="og:description"[^>]*>'), g(r'<meta property="og:image"[^>]*>'), g(r'<meta name="twitter:card"[^>]*>'), g(r'<!--redir-->.*?<!--/redir-->'), g(r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@type":"ProfessionalService".*?</script>'), GCS]))
 home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta name="description" content="([^"]*)"', src).group(1), HEAD_SEO + LDJS + "<!--FAQLD-->") + LOADER + header(True) + PROG + '<canvas id="gl" aria-hidden="true"></canvas>\n<main id="main">\n' + f'''<section class="hy" id="hero">
   <picture class="hy-bg"><source media="(max-aspect-ratio:4/5)" srcset="img/hero-334-m.webp"><img src="img/hero-334.webp" alt="334 in 3D between two chevrons, crossed by the signals of a neural network" width="1600" height="900" fetchpriority="high"></picture>
@@ -303,7 +278,7 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
   <div class="hy-top">
     <h1><span class="ln"><span>You command.</span></span><span class="ln"><span>The machine obeys.</span></span></h1>
     <div class="hy-r"><p>334 Services is an AI agency. You say what you need done, we build the machine that does it.</p>
-      <p class="h-cta"><a class="pill solid" href="#svc">Join the adventure</a> <a class="pill" href="#try">Try a simulation</a></p></div>
+      <p class="h-cta"><a class="pill solid" href="#svc">Join the adventure</a> <a class="pill" href="#try">Try a simulation</a> {RDV}</p></div>
   </div>
   <div class="hy-s"><button type="button" class="hy-pp" aria-label="Pause the animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M6 4h3v12H6zM11 4h3v12h-3z" fill="currentColor"/><path class="pg" d="M6 3.500l10 6.500-10 6.500z" fill="currentColor"/></svg></button></div>
 </section>
@@ -314,12 +289,11 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
     <p class="sv-note">Demo screens use simulated data</p>
   </div>
 </section>
-<div class="blk nums-w">{NUMS}</div>{TRD}{TRY}{BA}<section id="work" class="dk"><div class="blk">
+{TRD}{TRY}<section id="work" class="dk"><div class="blk">
   <h2>Work delivered</h2>
   <p class="wk-sub">Open the book and turn the pages, one project at a time.</p>
   <div class="bk" role="group" aria-label="Book of projects">{BOOKL}<div class="bk-end bk-p"><img src="logo-h.svg" alt="" width="163" height="26"><h3>The next page could be yours</h3><p>Tell us what your team would like to stop doing by hand.</p><a class="pill solid" href="#contact">Tell us about your project</a></div></div>
   <div class="nav2 bk-n"><button type="button" class="bk-prev" aria-label="Previous page">{LEFT}</button><span class="bk-pos" aria-live="polite"></span><button type="button" class="bk-next" aria-label="Next page">{RIGHT}</button></div>
-  {"".join(PD)}
 </div></section>
 {RVS}{FAQS}<section id="contact" class="blk">
   <div class="ct">
@@ -334,11 +308,11 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
   <p class="ab-p">334 Services is a startup specialised in AI. We bring together eight fields of expertise, and you keep one direct contact from the first exchange to the day it goes live.</p>
   <div class="ab3-c"><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195" loading="lazy">
     <p><b>Soufiane LACHGUER</b><span class="ab2-r">Founder and CEO of 334 Services</span><span>Data and AI engineer, forward deployed engineer</span></p><a class="pill" href="about.html">Full profile</a></div>
-  {FOOT}{IMN()}
+  {FOOT}{IMN([x[0] for x in TRADES])}
 </div></section>
 </main>
 {BAR("Let us talk about your project")}
-{TX}
+
 <script src="app.js" defer></script>
 </body>
 </html>
@@ -369,7 +343,7 @@ about = head("Soufiane Lachguer, your contact", "Data and AI engineer and forwar
   <ol class="acc">{ACC}</ol></section>
 <section class="blk"><p class="foot2">{FOOT}</p></section>
 </main>
-{TX}
+
 <script src="sub.js" defer></script>
 </body>
 </html>
@@ -380,34 +354,30 @@ open(R + "src/about.html", "w", encoding="utf-8").write(about)
 for d in SV:
     PAGE_SVC = True
     links = d["links"]
-    others = links[1:]  # the first link of the data source is the old quote page
-    btns = '<a class="pill solid" href="#request">Request this service</a> ' + ('<a class="pill" href="#simulation">Try the simulation</a> ' if d["slug"] in SIM else "") + "".join(f'<a class="pill" href="{h}">{t}</a> ' for h, t in others) + BOOK() + f' <button type="button" class="pill bk-add" data-add="{d["slug"]}" aria-pressed="false">{BAG}<span class="a0">Add to my selection</span><span class="a1">In my selection</span></button>'
-    proto = SIMU(d["slug"]) if d["slug"] in SIM else '<section class="blk"><h2>Prototype</h2><p class="h-cta"><a class="pill solid" href="forecast.html">Try the live demo</a></p></section>' if d["slug"] == "predict" else '<section class="blk"><h2>Prototype</h2><p class="ph">{Prototype to add: live demo, video or screenshots for this service}</p></section>'
+    others = [l for l in links[1:] if "quote" not in l[0]]  # the first link of the data source is the old quote page
+    btns = '<a class="pill solid" href="#request">Request this service</a> ' + ('<a class="pill" href="#simulation">Try the simulation</a> ' if d["slug"] in SIM else "") + "".join(f'<a class="pill" href="{h}">{t}</a> ' for h, t in others) + BOOK()
+    proto = SIMU(d["slug"]) + (SIMU("report", "Your reporting, ready before the meeting", "The whole group on one page: click a region, see what caused the gap, and get the committee report.", "reporting") if d["slug"] == "automation" else "")
     more = "".join(f'<a class="oc" href="{o["page"]}"><span>{o["name"]}</span><b>{o["h3"]}</b></a>' for o in SV if o["i"] != d["i"])
     title = plain(d["h3"])
     page = head(title, plain(d["pb"]), GCS) + header(False) + PROG + '<main id="main" class="sp">\n' + f'''<section class="blk sp-h">
   <a class="back" href="./#svc">All services</a>
   <p class="sv-n">{d["name"]}</p>
-  <h1>{d["h3"]}</h1>
-  <p class="lead">{d["pb"]}</p>
-  <p class="h-cta">{btns}</p><span class="cal-l" hidden>Meeting about: {{s}}</span>
+  <div class="sp-g"><h1>{d["h3"]}</h1>
+  <div><p class="lead">{d["pb"]}</p>
+  <p class="h-cta">{btns}</p></div></div><span class="cal-l" hidden>Meeting about: {{s}}</span>
 </section>
+{proto}
 <section class="dk"><div class="blk two">
   <div><h2>What you get</h2><ul class="dl">{d["dl"]}</ul></div>
   <div><h2>How it works</h2><ol class="steps">{d["steps"]}</ol></div>
 </div></section>
-<section class="blk sp-demo" data-demo="{d["i"]}">
-  <h2>See it run</h2>
-  <p class="sv-note2 tiny">Demo screens use simulated data</p>
-  <div class="dm" aria-hidden="true"><div class="mb"><div class="mb-s"><canvas class="dm-d" width="1280" height="800"></canvas></div><div class="mb-b"></div></div><div class="ip"><canvas class="dm-m" width="390" height="844"></canvas></div></div>
-</section>
-{XRAY2 if d["slug"] == "responder" else ""}{proto}
+{XRAY2 if d["slug"] == "responder" else ""}
 {REQ(d)}
 <section class="blk"><h2>Other services</h2><div class="oc-grid">{more}</div></section>
 <section class="blk">{FOOT}{IMN()}</section>
 </main>
 {BAR(d["name"])}
-{TX}
+
 <script src="sub.js" defer></script>
 </body>
 </html>

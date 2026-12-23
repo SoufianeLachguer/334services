@@ -22,6 +22,7 @@ IMMP = ("index.html", "about.html") + SVCP
 FULL = ("index.html", "forecast.html", "about.html") + SVCP
 SMALL = ("support.html", "privacy.html", "legal.html", "terms.html", "cookies.html")
 missing = set()
+SIMT = json.load(open(os.path.join(ROOT, "i18n", "sims.json"), encoding="utf-8"))  # titles of the simulations, written by immersive/gen_pages.py
 FAQT = json.load(open(os.path.join(ROOT, "i18n", "faq.json"), encoding="utf-8"))  # written by immersive/gen_pages.py from faq.js
 
 def langs_of(page): return LANGS
@@ -65,7 +66,7 @@ def tr_text(s, d):
 
 def ver(f): return hashlib.sha1(open(os.path.join(ROOT, f), "rb").read()).hexdigest()[:8]
 # browsers keep files 10 minutes: a content hash in the address stops a new page from loading an old style or script
-VER = {f: ver(f) for f in ("app.js", "sub.js", "site3d.js", "imm.css", "fx.css", "fx.js", "chat.js", "fonts/fonts.css", "fonts/imm.css")}
+VER = {f: ver(f) for f in ("app.js", "sub.js", "sims.js", "sims3d.js", "sims.css", "imm.css", "fx.css", "fx.js", "chat.js", "fonts/fonts.css", "fonts/imm.css")}
 def finish(s, lang, page, pdir):
     """Étapes communes : chemins, menu, SEO, langue, police arabe."""
     P = prefix(lang)
@@ -74,7 +75,7 @@ def finish(s, lang, page, pdir):
         s = s.replace('srcset="img/', f'srcset="{P}img/').replace('src="img/', f'src="{P}img/').replace('src="flags/', f'src="{P}flags/').replace('src="vendor/', f'src="{P}vendor/').replace('"logo.svg"', f'"{P}logo.svg"').replace('"logo-h.svg"', f'"{P}logo-h.svg"').replace('href="img/', f'href="{P}img/')
     IM = page in IMMP
     if IM and lang != "en":
-        for f in ("app.js", "sub.js", "site3d.js", "imm.css", "fonts/fonts.css", "fonts/imm.css", "fonts/mona-latin.woff2", "fonts/unbounded-latin.woff2", "img/hero-334.webp", "img/hero-334-m.webp"): s = s.replace(f'"{f}"', f'"{P}{f}"')
+        for f in ("app.js", "sub.js", "sims.js", "sims3d.js", "sims.css", "imm.css", "fonts/fonts.css", "fonts/imm.css", "fonts/mona-latin.woff2", "fonts/unbounded-latin.woff2", "img/hero-334.webp", "img/hero-334-m.webp"): s = s.replace(f'"{f}"', f'"{P}{f}"')
     if page != "index.html": s = s.replace('href="index.html#', 'href="./#')
     if IM and page != "index.html": s = re.sub(r"(<title>[^<]*)</title>", r"\1 | 334 Services</title>", s, count=1)
     s = s.replace('href="index.html"', 'href="./"')
@@ -107,7 +108,7 @@ def build(lang, page):
     if lang != "en" or page != "index.html": s = re.sub(r"<!--redir-->.*?<!--/redir-->\n?", "", s, flags=re.S)
     if lang != "en":
         t = json.load(open(os.path.join(ROOT, "i18n", lang + ".json"), encoding="utf-8"))
-        s = tr_text(s, {**FAQT[lang], **t["text"]})
+        s = tr_text(s, {**FAQT[lang], **SIMT[lang], **t["text"]})
         for en, x in t["js"].items(): s = s.replace(en, x)
         if page == "forecast.html":
             s = re.sub(r'const LOC = "en-GB";\nconst TX = \{.*?\n\};\n', lambda _: t["demo"], s, flags=re.S)
