@@ -276,9 +276,15 @@ def TD(n, k, sim, t, x, a): return f'<li class="td im-s{"" if n else " on"}"><im
 TRD = f'<section id="trades" class="blk"><h2>Made for your trade</h2><p class="wk-sub">Every field has its own daily headache. Here are six of them, and what we build for each.</p><ul class="tds">{"".join(TD(n, *x) for n, x in enumerate(TRADES))}</ul></section>\n'
 # reviews: immersive/reviews.json holds [{"stars": 5, "text": "...", "name": "...", "company": "..."}], only real ones, published with the client's agreement
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800l2.900 5.900 6.500.900-4.700 4.600 1.100 6.500L12 17.600l-5.800 3.100 1.100-6.500L2.600 9.600l6.500-.900z"/></svg>'
-def STARS(k): return "".join(('<i class="on">' if n < k else "<i>") + STAR + "</i>" for n in range(5))
+# a mark may end in a half: the star is then filled on half its width
+def STARS(k): return "".join(f'<i style="--f:{100 * max(0, min(1, k - n)):.0f}%">{STAR}{STAR.replace("<svg", '<svg class="sf"', 1)}</i>' for n in range(5))
 RV = json.load(open(R + "immersive/reviews.json", encoding="utf-8"))
-RVC = "".join(f'<li class="rv-c"><p class="rv-s" role="img" aria-label="{v["stars"]}/5">{STARS(v["stars"])}</p><p>{v["text"]}</p><b>{v["name"]}</b><span>{v["company"]}</span></li>' for v in RV)
+def REVIEW(v):
+    text = f'<p>{v["text"]}</p>' if v["text"] else ""
+    company = f'<span>{v["company"]}</span>' if v["company"] else ""
+    logo = f'<img src="{v["logo"][0]}" alt="" width="{v["logo"][1]}" height="{v["logo"][2]}" loading="lazy">' if v.get("logo") else ""
+    return f'<li class="rv-c"><p class="rv-n"><span class="rv-s" aria-hidden="true">{STARS(v["stars"])}</span><b>{v["stars"]:g}/5</b></p>{text}<p class="rv-w"><b><bdi>{v["name"]}</bdi></b>{logo}</p>{company}</li>'
+RVC = "".join(map(REVIEW, RV))
 RVS = f'''<section id="reviews" class="blk"><div class="rvs"><div><h2>Client reviews</h2><p class="wk-sub">{"What our clients say, with their agreement." if RV else "The first reviews are on their way. Each one will come from a real client, with their agreement."}</p></div>
   {f'<ul class="rv-l">{RVC}</ul>' if RV else f'<p class="rv-s" aria-hidden="true">{STARS(0)}</p>'}
   <a class="pill" href="mailto:334service@gmail.com">Leave a review</a></div></section>

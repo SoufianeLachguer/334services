@@ -1566,7 +1566,17 @@
   "ReLU": "ReLU",
   "Rotten Tomatoes": "Rotten Tomatoes",
   "Webhooks": "Webhooks",
-  "scikit-learn": "scikit-learn"
+  "scikit-learn": "scikit-learn",
+  "SNCF Voyageurs, DG Transilien": "SNCF Voyageurs, DG Transilien",
+  "SNCF Voyageurs, DG TER": "SNCF Voyageurs, DG TER",
+  "Roméo R.": "Roméo R.",
+  "Akram B.": "Akram B.",
+  "Chris A.": "Chris A.",
+  "Yasmine L.": "Yasmine L.",
+  "4/5": "4/5",
+  "3.5/5": "3,5/5",
+  "4.5/5": "4,5/5",
+  "3/5": "3/5"
  },
  "js": {
   "Please enter your name.": "Indique su nombre.",

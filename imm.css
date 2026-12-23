@@ -693,3 +693,9 @@ dialog.pj{background:var(--pn)}dialog.pj::backdrop{background:rgba(23,42,57,.6)}
 @media(max-width:800px){.bk-m .bk-c img[src*="client-ter"]{height:2.2rem!important}.bk-m .bk-c img[src*=confidential]{height:3.8rem!important}.bk-r{gap:.7rem}.bk-r dd{font-size:1.15rem}.bk-r dt{font-size:.78rem}}
 .bk{--h:clamp(42rem,80svh,46rem)}
 @media(max-width:800px){.bk{--h:75rem!important}.bk .bk-m .vd-w{max-width:15rem}.bk-m .vd-s{font-size:.82rem}}
+
+/* client reviews: half stars and the mark in figures */
+.rv-s i{position:relative;display:block}.rv-s .sf{position:absolute;inset:0;fill:var(--iv);clip-path:inset(0 calc(100% - var(--f)) 0 0)}[dir=rtl] .rv-s .sf{clip-path:inset(0 0 0 calc(100% - var(--f)))}
+.rv-n{display:flex;align-items:center;gap:.7rem;margin:0 0 .7rem}.rv-c .rv-s i{width:1.5rem;height:1.5rem}.rv-n b{font-variant-numeric:tabular-nums;direction:ltr}.rv-c>span{color:var(--gr);font-size:.95rem}@media(min-width:1000px){.rv-l{grid-template-columns:repeat(4,1fr)}}
+.rv-c .rv-n .rv-s{display:flex;gap:.2rem}
+.rv-w{display:flex;align-items:center;gap:.9rem;min-height:1.9rem;margin:0}.rv-w img{height:1.7rem;width:auto}
