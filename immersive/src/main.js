@@ -7,6 +7,7 @@ import { initUX } from "./ux.js";
 import { initHero } from "./hero.js";
 import { initContact } from "./contact.js";
 import { initTry } from "./sim.js";
+import { initMicro } from "./micro.js";
 
 const root = document.documentElement;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -34,11 +35,7 @@ function spy() {
 }
 addEventListener("scroll", spy, { passive: true }); addEventListener("load", spy); spy();
 navL.forEach((a) => a.addEventListener("click", () => { navL.forEach((b) => b.classList.toggle("on", b === a)); }));
-if (!RM && "IntersectionObserver" in window) {
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: 0.15 });
-  $$(".blk h2, .pr, .c-mail, .c-p").forEach((e) => { e.classList.add("rv"); io.observe(e) });
-}
-initUX(); initHero(); initContact(); initTry();
+initUX(); initHero(); initContact(); initTry(); initMicro();
 /* ---------- project detail dialog ---------- */
 const pjDlg = document.createElement("dialog"); pjDlg.className = "pj"; pjDlg.setAttribute("data-lenis-prevent", ""); document.body.appendChild(pjDlg);
 const pjClose = () => pjDlg.close();

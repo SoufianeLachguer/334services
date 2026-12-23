@@ -12,7 +12,9 @@ export function initCombo(box, onPick = () => {}) {
   sec.addEventListener("click", all); sec.addEventListener("focus", () => { if (sec.matches(":focus-visible") && !down) all(); });
   let down = false; addEventListener("pointerdown", () => { down = true; }, true); addEventListener("keydown", () => { down = false; }, true);
   sec.addEventListener("input", () => { filter(sec.value); open(true); act = -1; op.forEach((x) => { x.classList.remove("a"); x.setAttribute("aria-selected", "false"); }); onPick(); });
-  sec.addEventListener("blur", () => open(false));
+  /* closes when the pointer or the focus goes elsewhere, never on blur alone: on a phone, touching an option blurs the field first */
+  document.addEventListener("pointerdown", (e) => { if (!box.contains(e.target)) open(false); }, true);
+  box.addEventListener("focusout", (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) open(false); });
   sec.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (lb.hidden) open(true); mark(act < 0 && e.key === "ArrowUp" ? -1 : act + (e.key === "ArrowDown" ? 1 : -1)); }
     else if (e.key === "Enter" && !lb.hidden && act >= 0) { e.preventDefault(); pick(vis()[act]); }

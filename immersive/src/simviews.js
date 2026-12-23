@@ -28,7 +28,7 @@ function talk(o, log) {
 
 /* 1. a website with its assistant */
 export function responder(o) {
-  const { b, u, d, T } = o, X = u.x, site = el("div", "v-site"), nav = el("div", "v-nav"), hero = el("div", "v-hero"), of = el("div", "v-of");
+  const { b, u, d, T } = o, X = u.x, site = el("div", "v-site"), nav = el("div", "v-nav"), hero = el("div", "v-hero im-s"), of = el("div", "v-of");
   add(nav, logo(o), el("b", "", o.co)); T.slice(1).forEach((t) => nav.append(el("span", "v-nl", t))); const bk = el("button", "v-cta", u.book); nav.append(bk);
   const img = el("img"); img.src = o.img; img.alt = ""; add(hero, img, add(el("div", "v-ht"), el("h3", "", T[0]), el("p", "", T.slice(1).join(", ") + ".")));
   T.slice(1).forEach((t) => add(of, add(el("div"), svg(IC.ok), el("b", "", t)))); add(site, nav, hero, of);
@@ -48,7 +48,7 @@ export function responder(o) {
 
 /* 2. questions on the documents, with the page open next to the answer */
 export function fde(o) {
-  const { b, u, d } = o, X = u.x, side = el("div", "v-fs"), mid = el("div", "v-fc"), doc = el("div", "v-doc"), log = el("div", "v-log"), chips = el("div", "v-chips");
+  const { b, u, d } = o, X = u.x, side = el("div", "v-fs"), mid = el("div", "v-fc"), doc = el("div", "v-doc im-s"), log = el("div", "v-log"), chips = el("div", "v-chips");
   const name = (r) => r[2].split(/[,،]/)[0], kinds = ["pdf", "doc", "xls", "pdf"], files = [name(d.d[0]), name(d.d[1]), u.x.tb, o.T[1]];
   side.append(el("b", "", X.files)); const F = files.map((n, i) => { const e = add(el("button", "v-f"), el("i", kinds[i], kinds[i].toUpperCase()), el("span", "", n)); e.onclick = () => open(i); side.append(e); return e; });
   function open(i, r) {
@@ -64,7 +64,7 @@ export function fde(o) {
 
 /* 3. a business application: board and schedule */
 export function software(o) {
-  const { b, u, d } = o, X = u.x, side = el("div", "v-as"), main = el("div", "v-am"), top = el("div", "v-at"), img = el("img"), kp = el("div", "v-kp"), vb = el("div", "v-bd"), vs = el("div", "v-sc"); img.src = o.img; img.alt = "";
+  const { b, u, d } = o, X = u.x, side = el("div", "v-as"), main = el("div", "v-am"), top = el("div", "v-at im-s"), img = el("img"), kp = el("div", "v-kp"), vb = el("div", "v-bd"), vs = el("div", "v-sc"); img.src = o.img; img.alt = "";
   add(side, add(el("div", "v-an"), logo(o), el("b", "", o.co))); const tabs = X.tabs.map((t, i) => { const e = add(el("button"), svg(i ? IC.cal : IC.board), el("span", "", t)); e.onclick = () => show(i); side.append(e); return e; });
   const show = (i) => { tabs.forEach((e, k) => e.setAttribute("aria-pressed", k === i)); vb.hidden = i !== 0; vs.hidden = i !== 1; };
   add(top, img, add(el("div"), el("b", "", o.T[0]), el("span", "", fmt(new Date(), { weekday: "long", day: "numeric", month: "long" }))));
@@ -87,7 +87,7 @@ export function software(o) {
 /* 4. an e-mail that turns into a table row, a calendar entry and a reply */
 export function automation(o) {
   const { b, u, d } = o, X = u.x, [cl, su, tx, ty, de] = d.m, ml = el("article", "v-ml"), fl = el("div", "v-fl"), out = el("div", "v-out"), run = el("button", "v-cta", u.run), im = el("img"), av = el("span", "v-av", ini(cl)); im.src = o.img; im.alt = ""; out.setAttribute("aria-live", "polite");
-  add(ml, el("h3", "", su), add(el("div", "v-fr"), av, add(el("p"), el("b", "", cl), el("small", "", "09:12"))), el("p", "", tx), add(el("div", "v-atc"), im, add(el("span"), svg(IC.clip), X.att)), run);
+  add(ml, el("h3", "", su), add(el("div", "v-fr"), av, add(el("p"), el("b", "", cl), el("small", "", "09:12"))), el("p", "", tx), add(el("div", "v-atc im-s"), im, add(el("span"), svg(IC.clip), X.att)), run);
   const N = [["mail", "#ea4335"], ["ai", "#7c3aed"], ["table", "#188038"], ["cal", "#1a73e8"], ["reply", "#f59e0b"]].map(([k, c], i) => { const n = add(el("div", "v-n"), svg(IC[k]), el("span", "", X.nodes[i])); n.style.setProperty("--n", c); fl.append(n); return n; });
   out.append(el("p", "v-hint", X.wait)); add(b, ml, add(el("div", "v-wf"), fl, out)); const lit = async (i) => { N[i].classList.add("go"); await wait(650); N[i].classList.replace("go", "ok"); };
   const box = (c, t, i) => { const e = add(el("div", "v-bx " + c), add(el("b"), svg(i), t)); out.append(e); return e; }, dy = days(3)[2];
@@ -101,7 +101,7 @@ export function automation(o) {
 
 /* 5. a twelve-second 3D ad: photo, product in space, layers, end card */
 export function film(o) {
-  const { b, u, T } = o, X = u.x, bar = el("div", "v-fb"), ad = el("div", "v-ad"), q = (c, ...k) => add(el("div", c), ...k), im = () => { const i = el("img"); i.src = o.img; i.alt = ""; return i; };
+  const { b, u, T } = o, X = u.x, bar = el("div", "v-fb"), ad = el("div", "v-ad im-s"), q = (c, ...k) => add(el("div", c), ...k), im = () => { const i = el("img"); i.src = o.img; i.alt = ""; return i; };
   const bg = add(el("div", "a-bg"), im()), col = el("div", "a-co"), st = el("div", "a-st"), dash = el("div", "a-d"), ph = el("div", "a-p"), hd = el("p", "a-h"), end = q("a-e", logo(o), el("b", "", o.co), el("p", "", u.ad[3]), el("span", "a-btn", u.adc)), tl = el("i", "a-t"); ad.setAttribute("role", "img"); ad.setAttribute("aria-label", u.ad.join(" "));
   const bars = q("a-bars"), B = [34, 48, 41, 60, 55, 74, 92].map((h) => { const i = el("i"); bars.append(i); return [i, h]; }), L = [q("a-hero", im(), el("b", "", T[0])), q("a-side", logo(o), el("i"), el("i"), el("i"), el("i")), q("a-ch", el("small", "", X.ad2), bars), q("a-l", ...T.slice(1).map((t) => q("", el("i"), el("span", "", t))))];
   add(dash, ...L); add(ph, q("a-ps", im(), el("b", "", o.co), el("span", "", T[1]), el("span", "", T[2]), el("em", "", u.book))); const f1 = q("a-f one", svg(IC.ok), el("span", "", X.conf)), f2 = q("a-f two", svg(IC.cal), el("span", "", fmt(days(2)[1], { weekday: "long", day: "numeric", month: "long" }))); add(st, dash, ph, f1, f2); add(ad, bg, col, st, hd, end, tl);

@@ -2,6 +2,7 @@ import { makeScreens } from "./screens.js";
 import { initUX } from "./ux.js";
 import { initSim } from "./sim.js";
 import { initRequest } from "./request.js";
+import { initMicro } from "./micro.js";
 const $ = (s, r = document) => r.querySelector(s);
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const root = document.documentElement;
@@ -13,6 +14,7 @@ addEventListener("scroll", upd, { passive: true }); upd();
 initUX();
 initSim();
 initRequest();
+initMicro();
 const wrap = $(".sp-demo");
 if (wrap) {
   const idx = +wrap.dataset.demo, sc = makeScreens(T), a = $(".dm-d", wrap).getContext("2d"), b = $(".dm-m", wrap).getContext("2d");

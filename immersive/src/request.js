@@ -1,30 +1,15 @@
-/* "Request this service": two fields, two questions, sent straight to our mailbox.
-   The check is drawn only when the form service confirms; otherwise the same answers open in an e-mail. */
+/* "Request this service": your details, one question about the service, the timing, then a summary to send. */
+import { MAIL, answers, answered, initOther, initTicks, initSteps, initSend } from "./forms.js";
+import { basketNames } from "./micro.js";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const MAIL = /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/;
 export function initRequest() {
-  const f = $(".rq"); if (!f) return;
-  const bt = $(".rq-b", f), say = $(".rq-s", f), no = $(".rq-no", f), E = f.elements, url = f.dataset.endpoint; let state = "";
-  const set = (s) => { state = s; bt.dataset.s = s; bt.setAttribute("aria-disabled", !!s); };
+  const f = $(".rq"); if (!f) return; const E = f.elements; f.dataset.name = $(".sp-h .sv-n").textContent.trim();
   const bad = (n, on) => { $(`[data-e="${n}"]`, f).hidden = !on; if (E[n] && E[n].setAttribute) E[n].setAttribute("aria-invalid", on); return on; };
-  const picked = (s) => $$("input:checked", s).map((i) => i.nextElementSibling.textContent);
-  const rows = () => [[$("[data-l=company]", f).textContent, E.company.value.trim()], [$("[data-l=email]", f).textContent, E.email.value.trim()], ...$$("[data-q]", f).map((s) => [$("legend", s).textContent, picked(s).join(", ")])];
-  ["company", "email"].forEach((n) => E[n].addEventListener("input", () => bad(n, false))); f.addEventListener("change", () => bad("pick", false));
-  f.addEventListener("submit", async (e) => {
-    e.preventDefault(); if (state) return;
-    const a = bad("company", !E.company.value.trim()), b = bad("email", !MAIL.test(E.email.value.trim())), q = $$("[data-q]", f).find((s) => !picked(s).length), c = bad("pick", !!q);
-    if (a) return E.company.focus(); if (b) return E.email.focus(); if (c) return $("input", q).focus();
-    no.hidden = true; say.textContent = ""; set("go"); let ok = false;
-    const r = rows(), sub = f.dataset.service + " : " + E.company.value.trim(), t0 = Date.now();
-    if (!E._honey.value && url) {
-      const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000);
-      try {
-        const x = await fetch(url, { method: "POST", signal: ac.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: sub, _template: "table", _captcha: "false", email: E.email.value.trim(), Service: f.dataset.service, ...Object.fromEntries(r) }) });
-        ok = x.ok && String((await x.json()).success) === "true";
-      } catch (_) {} clearTimeout(tm);
-    }
-    await new Promise((z) => setTimeout(z, Math.max(0, 900 - (Date.now() - t0))));
-    if (ok) { set("ok"); say.textContent = $(".rq-ok", f).textContent; $$("input", f).forEach((i) => { i.disabled = true; }); return; }
-    set(""); no.hidden = false; $("a", no).href = `mailto:${f.dataset.to}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(r.map((x) => x.join(" : ")).join("\r\n"))}`; $("a", no).focus();
-  });
+  const rows = () => [["Service", f.dataset.service], ...basketNames().filter((r) => r[1] !== f.dataset.name), [$("[data-l=company]", f).textContent, E.company.value.trim()], [$("[data-l=email]", f).textContent, E.email.value.trim()], ...$$("[data-q]", f).map((s) => [$("legend", s).textContent, answers(s).join(", ")])];
+  const valid = (s, n) => (n === 0 ? !!E.company.value.trim() && MAIL.test(E.email.value.trim()) : s.dataset.q ? answered(s) : true);
+  const check = (s, n) => { if (n) return !bad("pick", !answered(s)); const a = bad("company", !E.company.value.trim()), b = bad("email", !MAIL.test(E.email.value.trim())); if (a) E.company.focus(); else if (b) E.email.focus(); return !a && !b; };
+  const st = initSteps(f, valid, check, (n, last) => { if (n === last) $(".rq-l", f).replaceChildren(...rows().filter((r) => r[1]).map(([k, v]) => { const d = document.createElement("div"), a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = k === "Service" ? $("[data-l=service]", f).textContent : k; b.textContent = k === "Service" ? f.dataset.name : v; b.dir = "auto"; d.append(a, b); return d; })); });
+  initOther(f, () => { bad("pick", false); st.ready(); }); initTicks(f); ["company", "email"].forEach((n) => E[n].addEventListener("input", () => bad(n, false)));
+  const send = initSend(f, () => f.dataset.service + " : " + E.company.value.trim(), rows);
+  f.addEventListener("submit", (e) => { e.preventDefault(); if (st.step()) send(); });
 }
