@@ -14,9 +14,9 @@ def inner(tag, cls, x):
     m = re.search(r'<%s class="%s">(.*?)</%s>' % (tag, cls, tag), x, re.S); return m.group(1) if m else ""
 def plain(x): return re.sub(r"<[^>]+>", "", x).replace("&amp;", "&").strip()
 
-SLUG = {"s-fde": "fde", "s-software": "software", "s-responder": "responder", "s-predict": "predict", "s-auto": "automation", "s-site": "site", "s-seo": "seo"}
+SLUG = {"s-fde": "fde", "s-software": "software", "s-responder": "responder", "s-predict": "predict", "s-auto": "automation", "s-site": "site", "s-seo": "seo", "s-saas": "saas-3d"}
 svcs = re.findall(r'<article class="svc[^"]*" id="(s-[a-z]+)">(.*?)</article>', src, re.S)
-assert len(svcs) == 7
+assert len(svcs) == 8
 SV = []
 for i, (sid, x) in enumerate(svcs):
     x2 = re.sub(r"<svg.*?</svg>", "", x, flags=re.S)
@@ -105,9 +105,11 @@ XRAY = f'''<section id="inside" class="dk"><div class="blk xr-g">
   <div class="xr"><div class="xr-s" aria-hidden="true"><div class="xr-i">{XL}</div></div><ol class="xr-l">{XR}</ol></div>
 </div></section>
 '''
+SIMS = ("fde", "software", "responder", "automation", "saas-3d")
+SL = lambda d: f' <a class="pill" href="{d["page"]}#simulation">Try the simulation</a>' if d["slug"] in SIMS else ""
 S, CC, CP, PD = [], [], [], []
 for d in SV:
-    S.append(f'<article class="sv-item" data-i="{d["i"]}" id="{d["sid"]}"><p class="sv-n">{d["name"]}</p><h3>{d["h3"]}</h3><p class="sv-pb">{d["pb"]}</p><p class="sv-go"><a class="pill" href="{d["page"]}">Discover this service</a></p></article>')
+    S.append(f'<article class="sv-item" data-i="{d["i"]}" id="{d["sid"]}"><p class="sv-n">{d["name"]}</p><h3>{d["h3"]}</h3><p class="sv-pb">{d["pb"]}</p><p class="sv-go"><a class="pill" href="{d["page"]}">Discover this service</a>{SL(d)}</p></article>')
 for i, (img, alt, t) in enumerate(projs):
     h3 = re.search(r"<h3>(.*?)</h3>", t, re.S).group(1); need = re.search(r'<p class="need">(.*?)</p>', t, re.S).group(1)
     tm = re.search(r'<ul class="tools">(.*?)</ul>', t, re.S); tools = re.findall(r"<li>(.*?)</li>", tm.group(1), re.S) if tm else ["Python", "Forecast"]
@@ -157,6 +159,49 @@ QS = [("Where does your team lose the most time?", "Several answers possible", T
       ("What matters most to you?", "", False, [("Saving time", "automation:1"), ("Getting more customers", "responder:1 seo:1 site:1"), ("Deciding with reliable figures", "predict:2 automation:1"), ("Offering something innovative", "software:2 fde:1")])]
 QF = "".join(f'<fieldset class="qz-s" data-q="{n}" hidden><legend>{q}</legend>' + (f'<p class="qz-h">{h}</p>' if h else "") + '<div class="qz-o">' + "".join(f'<label><input type="{"checkbox" if m else "radio"}" name="q{n}" data-w="{w}"><span>{t}</span></label>' for t, w in o) + '</div></fieldset>' for n, (q, h, m, o) in enumerate(QS))
 QR = "".join(f'<a class="qz-r" data-r="{d["slug"]}" href="{d["page"]}" hidden><b>{d["name"]}</b><span>{d["h3"]}</span></a>' for d in SV)
+def COMBO(k):
+    """Sector field shared by the contact form and the simulations."""
+    return f'''<div class="qz-f cb"><label for="{k}-sec">Business sector</label><input id="{k}-sec" type="text" name="sector" role="combobox" aria-expanded="false" aria-controls="{k}-lb" aria-autocomplete="list" autocomplete="off" placeholder="Choose or search" maxlength="80">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <ul id="{k}-lb" role="listbox" aria-label="Business sector" data-lenis-prevent hidden>{"".join(f'<li role="option" id="{k}-o{i}" aria-selected="false">{x}</li>' for i, x in enumerate(SECT))}</ul><p class="qz-n" hidden>No match. We will keep the sector you typed.</p></div>'''
+CALI = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 5h13v11.500h-13zM3.500 8.500h13M7 3v3.500M13 3v3.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+def BOOK(solid=False): return f'<a class="pill{" solid" if solid else ""}" href="{CAL}" target="_blank" rel="noopener">{CALI}Book an appointment</a>'
+# on-the-spot simulations (immersive/src/sim.js): one per service that can be shown with only a company name and a sector
+SIM = {"fde": "Ask questions to an assistant that reads your company documents and quotes its source.", "software": "Move tasks forward on a follow-up board made for your team.",
+       "responder": "Talk to the assistant your customers would find on your website, and book an appointment with it.", "automation": "Watch an e-mail being read, sorted and answered, with your approval at the end.", "saas-3d": "Watch a 3D ad preview with the name of your company, in landscape or vertical format."}
+def SIMU(k): return f'''<section class="blk" id="simulation"><h2>Try it with your company</h2>
+  <p class="ab-p">{SIM[k]}</p>
+  <div class="sm" data-sim="{k}"><form class="sm-f qz" novalidate>
+    <div><label class="qz-f"><span>Company name</span><input type="text" name="company" autocomplete="organization" maxlength="60"></label><p class="qz-e" data-e="company" hidden>Enter the name of your company.</p></div>
+    <div>{COMBO("sm")}<p class="qz-e" data-e="sector" hidden>Choose or type your sector.</p></div>
+    <button type="submit" class="pill solid">Start the simulation</button></form>
+    <div class="sm-o" tabindex="-1" hidden></div></div>
+  <p class="tiny">Simulation with invented answers. What you type here stays in your browser.</p></section>'''
+# request form (immersive/src/request.js): two fields, one question about the service, one about timing
+ASK = {"fde": ("What should we work on with your team?", ["Questions about our documents", "AI agents for repeated tasks", "Connecting AI to our tools", "Training the team"]),
+       "software": ("What should the software do?", ["Follow orders or files", "Plan teams and schedules", "Replace our Excel files", "Give customers their own area"]),
+       "responder": ("Where do your customers write to you?", ["On our website", "By e-mail", "On WhatsApp", "On social networks"]),
+       "predict": ("What do you want to anticipate?", ["Sales or demand", "Stock levels", "Staff needed", "Delays or breakdowns"]),
+       "automation": ("What takes up the most time?", ["Preparing reports", "Invoices and data entry", "Following up e-mails", "Copying from one tool to another"]),
+       "site": ("What do you need?", ["A first website", "A redesign of our website", "An animated 3D page", "An online shop"]),
+       "seo": ("What do you want to improve?", ["Our position on Google", "Being quoted by AI assistants", "Local searches and maps", "The content of our pages"]),
+       "saas-3d": ("Where will the ad be shown?", ["On our website", "On LinkedIn", "On Instagram or TikTok", "On YouTube"])}
+WHEN = ("When would you like to start?", ["As soon as possible", "In the next three months", "We are still exploring"])
+def REQ(d):
+    q = lambda n, t, o, m: f'<fieldset data-q="{n}"><legend>{t}</legend>' + ('<p class="qz-h">Several answers possible</p>' if m else "") + '<div class="qz-o">' + "".join(f'<label><input type="{"checkbox" if m else "radio"}" name="rq{n}"><span>{x}</span></label>' for x in o) + "</div></fieldset>"
+    return f'''<section class="blk" id="request"><h2>Request this service</h2>
+  <p class="ab-p">Two fields and two questions. Your request reaches us directly.</p>
+  <form class="qz rq" novalidate data-to="334service@gmail.com" data-endpoint="__FORM_ENDPOINT__" data-service="{plain(d["name"])}">
+    <div class="rq-g"><div><label class="qz-f"><span data-l="company">Company name</span><input type="text" name="company" autocomplete="organization" maxlength="120"></label><p class="qz-e" data-e="company" hidden>Enter the name of your company.</p></div>
+    <div><label class="qz-f"><span data-l="email">Work e-mail</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="160"></label><p class="qz-e" data-e="email" hidden>Enter a valid e-mail address, for example name@company.com.</p></div></div>
+    {q(0, *ASK[d["slug"]], True)}{q(1, *WHEN, False)}
+    <p class="rq-h" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></p>
+    <p class="qz-e" data-e="pick" hidden>Choose an answer to each question.</p>
+    <button type="submit" class="rq-b"><span class="rl">Send my request</span><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="rg" cx="28" cy="28" r="20" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/><path class="rk" d="M18 29l7 7 14-15" fill="none" stroke="#fc563c" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rd" aria-hidden="true">Request sent</span></button>
+    <p class="rq-s" role="status"></p><span class="rq-ok" hidden>Your request has been sent. We will reply by e-mail.</span>
+    <div class="rq-no" role="alert" hidden><p>The request could not be sent. Your answers are kept: send them by e-mail instead.</p><a class="pill" href="mailto:334service@gmail.com">Send by e-mail</a></div>
+    <p class="tiny">Your answers are sent through FormSubmit and used only to reply to you. <a href="privacy.html">Privacy</a></p>
+  </form></section>'''
 QZ = f'''<form class="qz" novalidate data-to="334service@gmail.com">
       <div class="qz-b" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="{len(QS)+2}" aria-valuenow="1"><i></i></div>
       <fieldset class="qz-s on"><legend>Your company</legend>
@@ -164,9 +209,7 @@ QZ = f'''<form class="qz" novalidate data-to="334service@gmail.com">
         <p class="qz-e" data-e="company" hidden>Enter the name of your company.</p>
         <label class="qz-f"><span>Work e-mail</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="160"></label>
         <p class="qz-e" data-e="email" hidden>Enter a valid e-mail address, for example name@company.com.</p>
-        <div class="qz-f cb"><label for="qz-sec">Business sector</label><input id="qz-sec" type="text" name="sector" role="combobox" aria-expanded="false" aria-controls="qz-lb" aria-autocomplete="list" autocomplete="off" placeholder="Search for a sector" maxlength="80">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <ul id="qz-lb" role="listbox" aria-label="Business sector" hidden>{"".join(f'<li role="option" id="qz-o{i}" aria-selected="false">{x}</li>' for i, x in enumerate(SECT))}</ul><p class="qz-n" hidden>No match. We will keep the sector you typed.</p></div>
+        {COMBO("qz")}
         <p class="qz-e" data-e="sector" hidden>Choose or type your sector.</p></fieldset>
       {QF}
       <fieldset class="qz-s qz-end" hidden><legend>The best starting point for you</legend>
@@ -184,14 +227,14 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
   <canvas class="hy-gl" aria-hidden="true"></canvas>
   <div class="hy-top">
     <h1><span class="ln"><span>Your repetitive work</span></span><span class="ln"><span>ends here.</span></span></h1>
-    <div class="hy-r"><p>334 Services is an AI agency. Seven specialities, one advisor from the first exchange to follow-up.</p>
-      <p class="h-cta"><a class="pill solid" href="#svc">See the services</a> <a class="pill" href="#contact">Contact us</a></p></div>
+    <div class="hy-r"><p>334 Services is an AI agency. Eight specialities, one advisor from the first exchange to follow-up.</p>
+      <p class="h-cta">{BOOK(True)} <a class="pill" href="#svc">See the services</a></p></div>
   </div>
   <div class="hy-s"><button type="button" class="hy-pp" aria-label="Pause the animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M6 4h3v12H6zM11 4h3v12h-3z" fill="currentColor"/><path class="pg" d="M6 3.500l10 6.500-10 6.500z" fill="currentColor"/></svg></button></div>
 </section>
 <section id="svc">
   <div class="sv-stick">
-    <div class="sv-h"><h2>Our services</h2><p>Seven ways we can help you. Use the arrows to see them all.</p></div>
+    <div class="sv-h"><h2>Our services</h2><p>Eight ways we can help you. Use the arrows to see them all.</p></div>
     <div class="sv-band"><div class="sv-list">{"".join(S)}</div><div class="nav2 sv-nav"><button type="button" class="sv-prev" aria-label="Previous service">{LEFT}</button><button type="button" class="sv-next" aria-label="Next service">{RIGHT}</button></div></div>
     <p class="sv-note">Demo screens use simulated data</p>
   </div>
@@ -214,7 +257,7 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
 </section>
 <section id="about" class="dk"><div class="blk ab3">
   <h2>About</h2>
-  <p class="ab-p">334 Services is an AI startup of fewer than 20 people. Seven specialities, with projects already delivered in rail transport, forecasting and AI automation.</p>
+  <p class="ab-p">334 Services is an AI startup of fewer than 20 people. Eight specialities, with projects already delivered in rail transport, forecasting and AI automation.</p>
   <div class="ab3-c"><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195" loading="lazy">
     <p><b>Soufiane LACHGUER</b><span class="ab2-r">Founder and CEO of 334 Services</span><span>Data and AI engineer, forward deployed engineer</span></p><a class="pill" href="about.html">Full profile</a></div>
   {FOOT}
@@ -242,7 +285,7 @@ about = head("Soufiane Lachguer, your contact", "Data and AI engineer and forwar
       <ul class="ab-ul">{uls[0]}</ul>
       <h2 class="h3like">Tools and languages</h2>
       <ul class="ab-ul">{uls[1]}</ul>
-      <p class="h-cta"><a class="pill solid" href="{CAL}">Book 15 minutes</a> <a class="pill" href="quote.html">Request a quote</a></p>
+      <p class="h-cta">{BOOK(True)} <a class="pill" href="service-responder.html#simulation">Try a simulation</a></p>
     </div>
   </div>
 </section>
@@ -262,8 +305,9 @@ open(R + "src/about.html", "w", encoding="utf-8").write(about)
 for d in SV:
     PAGE_SVC = True
     links = d["links"]
-    qa = links[0]; others = links[1:]
-    btns = f'<a class="pill solid" href="{qa[0]}">{qa[1]}</a> ' + "".join(f'<a class="pill" href="{h}">{t}</a> ' for h, t in others) + f'<a class="pill" href="{CAL}">Book 15 minutes</a>'
+    others = links[1:]  # the first link of the data source is the old quote page
+    btns = '<a class="pill solid" href="#request">Request this service</a> ' + ('<a class="pill" href="#simulation">Try the simulation</a> ' if d["slug"] in SIM else "") + "".join(f'<a class="pill" href="{h}">{t}</a> ' for h, t in others) + BOOK()
+    proto = SIMU(d["slug"]) if d["slug"] in SIM else '<section class="blk"><h2>Prototype</h2><p class="h-cta"><a class="pill solid" href="forecast.html">Try the live demo</a></p></section>' if d["slug"] == "predict" else '<section class="blk"><h2>Prototype</h2><p class="ph">{Prototype to add: live demo, video or screenshots for this service}</p></section>'
     more = "".join(f'<a class="oc" href="{o["page"]}"><span>{o["name"]}</span><b>{o["h3"]}</b></a>' for o in SV if o["i"] != d["i"])
     title = plain(d["h3"])
     page = head(title, plain(d["pb"]), GCS) + header(False) + PROG + '<main id="main" class="sp">\n' + f'''<section class="blk sp-h">
@@ -282,9 +326,10 @@ for d in SV:
   <p class="sv-note2 tiny">Demo screens use simulated data</p>
   <div class="dm" aria-hidden="true"><div class="mb"><div class="mb-s"><canvas class="dm-d" width="1280" height="800"></canvas></div><div class="mb-b"></div></div><div class="ip"><canvas class="dm-m" width="390" height="844"></canvas></div></div>
 </section>
-{XRAY2 if d["slug"] == "responder" else ""}<section class="blk"><h2>Prototype</h2><p class="ph">{{Prototype to add: live demo, video or screenshots for this service}}</p></section>
+{XRAY2 if d["slug"] == "responder" else ""}{proto}
+{REQ(d)}
 <section class="blk"><h2>Other services</h2><div class="oc-grid">{more}</div></section>
-<section class="blk"><h2>Tell me where your team loses time</h2><p class="h-cta"><a class="pill solid" href="quote.html">Request a quote</a> <a class="pill" href="{CAL}">Book a call</a></p>{FOOT}</section>
+<section class="blk">{FOOT}</section>
 </main>
 {TX}
 <script src="sub.js" defer></script>

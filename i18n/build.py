@@ -17,9 +17,9 @@ FLAG = {"fr": "fr", "en": "gb", "es": "es", "ar": "sa"}
 NAME = {"fr": "Français", "en": "English", "es": "Español", "ar": "العربية"}
 CODE = {"fr": "FR", "en": "EN", "es": "ES", "ar": "AR"}
 ARIA = {"fr": "Langue : Français", "en": "Language: English", "es": "Idioma: Español", "ar": "اللغة: العربية"}
-SVCP = tuple("service-%s.html" % k for k in ("fde", "software", "responder", "predict", "automation", "site", "seo"))
+SVCP = tuple("service-%s.html" % k for k in ("fde", "software", "responder", "predict", "automation", "site", "seo", "saas-3d"))
 IMMP = ("index.html", "about.html") + SVCP
-FULL = ("index.html", "forecast.html", "quote.html", "about.html") + SVCP
+FULL = ("index.html", "forecast.html", "about.html") + SVCP
 SMALL = ("support.html", "privacy.html", "legal.html", "terms.html", "cookies.html")
 missing = set()
 
@@ -64,7 +64,7 @@ def tr_text(s, d):
 
 def ver(f): return hashlib.sha1(open(os.path.join(ROOT, f), "rb").read()).hexdigest()[:8]
 # browsers keep files 10 minutes: a content hash in the address stops a new page from loading an old style or script
-VER = {f: ver(f) for f in ("app.js", "sub.js", "imm.css", "fx.css", "fx.js", "fonts/fonts.css", "fonts/imm.css")}
+VER = {f: ver(f) for f in ("app.js", "sub.js", "imm.css", "fx.css", "fx.js", "chat.js", "fonts/fonts.css", "fonts/imm.css")}
 def finish(s, lang, page, pdir):
     """Étapes communes : chemins, menu, SEO, langue, police arabe."""
     P = prefix(lang)
@@ -80,6 +80,7 @@ def finish(s, lang, page, pdir):
     s = s.replace("<!--LANGMENU-->", menu(lang, page)).replace("<!--SEO-->", seo(lang, page))
     s = s.replace('<html lang="en">', f'<html lang="{lang}"' + (' dir="rtl"' if lang == "ar" else "") + (' class="imm"' if IM else f' class="dk{" ix" if page == "classic.html" else ""}"') + '>')
     if not IM: s = s.replace("</head>", f'<link rel="stylesheet" href="{P}fx.css">\n</head>', 1).replace("</body>", f'<script defer src="{P}fx.js"></script>\n</body>', 1)
+    s = s.replace("</body>", f'<script defer src="{P}chat.js"></script>\n</body>', 1)  # questions and answers, bottom right of every page
     if lang == "ar":
         s = s.replace("</style>", '.hero h1{font-size:clamp(1.9rem,3.4vw,3rem)!important;line-height:1.4!important}\nbody,h1,h2,h3,.disp,b.big,button,input,textarea,select,.qdoc,.qdoc h2,.qdoc strong,.qdoc b,.qdoc .stamp span:not([dir]){font-family:"Noto Kufi Arabic",system-ui,sans-serif!important;letter-spacing:0!important}\n.qdoc{font-size:11px;line-height:1.45}.qdoc td{padding:4px 8px}.qdoc h2{margin:16px 0 6px}.qdoc .stamp{right:auto!important;left:56px;bottom:52px}\n</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap">', 1)
     s = s.replace("__FORM_ENDPOINT__", CFG.get("formEndpoint", ""))
@@ -158,12 +159,12 @@ for page in SMALL:
     for lang in LANGS: build_text(lang, page)
 for l in LANGS:
     d = ROOT if l == "en" else os.path.join(ROOT, l)
-    for old in ("immersive.html", "classic.html"):  # former home pages: straight to the new one
-        open(os.path.join(d, old), "w").write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>334 Services</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=./"></head><body><a href="./">334 Services</a></body></html>\n')
+    for old, to in (("immersive.html", "./"), ("classic.html", "./"), ("quote.html", "./#contact")):  # former pages: straight to the current one
+        open(os.path.join(d, old), "w").write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>334 Services</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=' + to + '"></head><body><a href="' + to + '">334 Services</a></body></html>\n')
 # stubs /en/ (ancien chemin) et 404 multilingue
 os.makedirs(os.path.join(ROOT, "en"), exist_ok=True)
-for page in FULL + SMALL:
-    target = "../" + ("" if page == "index.html" else page)
+for page in FULL + SMALL + ("quote.html",):
+    target = "../" + {"index.html": "", "quote.html": "#contact"}.get(page, page)
     open(os.path.join(ROOT, "en", page), "w", encoding="utf-8").write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>334 Services</title><meta name="robots" content="noindex"><link rel="canonical" href="{url("en", page)}"><meta http-equiv="refresh" content="0; url={target}"></head><body><a href="{target}">334 Services</a></body></html>\n')
 open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | 334 Services</title><meta name="robots" content="noindex"><style>body{font:1.1rem/1.6 system-ui,sans-serif;background:#e9e4e0;color:#172a39;padding:2rem;max-width:36rem;margin:auto}a{color:#172a39;font-weight:700;display:inline-block;padding:.6rem 0}p{margin:.5rem 0}</style></head><body><p><img src="/334services/logo-h.svg" alt="334 Services" width="188" height="30"></p><h1>Page not found</h1><p><a href="/334services/">Back to 334 Services</a></p><p lang="fr"><a href="/334services/fr/">Retour à l'accueil (Français)</a></p><p lang="es"><a href="/334services/es/">Volver al inicio (Español)</a></p><p lang="ar" dir="rtl"><a href="/334services/ar/">العودة إلى الصفحة الرئيسية</a></p></body></html>\n''')
 # sitemap

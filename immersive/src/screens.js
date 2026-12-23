@@ -1,4 +1,5 @@
 /* Animated device screens: drawn live on 2D canvases, no video file. Times are seconds since the service became active. */
+import { drawAd } from "./ad.js";
 const IV = "#e9e4e0", CO = "#fc563c", GR = "#bfc4c6", BG = "#172a39", PN = "#1f3649";
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
@@ -45,6 +46,8 @@ function frame(c, W, H, title, T, mobile) {
   font(c, mobile ? 22 : 24, 700); c.fillStyle = IV; c.fillText(title, mobile ? 100 : 130, hh / 2 + (mobile ? 24 : 8));
   font(c, mobile ? 15 : 16, 600); c.fillStyle = GR; const s = T("sim"); c.fillText(s, W - c.measureText(s).width - 22, H - 18);
 }
+
+const adText = (T) => ({ lines: [T("v_1"), T("v_2"), T("v_3"), T("v_4")], cta: T("v_c"), rtl: document.documentElement.dir === "rtl" });
 
 /* ---- desktop 1280x800 ---- */
 const D = [
@@ -133,6 +136,9 @@ const D = [
     font(c, 25, 500); c.fillStyle = IV; wrap(c, typed(T("s_a"), t, 3.2, 38), 690, 235, 510, 38, 7);
     chip(c, T("s_src"), 690, 600, 20, ease(seg(t, 7.4, 0.5)), true);
   },
+  (c, W, H, t, T) => { // 8 3D ad for a software product
+    frame(c, W, H, T("v_t"), T, false); drawAd(c, 40, 90, W - 80, 660, t, adText(T));
+  },
 ];
 
 /* ---- phone 390x844 ---- */
@@ -144,6 +150,7 @@ const M = [
   (c, W, H, t, T) => { frame(c, W, H, "n8n", T, true); [T("u1"), T("u2"), T("u3"), T("u4")].forEach((s, i) => { const a = ease(seg(t, .5 + i * 1.1, .7)); c.globalAlpha = a; rr(c, 30, 150 + i * 150 + (1 - a) * 50, W - 60, 116, 28, "#2c4a63", i === 3 ? CO : "rgba(233,228,224,.25)"); c.fillStyle = IV; font(c, 24, 700); c.fillText(s, 56, 218 + i * 150 + (1 - a) * 50); c.globalAlpha = 1 }) },
   (c, W, H, t, T) => { frame(c, W, H, T("w_title"), T, true); const off = -((t * 50) % 390); for (let k = 0; k < 3; k++) { const x = off + k * 390, g = c.createLinearGradient(x, 100, x + 390, 700); g.addColorStop(0, k % 2 ? "#2c4a63" : "#1f3649"); g.addColorStop(1, "#0e141c"); c.fillStyle = g; c.fillRect(Math.max(0, x), 100, 390, 560); rr(c, x + 50, 200, 120, 200, 10, null, "rgba(233,228,224,.5)"); rr(c, x + 220, 260, 110, 220, 10, null, "rgba(252,86,60,.7)") } bubble(c, T("w_q"), 70, 560, 290, true, ease(seg(t, 1.8, .5)), 19, 370); bubble(c, T("w_a"), 20, 660, 300, false, ease(seg(t, 3.6, .5)), 19, 370); c.fillStyle = BG; c.fillRect(0, 780, W, 64); font(c, 15, 600); c.fillStyle = GR; c.fillText(T("sim"), W - c.measureText(T("sim")).width - 22, H - 18) },
   (c, W, H, t, T) => { frame(c, W, H, "SEO", T, true); font(c, 20, 600); c.fillStyle = CO; c.fillText(T("s_ai"), 28, 150); rr(c, 20, 170, W - 40, 340, 26, PN, CO); c.fillStyle = IV; font(c, 21, 500); wrap(c, typed(T("s_a"), t, .5, 34), 42, 218, W - 84, 30, 9); chip(c, T("s_src"), 24, 540, 15, ease(seg(t, 7.4, .5)), true) },
+  (c, W, H, t, T) => { drawAd(c, 0, 0, W, H, t, adText(T)); },
 ];
 
 /* extras: scan-line reveal on every service change, moving cursor with click ripples, phone notification */
@@ -178,7 +185,7 @@ export function makeScreens(T) {
     dc, mc,
     draw(i, t) {
       D[i](dx, 1280, 800, t, T); M[i](mx, 390, 844, t, T);
-      cursor(dx, 1280, 800, t, i); toast(mx, 390, t); wipe(dx, 1280, 800, t, false); wipe(mx, 390, 844, t, true);
+      if (i !== 7) { cursor(dx, 1280, 800, t, i); toast(mx, 390, t); } wipe(dx, 1280, 800, t, false); wipe(mx, 390, 844, t, true);
     },
   };
 }
