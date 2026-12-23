@@ -1,7 +1,9 @@
 /* Sector field: opens on click, scrolls with the wheel, filters while typing. Any other sector is accepted. */
 const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 export function initCombo(box, onPick = () => {}) {
-  const sec = box.querySelector("[role=combobox]"), lb = box.querySelector("[role=listbox]"), none = box.querySelector(".qz-n"), op = [...lb.querySelectorAll("[role=option]")];
+  const sec = box.querySelector("[role=combobox]"), lb = box.querySelector("[role=listbox]"), none = box.querySelector(".qz-n"), op = [...lb.querySelectorAll("[role=option]")], num = (o) => +o.id.match(/\d+$/)[0];
+  /* alphabetical in every language, "Other" (last of the source list) stays last */
+  const last = op[op.length - 1]; op.sort((a, b) => (a === last) - (b === last) || a.textContent.localeCompare(b.textContent, document.documentElement.lang)); lb.append(...op);
   let act = -1;
   const vis = () => op.filter((o) => !o.hidden);
   const mark = (i) => { const l = vis(); act = l.length ? (i + l.length) % l.length : -1; op.forEach((o) => o.classList.remove("a")); if (act >= 0) { l[act].classList.add("a"); lb.scrollTop = l[act].offsetTop - lb.clientHeight / 2; sec.setAttribute("aria-activedescendant", l[act].id); } else sec.removeAttribute("aria-activedescendant"); };
@@ -24,5 +26,5 @@ export function initCombo(box, onPick = () => {}) {
   lb.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.target !== lb) e.preventDefault(); });
   lb.addEventListener("click", (e) => { const o = e.target.closest("[role=option]"); if (o) pick(o); });
   /* index of the listed sector that matches the typed text, -1 for a free answer */
-  return { index: () => op.findIndex((o) => norm(o.textContent) === norm(sec.value)) };
+  return { index: () => { const o = op.find((x) => norm(x.textContent) === norm(sec.value)); return o ? num(o) : -1; }, set: (i) => { const o = op.find((x) => num(x) === i); if (o) pick(o); } };
 }

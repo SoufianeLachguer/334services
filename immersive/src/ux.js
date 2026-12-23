@@ -140,10 +140,11 @@ function beforeAfter() {
 }
 
 /* image accordion: one picture opens, the others squeeze */
-function accordion() {
-  const it = $$(".ac"); if (!it.length) return;
+function accordion() { [".ac", ".td"].forEach(fold); }
+function fold(sel) {
+  const it = $$(sel); if (!it.length) return;
   const open = (k) => it.forEach((e, i) => { e.classList.toggle("on", i === k); $("button", e).setAttribute("aria-expanded", i === k); });
-  it.forEach((e, i) => { $("button", e).addEventListener("click", () => open(i)); if (FINE) e.addEventListener("pointerenter", () => open(i)); });
+  it.forEach((e, i) => { (sel === ".td" ? e : $("button", e)).addEventListener("click", () => open(i)); if (FINE) e.addEventListener("pointerenter", () => open(i)); });
 }
 
 /* cards lean with the speed of the cursor, then settle */

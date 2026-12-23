@@ -1,6 +1,6 @@
 /* Animated device screens: drawn live on 2D canvases, no video file. Times are seconds since the service became active. */
 import { drawAd } from "./ad.js";
-const IV = "#e9e4e0", CO = "#fc563c", GR = "#bfc4c6", BG = "#172a39", PN = "#1f3649";
+const IV = "#e9e4e0", CO = "#9cc6e6", GR = "#bfc4c6", BG = "#172a39", PN = "#1f3649";
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const seg = (t, a, d) => clamp((t - a) / d);

@@ -15,7 +15,7 @@ export function initHero() {
   R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.15;
   const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(30, 1, 0.1, 80), U = { uT: { value: 0 }, uPx: { value: 1 } };
   const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; S.environmentIntensity = 0.62;
-  const key = new THREE.DirectionalLight(0xfff3ea, 2.1); key.position.set(-7, 7, 5); const rim = new THREE.PointLight(0xfc8a72, 30, 30, 1.8); rim.position.set(7.5, -3.5, 1.5); const back = new THREE.DirectionalLight(0xd8d4d0, 1.6); back.position.set(5, 5, -6);
+  const key = new THREE.DirectionalLight(0xfff3ea, 2.1); key.position.set(-7, 7, 5); const rim = new THREE.PointLight(0x9cc6e6, 30, 30, 1.8); rim.position.set(7.5, -3.5, 1.5); const back = new THREE.DirectionalLight(0xd8d4d0, 1.6); back.position.set(5, 5, -6);
   S.add(key, rim, back);
 
   /* ---- the figures ---- */
@@ -43,7 +43,7 @@ export function initHero() {
     return m;
   };
   const side = new THREE.MeshPhysicalMaterial({ color: 0x20394d, roughness: 0.3, metalness: 0.35, clearcoat: 0.8 }), sideC = new THREE.MeshPhysicalMaterial({ color: 0xd63c24, roughness: 0.35, metalness: 0.15, clearcoat: 0.6 });
-  const navy = face(0x172a39, 1.1, "1.,.2,.1"), coral = face(0xfc563c, 0.5, "1.,.86,.78"), parts = [];
+  const navy = face(0x172a39, .8, ".42,.72,.95"), coral = face(0xfc563c, 0.5, "1.,.86,.78"), parts = [];
   /* i: order in the entrance, -1 for the bar, which shoots through the figures last */
   const add = (sh, m, dx, i, z = 0) => { const g = new THREE.ExtrudeGeometry(sh, opt); g.translate(dx, -80 * K, -opt.depth / 2 + z); g.computeBoundingBox(); const c = (g.boundingBox.min.x + g.boundingBox.max.x) / 2; g.translate(-c, 0, 0); const o = new THREE.Mesh(g, m); o.userData = { x: c, i }; parts.push(o); word.add(o); };
   const cw = 112, gap = 34, off = cw + gap;             // chevrons, same thickness and slant as the figures
@@ -72,11 +72,11 @@ export function initHero() {
   const add2 = { transparent: true, depthWrite: false, uniforms: U };
   const edges = new THREE.Mesh(eg, new THREE.ShaderMaterial({ ...add2,
     vertexShader: `attribute vec3 b;attribute vec2 sd;attribute float g;varying float vX,vG,vS;void main(){vec4 p=modelViewMatrix*vec4(position,1.),q=modelViewMatrix*vec4(b,1.);vec3 d=normalize(q.xyz-p.xyz),n=normalize(cross(d,vec3(0.,0.,1.)));vec4 c=mix(p,q,sd.x);c.xyz+=n*sd.y*.034;vX=mix(position.x,b.x,sd.x);vG=g;vS=sd.y;gl_Position=projectionMatrix*c;}`,
-    fragmentShader: `${HEAD}varying float vX,vG,vS;void main(){float d=wave(vX,vG);float a=exp(-pow(d*(d>0.?90.:17.),2.));float w=smoothstep(1.,0.,abs(vS)),t=smoothstep(.45,.1,abs(vS));float e=smoothstep(1.,.72,abs(vX)/${SPAN.toFixed(1)}),l=t*.2,h=a*(t*.95+w*.35);gl_FragColor=vec4(mix(vec3(.09,.165,.224),vec3(.988,.337,.235),h/(h+l+.001)),min(1.,l+h)*e);}` }));
+    fragmentShader: `${HEAD}varying float vX,vG,vS;void main(){float d=wave(vX,vG);float a=exp(-pow(d*(d>0.?90.:17.),2.));float w=smoothstep(1.,0.,abs(vS)),t=smoothstep(.45,.1,abs(vS));float e=smoothstep(1.,.72,abs(vX)/${SPAN.toFixed(1)}),l=t*.2,h=a*(t*.95+w*.35);gl_FragColor=vec4(mix(vec3(.09,.165,.224),vec3(.16,.44,.66),h/(h+l+.001)),min(1.,l+h)*e);}` }));
   const ng = new THREE.BufferGeometry(); ng.setAttribute("position", new THREE.Float32BufferAttribute(NP, 3)); ng.setAttribute("s", new THREE.Float32BufferAttribute(NS, 1)); ng.setAttribute("g", new THREE.Float32BufferAttribute(NG, 1));
   const nodes = new THREE.Points(ng, new THREE.ShaderMaterial({ ...add2,
     vertexShader: `${HEAD}uniform float uPx;attribute float s,g;varying float a,e;void main(){float d=wave(position.x,g);a=exp(-pow(d*(d>0.?60.:12.),2.));e=smoothstep(1.,.75,abs(position.x)/${SPAN.toFixed(1)});vec4 p=modelViewMatrix*vec4(position,1.);gl_PointSize=uPx*s*(4.6+a*4.)/-p.z;gl_Position=projectionMatrix*p;}`,
-    fragmentShader: `varying float a,e;void main(){float r=length(gl_PointCoord-.5)*2.;float k=smoothstep(.36,.26,r),h=pow(max(0.,1.-r),2.2);gl_FragColor=vec4(mix(vec3(.17,.29,.39),vec3(.988,.337,.235),smoothstep(.12,.3,a)),max(k*(.55+.45*a),h*a*.8)*e);}` }));
+    fragmentShader: `varying float a,e;void main(){float r=length(gl_PointCoord-.5)*2.;float k=smoothstep(.36,.26,r),h=pow(max(0.,1.-r),2.2);gl_FragColor=vec4(mix(vec3(.17,.29,.39),vec3(.16,.44,.66),smoothstep(.12,.3,a)),max(k*(.55+.45*a),h*a*.8)*e);}` }));
   net.add(edges, nodes);
   /* floating data around the word, for depth */
   const DP = [], DS = []; for (let i = 0; i < 300; i++) { DP.push((rnd() * 2 - 1) * 12, (rnd() * 2 - 1) * 5, rnd() * 6 - 6); DS.push(0.02 + rnd() ** 4 * 0.1); }

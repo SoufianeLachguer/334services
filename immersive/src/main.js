@@ -8,6 +8,7 @@ import { initHero } from "./hero.js";
 import { initContact } from "./contact.js";
 import { initTry } from "./sim.js";
 import { initMicro } from "./micro.js";
+import { initBook } from "./book.js";
 
 const root = document.documentElement;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -35,7 +36,7 @@ function spy() {
 }
 addEventListener("scroll", spy, { passive: true }); addEventListener("load", spy); spy();
 navL.forEach((a) => a.addEventListener("click", () => { navL.forEach((b) => b.classList.toggle("on", b === a)); }));
-initUX(); initHero(); initContact(); initTry(); initMicro();
+initUX(); initHero(); initContact(); initTry(); initMicro(); initBook();
 /* ---------- project detail dialog ---------- */
 const pjDlg = document.createElement("dialog"); pjDlg.className = "pj"; pjDlg.setAttribute("data-lenis-prevent", ""); document.body.appendChild(pjDlg);
 const pjClose = () => pjDlg.close();
@@ -48,46 +49,6 @@ function openPj(i) {
 pjDlg.addEventListener("click", (e) => { if (e.target === pjDlg) pjClose(); });
 pjDlg.addEventListener("close", () => root.classList.remove("modal"));
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openPj(+b.dataset.open); });
-
-/* ---------- projects cylinder (CSS 3D, works without WebGL) ---------- */
-(function cylinder() {
-  const stage = $(".cyl"), ring = $(".cyl-ring"); if (!stage || !ring) return;
-  const cards = $$(".cc", ring), caps = $$(".cap"), N = cards.length, step = 360 / N;
-  const tilt = $(".cyl-stage"); let lean = 0;
-  let R = 400, ang = 0, tgt = 0, act = -1, vis = false, idle = 0, drag = null, hov = false;
-  function layout() {
-    const w = stage.clientWidth, cw = clamp(w * (innerWidth < 800 ? 0.62 : 0.34), 210, 440);
-    ring.style.setProperty("--cw", cw + "px"); R = Math.round(cw / 2 / Math.tan(Math.PI / N)) + (innerWidth < 800 ? 14 : 34);
-    cards.forEach((c, i) => (c.style.transform = "rotateY(" + i * step + "deg) translateZ(" + R + "px)"));
-  }
-  function show(i) { if (i === act) return; act = i; caps.forEach((c, k) => c.classList.toggle("on", k === i)); }
-  function tick() {
-    if (!vis || document.hidden) { running = false; return; }
-    if (!RM && !drag && !hov && performance.now() - idle > 3500) tgt -= 0.11;
-    ang += (tgt - ang) * (RM ? 1 : 0.09);
-    ring.style.transform = "translateZ(" + -R + "px) rotateY(" + ang + "deg)";
-    /* the whole cylinder leans with its speed, then settles */
-    if (!RM) { lean += (clamp((tgt - ang) * 0.16, -7, 7) - lean) * 0.12; tilt.style.transform = "rotateX(-5deg) rotateZ(" + lean.toFixed(2) + "deg)"; }
-    show(((Math.round(-ang / step) % N) + N) % N);
-    requestAnimationFrame(tick);
-  }
-  let running = false;
-  const start = () => { if (!running && vis && !document.hidden) { running = true; requestAnimationFrame(tick) } };
-  const go = (d) => { idle = performance.now(); tgt = Math.round(tgt / step) * step + d * -step; start(); };
-  $(".cyl-prev").addEventListener("click", () => go(-1)); $(".cyl-next").addEventListener("click", () => go(1));
-  stage.addEventListener("pointerdown", (e) => { const hit = e.target.closest(".cc"); drag = { x: e.clientX, t: tgt, hit }; stage.classList.add("drag"); stage.setPointerCapture(e.pointerId); });
-  stage.addEventListener("pointermove", (e) => { if (drag) { tgt = drag.t + (e.clientX - drag.x) * 0.3; idle = performance.now(); } });
-  const up = (e) => { if (!drag) return; if (e && e.type === "pointerup" && drag.hit && Math.abs(e.clientX - drag.x) < 7) openPj(+drag.hit.dataset.i); drag = null; stage.classList.remove("drag"); tgt = Math.round(tgt / step) * step; idle = performance.now(); };
-  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
-  stage.addEventListener("mouseenter", () => (hov = true)); stage.addEventListener("mouseleave", () => (hov = false));
-  stage.setAttribute("tabindex", "0");
-  stage.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
-  layout(); addEventListener("resize", layout); show(0);
-  ring.style.transform = "translateZ(" + -R + "px)";
-  new IntersectionObserver((es) => { vis = es[0].isIntersecting; start(); }, { threshold: 0.05 }).observe(stage);
-  document.addEventListener("visibilitychange", start);
-  window.__cyl = { go, get act() { return act } };
-})();
 
 /* ---------- WebGL ---------- */
 let renderer;
@@ -122,7 +83,7 @@ function init() {
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.75;
   const dl = new THREE.DirectionalLight(0xffffff, 2.4); dl.position.set(3, 4, 6); scene.add(dl);
-  const pl = new THREE.PointLight(0xfc563c, 90, 30, 2); pl.position.set(-4, -1.5, 4); scene.add(pl);
+  const pl = new THREE.PointLight(0x7fb0d6, 90, 30, 2); pl.position.set(-4, -1.5, 4); scene.add(pl);
 
   /* --- particles --- */
   const N = mobile() ? 4500 : 11000;
@@ -174,7 +135,7 @@ function init() {
       void main(){
         vec2 c = gl_PointCoord-0.5; float d = length(c); if(d>0.5) discard;
         float a = smoothstep(0.5,0.0,d);
-        vec3 col = mix(vec3(0.17,0.29,0.39), vec3(0.988,0.337,0.235), vC);
+        vec3 col = mix(vec3(0.17,0.29,0.39), vec3(0.20,0.47,0.68), vC);
         gl_FragColor = vec4(col, a*0.8*vF);
       }`,
   });

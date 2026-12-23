@@ -1,0 +1,13 @@
+name = "idea-334"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ALLOWED_ORIGIN = "https://soufianelachguer.github.io"
+
+# five ideas per minute and per visitor
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "3341"
+simple = { limit = 5, period = 60 }
