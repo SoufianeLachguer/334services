@@ -118,7 +118,7 @@ function init() {
         vec4 cp = projectionMatrix * viewMatrix * wp;
         float nx = cp.x/cp.w, ny = cp.y/cp.w;
         float side = mix(smoothstep(-0.55, 0.05, nx), smoothstep(-0.3, 0.2, ny), uMob);
-        vF = uA * (1.0 - 0.7*uSv*(1.0-side)) * (1.0 - 0.45*smoothstep(1.0,1.6,uM)*(1.0-smoothstep(2.4,3.0,uM)));
+        vF = uA * (1.0 - 0.7*uSv*(1.0-side)) * (1.0 - 0.45*smoothstep(1.0,1.6,uM)*(1.0-smoothstep(2.4,3.0,uM))) * (1.0 - 0.8*uMob*uSv);
         vC = max(aX.w, f);
         gl_PointSize = (1.6 + 1.6*aX.x + f*5.0) * uPx * (9.0 / cp.w) ;
         gl_Position = cp;

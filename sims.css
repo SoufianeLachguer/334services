@@ -102,3 +102,5 @@ html[lang=ar] .s-r{font-family:"Noto Kufi Arabic","Mona Sans",system-ui,sans-ser
 @container (max-width:760px){.s-saas-3d{height:600px;flex:none!important}.f3-m{display:none}.f3-f button{padding:0 6px}.f3-f i{display:none}.f3-c{gap:8px;padding:8px}}
 
 .s-r .pl-g{display:block}.ib-ph{height:auto}
+
+@container (max-width:760px){.as-mid:has(.as-hi) .as-sug{flex-wrap:wrap;overflow:visible}.as-hi{margin:18px 0 auto}}

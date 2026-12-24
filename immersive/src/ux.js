@@ -144,7 +144,7 @@ function accordion() { [".ac", ".td"].forEach(fold); }
 function fold(sel) {
   const it = $$(sel); if (!it.length) return;
   const open = (k) => it.forEach((e, i) => { e.classList.toggle("on", i === k); $("button", e).setAttribute("aria-expanded", i === k); });
-  it.forEach((e, i) => { (sel === ".td" ? e : $("button", e)).addEventListener("click", () => open(i)); if (FINE) e.addEventListener("pointerenter", () => open(i)); });
+  it.forEach((e, i) => { (sel === ".td" ? e : $("button", e)).addEventListener("click", () => { const on = e.classList.contains("on"); open(i); if (!on && sel === ".td" && matchMedia("(max-width:800px)").matches) setTimeout(() => { const y = e.getBoundingClientRect().top; if (y < 76 || y > innerHeight * 0.4) scrollTo({ top: scrollY + y - 84, behavior: RM ? "auto" : "smooth" }); }, RM ? 0 : 560); }); if (FINE) e.addEventListener("pointerenter", () => open(i)); });
 }
 
 /* cards lean with the speed of the cursor, then settle */
