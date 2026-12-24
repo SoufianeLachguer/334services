@@ -769,11 +769,7 @@ dialog.pj{background:var(--pn)}dialog.pj::backdrop{background:rgba(23,42,57,.6)}
 .rv-me.new{animation:rvn 1s .2s cubic-bezier(.23,1,.32,1) backwards}@keyframes rvn{from{opacity:0;transform:translateY(18px)}}
 @media(max-width:800px){.rvf{padding:1.4rem 1.2rem}.rq-b[data-s=ok]{max-width:100%}}@media(prefers-reduced-motion:reduce){.rvd[open],.rvj .rv-s i,.rv-me.new{animation:none}}
 
-/* ================= 60 / 30 / 10, 2026-12-24: cream 60, navy 30, coral 10 =================
-   Coral marks what one can do (main buttons, cover of the book) and the panel of reviews. Text on coral is always navy (contrast 4.9). */
-.pill.solid,.bbar .pill.solid{background:#fc563c;border-color:#fc563c;color:#172a39}.pill.solid:hover{background:#ff6d55;border-color:#ff6d55}
-.rq-b,.rq-b[data-s=ok]{background:#fc563c;color:#172a39}.rq-b:hover{box-shadow:0 10px 28px rgba(23,42,57,.28)}.qz-x::before{background:#fc563c}.qz-x:hover,.qz-x:focus-visible{color:#172a39}
-.bk .bk-p.bk-cv{background-color:#fc563c;background-image:linear-gradient(90deg,rgba(90,20,8,.5),rgba(90,20,8,.12) 5%,rgba(255,255,255,.28) 6.5%,transparent 9%);color:#172a39}[dir=rtl] .bk .bk-p.bk-cv{background-image:linear-gradient(270deg,rgba(90,20,8,.5),rgba(90,20,8,.12) 5%,rgba(255,255,255,.28) 6.5%,transparent 9%)}
-.bk-lb{background:#f4f1ee;padding:clamp(1.6rem,3vw,2.8rem) clamp(1.2rem,2.4vw,2.2rem);width:74%;display:grid;justify-items:center;gap:1.2rem;box-shadow:0 2px 0 rgba(90,20,8,.35)}
-.rvs{background:#fc563c;border:0;border-radius:28px;padding:clamp(1.6rem,3.4vw,3rem);--iv:#172a39;--ivr:23,42,57;--gr:#172a39;color:#172a39}.rvs .wk-sub{color:#172a39}.rvs [data-review]{background:#172a39;border-color:#172a39;color:#fff}.rv-w img{background:#f4f1ee;padding:.3rem .55rem;border-radius:6px;height:2.1rem}
+/* cover of the book, logos beside the reviews. Colours: cream and navy, coral only for the logo and small signs (Soufix, 2026-12-24) */
+.rvf .rq-b[data-s=go],.rvf .rq-b[data-s=ok]{width:15rem;min-width:15rem;transition:none}.rvf .rq-b[data-s=ok] .rd{transition:opacity .2s .1s}
+.bk-lb{display:grid;justify-items:center;gap:1.4rem}.rv-no{margin:.6rem 0 0;font-size:.95rem}.rv-no a{color:inherit;font-weight:650}
 @media(max-width:800px){.bk .bk-p .bk-more{margin-top:.9rem}}
