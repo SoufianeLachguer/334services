@@ -9,6 +9,7 @@ import { initContact } from "./contact.js";
 import { initLive } from "./live.js";
 import { initMicro } from "./micro.js";
 import { initBook } from "./book.js";
+import { initReview } from "./review.js";
 
 const root = document.documentElement;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -35,7 +36,7 @@ function spy() {
 addEventListener("scroll", spy, { passive: true }); addEventListener("load", spy); spy();
 const br = $(".brand"), short = () => br.classList.toggle("mini", scrollY > innerHeight * 0.55); addEventListener("scroll", short, { passive: true }); short();
 navL.forEach((a) => a.addEventListener("click", () => { navL.forEach((b) => b.classList.toggle("on", b === a)); }));
-initUX(); initHero(); initContact(); initLive(); initMicro(); initBook();
+initUX(); initHero(); initContact(); initLive(); initMicro(); initBook(); initReview();
 /* ---------- WebGL ---------- */
 /* The services scene is only built when the visitor comes near it, and only drawn while it is on screen. */
 let renderer;

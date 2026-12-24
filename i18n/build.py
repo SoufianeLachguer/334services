@@ -78,7 +78,7 @@ def finish(s, lang, page, pdir):
     s = re.sub(r'(href="[^"]*demos/[^"]*\?l=)en"', rf'\g<1>{lang}"', s)  # the demonstrations speak the language of the page
     IM = page in IMMP
     if IM and lang != "en":
-        for f in ("app.js", "sub.js", "sims.js", "sims3d.js", "sims.css", "imm.css", "fonts/fonts.css", "fonts/imm.css", "fonts/mona-latin.woff2", "fonts/unbounded-latin.woff2", "img/hero-334.webp", "img/hero-334-m.webp"): s = s.replace(f'"{f}"', f'"{P}{f}"')
+        for f in ("app.js", "sub.js", "sims.js", "sims3d.js", "sims.css", "imm.css", "fonts/fonts.css", "fonts/imm.css", "fonts/mona-latin.woff2", "fonts/funnel-latin.woff2", "img/hero-334.webp", "img/hero-334-m.webp"): s = s.replace(f'"{f}"', f'"{P}{f}"')
     if page != "index.html": s = s.replace('href="index.html#', 'href="./#')
     if IM and page != "index.html": s = re.sub(r"(<title>[^<]*)</title>", r"\1 | 334 Services</title>", s, count=1)
     s = s.replace('href="index.html"', 'href="./"')
