@@ -1585,7 +1585,7 @@
   "fizzi-soda-brand": "fizzi-soda-brand",
   "Open the 3D menu": "Abrir la carta en 3D",
   "Sport and ticketing": "Deporte y entradas",
-  "Your supporters look round the stadium, choose a stand and see the pitch from there, before they pay.": "Sus aficionados recorren el estadio, eligen una tribuna y ven el campo desde allí, antes de pagar.",
+  "Your supporters pick a block, sit down and turn their head: they see the pitch as they will on match day, before they pay. Shown with the Adrar stadium in Agadir.": "Sus aficionados eligen un bloque, se sientan y giran la cabeza: ven el campo como el día del partido, antes de pagar. Ejemplo con el estadio Adrar de Agadir.",
   "Choose a seat in the stadium": "Elegir un asiento en el estadio",
   "Hotels and leisure": "Hoteles y ocio",
   "AI and automation": "IA y automatización",
@@ -1615,9 +1615,9 @@
   "Customers get an answer at once, and your team keeps the cases that need a person.": "Los clientes reciben respuesta al momento y su equipo se queda con los casos que requieren a una persona.",
   "The team stays with the patients in the chair while every call is answered.": "El equipo sigue con los pacientes mientras cada llamada recibe respuesta.",
   "Real estate": "Inmobiliaria",
-  "Your buyers visit from their sofa, room by room. They only travel for the homes they already like.": "Sus compradores visitan desde el sofá, estancia por estancia. Solo se desplazan para ver las viviendas que ya les gustan.",
-  "Your guests turn the dish with a finger, then see it on their table at its real size. At the door, your host knows which tables are free without walking the room.": "Sus clientes giran el plato con el dedo y lo ven sobre su mesa, a su tamaño real. En la entrada, usted sabe qué mesas están libres sin recorrer la sala.",
-  "See the free tables": "Ver las mesas libres",
+  "Your buyers start in the garden, open the door and visit room by room, from their sofa. They only travel for the homes they already like.": "Sus compradores empiezan en el jardín, abren la puerta y visitan estancia por estancia, desde el sofá. Solo se desplazan por las casas que ya les gustan.",
+  "Your guests turn the dish with a finger, then see it on their table at its real size. Your waiters get an alert when a table waits too long or needs cleaning.": "Sus clientes giran el plato con el dedo y lo ven en su mesa a tamaño real. Sus camareros reciben un aviso cuando una mesa espera demasiado o hay que limpiarla.",
+  "See the waiters’ alerts": "Ver los avisos de los camareros",
   "Every field has its own daily headache. Open yours and try the tool for yourself.": "Cada oficio tiene su quebradero de cabeza diario. Abra el suyo y pruebe la herramienta usted mismo."
  },
  "js": {
