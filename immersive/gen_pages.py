@@ -288,8 +288,8 @@ TRY = f'''<section id="try" class="blk">
 '''
 # the first two cards open original demonstrations of their own (immersive/demos), the others the product switcher above
 TRADES = [("dish", "demos/restaurant/index.html?l=en", "Restaurants", "Your guests turn the dish with a finger, then see it on their table at its real size. At the door, your host knows which tables are free without walking the room.", "Open the 3D menu", ("demos/tables/index.html?l=en", "See the free tables")),
-          ("stadium", "demos/stadium/index.html?l=en", "Sport and ticketing", "Your supporters choose a block, sit in their seat and see the pitch from there, before they pay.", "Choose a seat in the stadium"),
-          ("estate", "demos/estate/index.html?l=en", "Real estate", "Your buyers visit from their sofa, room by room. They only travel for the homes they already like.", "Visit the flat"),
+          ("stadium", "demos/stadium/index.html?l=en", "Sport and ticketing", "Your supporters look round the stadium, choose a stand and see the pitch from there, before they pay.", "Choose a seat in the stadium"),
+          ("estate", "demos/estate/index.html?l=en", "Real estate", "Your buyers visit from their sofa, room by room. They only travel for the homes they already like.", "Visit the house"),
           ("factory", "predict", "Industry and energy", "A part is missing and the whole line stops. The forecast warns you weeks earlier and suggests how much to order.", "See the stock forecast"),
           ("truck", "software", "Transport and logistics", "A driver is off sick at 8 a.m. The day is reorganised in one click and customers get their new time.", "See the planning tool"),
           ("jewel", "site", "Luxury and retail", "Your product turns, opens and changes colour under your customer’s eyes, before they even visit the shop.", "See the 3D website"),
