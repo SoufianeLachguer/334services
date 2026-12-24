@@ -743,3 +743,17 @@ dialog.pj{background:var(--pn)}dialog.pj::backdrop{background:rgba(23,42,57,.6)}
 [dir=rtl] .ac-t b{letter-spacing:0;line-height:1.5}
 @media(max-width:800px){.bk{--h:77rem!important}}
 @media(min-width:801px) and (max-width:1250px){.ac-t b{font-size:1.02rem!important}}
+
+/* families of services, small print readable */
+.tiny,.sv-note,.hy-p,.sv-note2.tiny,.im-n{opacity:1!important}
+.sv-f{display:grid;justify-items:start;gap:.5rem;margin-top:1.3rem}
+.sv-f button{min-height:44px;padding:.45rem 1.1rem;border:1.5px solid rgba(23,42,57,.35);border-radius:99px;background:rgba(233,228,224,.85);color:#172a39;font:650 1rem/1.2 var(--t);cursor:pointer;transition:background .2s,color .2s}
+.sv-f button[aria-pressed=true]{background:#172a39;color:#e9e4e0;border-color:#172a39}
+@media(hover:hover){.sv-f button:hover{border-color:#172a39}}
+@media(max-width:800px){.sv-f{grid-template-columns:repeat(3,1fr);justify-items:stretch;gap:.4rem;margin-top:.8rem}.sv-f button{padding:.4rem .3rem;border-radius:16px;font-size:.86rem;text-wrap:balance}}
+.bk-c>span{max-width:22rem}
+@media(max-width:800px){[dir=rtl] .sv-item h3{font-size:1.2rem;line-height:1.4}[dir=rtl] .sv-f button{font-size:.8rem;line-height:1.35}[dir=rtl] .sv-h h2{line-height:1.25}}
+.bk-p .bk-w{margin-bottom:0}.bk-p h4{margin:.85rem 0 .3rem}
+@media(min-width:801px){.bk{--h:clamp(48rem,84svh,50rem)}}
+@media(max-width:800px){.bk{--h:81rem!important}}
+.td-a+.td-a{margin-inline-start:1.6rem}@media(max-width:800px){.td-a+.td-a{margin-inline-start:0;display:block}}

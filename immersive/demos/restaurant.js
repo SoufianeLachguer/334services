@@ -5,7 +5,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import qrcode from "qrcode-generator";
-import { LANG, CALM, HOME, h, btn, brand, fmt, ease, dialog, failed } from "./ui.js";
+import { LANG, CALM, HOME, h, btn, brand, fmt, ease, dialog, failed, want } from "./ui.js";
 const T = {
   en: { back: "Back to 334", title: "Tonight’s menu", table: "Table 12", drag: "Turn the plate", ar: "See it on my table", plate: (n) => `A ${n} cm plate, at its real size on your table`, al: "Contains", none: "No declared allergen", qr: "Point your phone at the code", qrp: "The menu opens on your phone. Choose a dish, then “See it on my table”: the camera places it in front of you, at its real size.", foot: "Demonstration by 334. Imaginary menu and prices.", load: "The dish is on its way",
     d: [["Avocado and lime", "Ripe avocado, lime, coriander, flaked salt", ""], ["Whole roast fish", "Cooked on the bone, lemon and fresh herbs", "fish"], ["Carrot cake", "Baked this morning, to share between four", "gluten, eggs, milk, nuts"], ["Butter croissants", "Two pieces, straight from the oven", "gluten, milk, eggs"]] },
@@ -20,7 +20,7 @@ const ID = ["avocado", "fish", "cake", "croissant"], PRICE = [11, 26, 32, 6], CM
 document.title = "Demo 334, " + T.title;
 const top = h("header", "top"), back = h("a", "bk", T.back); back.href = HOME; top.append(brand(), back);
 const stage = h("div", "st"), hint = h("p", "hint", T.drag), wait = h("p", "wait", T.load); stage.append(hint, wait); stage.dir = "ltr"; hint.dir = wait.dir = "auto";
-const list = h("ul", "ds"), ar = h("a", "go", T.ar), size = h("p", "sz"), card = h("section", "card", h("div", "hd", h("h1", "", T.title), h("span", "", T.table)), list, h("div", "act", ar, size), h("p", "ft", T.foot)); size.setAttribute("aria-live", "polite");
+const list = h("ul", "ds"), ar = h("a", "go", T.ar), size = h("p", "sz"), card = h("section", "card", h("div", "hd", h("h1", "", T.title), h("span", "", T.table)), list, h("div", "act", ar, size), want(), h("p", "ft", T.foot)); size.setAttribute("aria-live", "polite");
 document.body.append(top, stage, card);
 const B = T.d.map(([n, x, al], i) => { const b = btn("", "", () => show(i)); b.append(h("span", "n", n), h("span", "p", fmt(PRICE[i])), h("span", "x", x), h("span", "a", al ? `${T.al}${LANG === "fr" ? "\u00a0" : ""}: ${al}` : T.none)); list.append(h("li", "", b)); return b; });
 

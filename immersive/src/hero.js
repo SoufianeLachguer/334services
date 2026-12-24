@@ -9,7 +9,12 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rnd = ((a) => () => { a = (a * 16807) % 2147483647; return a / 2147483647; })(3341);
 const WAVES = 3, SPAN = 11.5;                       // signals on screen together, half width of the network
 const HEAD = `uniform float uT;float wave(float x,float g){float p=fract(uT*.105+g/${WAVES}.)*1.3-.15;return (x/${SPAN.toFixed(1)}*.5+.5)-p;}`;
+/* the still picture is shown first; the 3D is prepared once the page is usable */
 export function initHero() {
+  const go = () => (window.requestIdleCallback ? requestIdleCallback(build, { timeout: 1500 }) : setTimeout(build, 200));
+  if (document.readyState === "complete") go(); else addEventListener("load", go);
+}
+function build() {
   const el = $("#hero.hy"), cv = el && $(".hy-gl", el); if (!cv) return;
   let R; try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "high-performance" }); } catch (e) { return; }
   R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.15;
@@ -88,7 +93,7 @@ export function initHero() {
   /* ---- framing, pointer, loop ---- */
   let mx = 0, my = 0, tx = 0, ty = 0, seen = true, stopped = RM, raf = 0, last = 0, t = 4.2, t0 = 0, tall = false; const pp = $(".hy-pp", el), touch = !matchMedia("(pointer:fine)").matches;
   const size = () => {
-    const w = el.clientWidth, h = el.clientHeight, a = w / h; tall = a < 0.8; R.setPixelRatio(Math.min(devicePixelRatio || 1, tall ? 2 : 1.6)); R.setSize(w, h, false);
+    const w = el.clientWidth, h = el.clientHeight, a = w / h; tall = a < 0.8; R.setPixelRatio(Math.min(devicePixelRatio || 1, tall ? 2 : 1.6) * cut); R.setSize(w, h, false);
     C.aspect = a; const tan = Math.tan(C.fov * Math.PI / 360), need = W / (tall ? 0.9 : Math.min(0.74, 1.12 / a + 0.05)); C.position.z = need / (2 * tan * a) + 0.4; C.updateProjectionMatrix();
     const vh = 2 * tan * C.position.z; word.position.y = net.position.y = vh * (tall ? -0.16 : -0.13); word.position.y += 0; U.uPx.value = R.domElement.height / tan / 2 * 1.0; net.scale.set(tall ? 0.62 : 1, tall ? 1.25 : 1, 1); draw(0);
   };
@@ -104,9 +109,12 @@ export function initHero() {
     });
     R.render(S, C);
   }
-  const loop = (n) => { raf = 0; if (stopped || !seen || document.hidden) return; const dt = Math.min(0.05, (n - last) / 1000); t0 += Math.max(0, (n - last) / 1000 - dt); last = n; draw(dt); raf = requestAnimationFrame(loop); };
+  /* on a weak device: fewer pixels first, then a still image (the button starts it again) */
+  let pv = 0, nf = 0, sum = 0, cut = 1, asked = false;
+  const pace = (n) => { const d = n - pv; pv = n; if (d > 1000 || asked) return; sum += d; if (++nf < 24) return; const a = sum / nf; nf = sum = 0; if (a > 45 && cut > 0.45) { cut *= 0.65; size(); } else if (a > 70) { stopped = true; t0 = 9; draw(0); wake(); } };
+  const loop = (n) => { raf = 0; if (stopped || !seen || document.hidden) return; const dt = Math.min(0.05, (n - last) / 1000); t0 += Math.max(0, (n - last) / 1000 - dt); last = n; draw(dt); pace(n); if (!stopped) raf = requestAnimationFrame(loop); };
   const wake = () => { el.classList.toggle("off", stopped); if (!raf && !stopped && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
-  pp.addEventListener("click", () => { stopped = !stopped; wake(); });
+  pp.addEventListener("click", () => { stopped = !stopped; asked = true; wake(); });
   addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
   new ResizeObserver(size).observe(el); new IntersectionObserver((e) => { seen = e[0].isIntersecting; wake(); }).observe(el); document.addEventListener("visibilitychange", wake);
   cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); stopped = true; el.classList.remove("live"); });
