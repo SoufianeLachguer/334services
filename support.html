@@ -25,6 +25,7 @@ h2{font-size:1.25rem;margin:2rem 0 .5rem}
 .intro{color:var(--mute);margin-bottom:.5rem}
 p,ul,dl{margin:.4rem 0}ul{padding-inline-start:1.3rem}li{margin:.25rem 0}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1.25rem}dt{font-weight:600}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:.1rem}dt{margin-top:.7rem}dd,li,p{overflow-wrap:anywhere}}
 .todo{background:#ffe3a3;padding:.05rem .4rem;border-radius:.3rem;font-weight:600}
 .lang{position:relative;font-weight:600;font-size:.95rem}
 .lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.4rem;padding:.35rem .6rem;border:1px solid var(--line);border-radius:4px;background:var(--soft)}
@@ -80,6 +81,6 @@ body{padding:0}
 <footer class="ft"><div class="in"><nav class="legal" aria-label="Legal"><a href="legal.html">Legal notice</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a></nav><small>334 Services · Soufiane Lachguer</small></div></footer>
 <script>(function(){var m=document.querySelector(".lang");if(!m)return;document.querySelectorAll(".lang a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("334lang",a.getAttribute("hreflang"))}catch(e){}})});function c(){m.removeAttribute("open")}document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.open){c();m.querySelector("summary").focus()}});document.addEventListener("click",function(e){if(m.open&&!m.contains(e.target))c()});addEventListener("scroll",function(){if(m.open)c()},{passive:true})})();</script>
 <script defer src="fx.js?v=4ed8e941"></script>
-<script defer src="chat.js?v=6b2a2e7f"></script>
+<script defer src="chat.js?v=22b27ce5"></script>
 </body>
 </html>

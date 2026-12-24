@@ -10,3 +10,4 @@ body{display:grid;grid-template-columns:minmax(0,1fr) 430px}.st{position:relativ
 .sm{font-size:13.5px;line-height:1.45;color:#565a5f;margin-top:auto;padding-top:4px}
 @media(max-width:860px){body{display:block;overflow:auto;height:auto}.top{padding:8px 14px}.br{font-size:17px}.st{height:46svh}.hint{bottom:8px;font-size:14px}.pn{height:auto;overflow:visible;padding:18px 18px 16px}h1{font-size:29px}html[lang=ar] h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:350px){.rw{grid-template-columns:44px 1fr auto;gap:8px}.rw img{width:44px}.pn{padding-inline:12px}.pm{width:38px}}

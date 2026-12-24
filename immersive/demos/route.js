@@ -103,7 +103,7 @@ const v3 = new THREE.Vector3(), project = (u, v, lift = .05) => { v3.set(px(u), 
 function place() {
   C.position.set(cam.x, cam.d * .8, cam.z + cam.d * .6); C.lookAt(cam.x, 0, cam.z); C.updateMatrixWorld(); const used = [];
   mk.forEach((m) => { let [x, y] = project(...m.p); let g = 0; while (g++ < 9 && used.some(([a, b]) => Math.abs(a - x) < 26 && Math.abs(b - y) < 26)) x += 27; used.push([x, y]); m.e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; m.e.style.visibility = x < 0 || y < 0 || x > WW || y > HH ? "hidden" : ""; });
-  shut.style.transform = `translate(${project(...along(rev(SC[sc].e), .5)).map((n) => n.toFixed(1) + "px").join(",")})`; names.forEach(([e, c, far]) => { const [x, y] = project(...NET.c[c]); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; e.style.opacity = far || cam.d < 15.5 ? 1 : 0; });
+  shut.style.transform = `translate(${project(...along(rev(SC[sc].e), .5)).map((n) => n.toFixed(1) + "px").join(",")})`; names.forEach(([e, c, far]) => { const [x, y] = project(...NET.c[c]); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; e.style.opacity = (far || cam.d < 15.5) && !(WW < 700 && used.some(([a, b]) => Math.abs(a - x) < 44 && Math.abs(b - y) < 24)) ? 1 : 0; if (WW < 700 && e.style.opacity === "1") used.push([x, y]); });
 }
 const shut = h("div", "shut", "✕"), names = Object.keys(NET.c).map((c) => [h("span", "ct", CITY[c]), c, ["AGA", "CAS", "TNG", "ALG", "MAD", "BCN", "PAR", "LYO", "NAD", "ALM"].includes(c)]);
 function frame() { raf = 0; let go = false; for (const k of ["x", "z", "d"]) { const e = to[k] - cam[k]; if (Math.abs(e) > .004) { cam[k] += e * (CALM ? 1 : .085); go = true; } } place(); R3.render(S, C); if (go) need(); }

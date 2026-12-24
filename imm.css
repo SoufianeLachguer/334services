@@ -780,3 +780,9 @@ dialog.pj{background:var(--pn)}dialog.pj::backdrop{background:rgba(23,42,57,.6)}
 /* the scene above each tool: a real photograph and the moment it is made for */
 .sty{display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.6rem);align-items:center;max-width:73.75rem;margin:.4rem 0 1.6rem}.sty[hidden]{display:none}.sty img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;background:#d8d2cc}.sty h3{font:650 clamp(1.5rem,2.6vw,2.35rem)/1.15 var(--d);letter-spacing:-.025em;margin:0 0 .7rem;text-wrap:balance}[lang=ar] .sty h3{letter-spacing:0;line-height:1.45}.sty p{margin:0;font-size:1.12rem;line-height:1.55;max-width:38rem}.sty-n{grid-template-columns:1fr}
 @media(max-width:800px){.sty{grid-template-columns:1fr;gap:1rem}.sty img{aspect-ratio:16/9}.sty p{font-size:1.02rem}}
+
+/* ---- phone pass, 2026-12-24 ---- */
+@media(max-width:800px){.blk{padding-top:4.2rem;padding-bottom:1.6rem}input:not([type=range]),select,textarea{font-size:16px!important}
+.hy-r .h-cta{gap:.6rem}.xr{--s:6rem;--g:7.6rem;height:46rem}.xr-l span{display:block;line-height:1.35}
+.pick-t{margin-inline:calc(-1*clamp(1rem,5vw,4rem));padding-inline:clamp(1rem,5vw,4rem)}.foot{line-height:2;margin-top:1rem;padding-bottom:1.5rem}.fqs{margin-top:.4rem}
+#fq .fo{min-height:50px}#fq.lo:not(.on) .fo{opacity:0;visibility:hidden;transform:translateY(1rem);pointer-events:none;transition:opacity .2s,transform .2s,visibility 0s .2s}}

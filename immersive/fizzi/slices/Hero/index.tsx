@@ -107,7 +107,7 @@ const Hero = () => {
 
       <div className="grid">
         <div className="grid h-screen place-items-center">
-          <div className="grid auto-rows-min place-items-center text-center">
+          <div className="grid auto-rows-min place-items-center pt-16 text-center md:pt-0">
             <h1 className="hero-header font-black uppercase text-orange-500"
               data-lang={LANG}>
               <TextSplitter
@@ -116,16 +116,18 @@ const Hero = () => {
                 className="hero-header-word"
               />
             </h1>
-            <div className="hero-subheading mt-12 text-5xl font-semibold text-sky-950 lg:text-6xl">
+            {/* phones: no 3D scene on this screen, so the picture of the cans is shown at once */}
+            <img className="mt-3 h-[27vh] w-auto md:hidden" src="cans.webp" alt="" />
+            <div className="hero-subheading mt-3 text-3xl md:mt-12 md:text-5xl font-semibold text-sky-950 lg:text-6xl">
               <p dir="auto">{T.subheading}</p>
             </div>
-            <div className="hero-body text-2xl font-normal text-sky-950">
+            <div className="hero-body text-lg leading-snug md:text-2xl font-normal text-sky-950">
               <p dir="auto">{T.body}</p>
             </div>
             <button
               type="button"
               onClick={() => document.querySelector(".carousel")?.scrollIntoView({ behavior: CALM ? "auto" : "smooth" })}
-              className="hero-button mt-12 rounded-xl bg-orange-600 px-5 py-4 text-center text-xl font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-orange-700 md:text-2xl"
+              className="hero-button mt-4 md:mt-12 rounded-xl bg-orange-600 px-5 py-3 text-center text-lg md:py-4 font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-orange-700 md:text-2xl"
             >
               {T.button}
             </button>
@@ -135,7 +137,7 @@ const Hero = () => {
         <div className="text-side relative z-[80] grid h-screen items-center gap-4 md:grid-cols-2">
           <img className="mx-auto w-full max-w-sm md:hidden" src="cans.webp" alt="" />
           <div dir={LANG === "ar" ? "rtl" : "ltr"}>
-            <h2 className="text-side-heading text-balance text-6xl font-black uppercase text-sky-950 lg:text-8xl">
+            <h2 className="text-side-heading text-balance text-5xl md:text-6xl font-black uppercase text-sky-950 lg:text-8xl">
               <TextSplitter text={T.second} />
             </h2>
             <div className="text-side-body mt-4 max-w-xl text-balance text-xl font-normal text-sky-950">

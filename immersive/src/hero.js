@@ -95,7 +95,7 @@ function build() {
   const size = () => {
     const w = el.clientWidth, h = el.clientHeight, a = w / h; tall = a < 0.8; R.setPixelRatio(Math.min(devicePixelRatio || 1, tall ? 2 : 1.6) * cut); R.setSize(w, h, false);
     C.aspect = a; const tan = Math.tan(C.fov * Math.PI / 360), need = W / (tall ? 0.9 : Math.min(0.74, 1.12 / a + 0.05)); C.position.z = need / (2 * tan * a) + 0.4; C.updateProjectionMatrix();
-    const vh = 2 * tan * C.position.z; word.position.y = net.position.y = vh * (tall ? -0.16 : -0.13); word.position.y += 0; U.uPx.value = R.domElement.height / tan / 2 * 1.0; net.scale.set(tall ? 0.62 : 1, tall ? 1.25 : 1, 1); draw(0);
+    const vh = 2 * tan * C.position.z; const tp = tall && $(".hy-top", el), cy = tp ? (tp.getBoundingClientRect().bottom - el.getBoundingClientRect().top + 10 + h - 84) / 2 : 0; word.position.y = net.position.y = vh * (tall ? Math.max(-0.4, 0.5 - cy / h) : -0.13); U.uPx.value = R.domElement.height / tan / 2 * 1.0; net.scale.set(tall ? 0.62 : 1, tall ? 1.25 : 1, 1); draw(0);
   };
   const ease = (k) => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 4);
   function draw(dt) {
