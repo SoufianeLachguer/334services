@@ -225,7 +225,7 @@ def SIMU(k, h="Try it with your company", x=None, i="simulation", n="Simulated d
   <p class="tiny">{n}</p></section>'''
 # website service: a whole site to scroll inside the window (source in immersive/fizzi, Apache 2.0: keep the credit and the licence link)
 SODA = SIMU("soda", "Visit a site like yours could be", "Move over the window and scroll: the product follows the reader from the first screen to the last. This one sells soda; yours will be about you.",
-            n='Demonstration for a fictional brand, adapted by 334 from <a href="https://github.com/digitalfairy/fizzi-soda-brand" target="_blank" rel="noopener">fizzi-soda-brand</a> by digitalfairy, <a href="demos/fizzi/LICENSE" target="_blank" rel="noopener">Apache 2.0 licence</a>.')
+            n='Demonstration for a fictional brand, adapted by 334 from <a href="https://github.com/digitalfairy/fizzi-soda-brand" target="_blank" rel="noopener">fizzi-soda-brand</a> by digitalfairy, <a href="demos/334-drink/LICENSE" target="_blank" rel="noopener">Apache 2.0 licence</a>.')
 NEXT = '<p class="qz-nv"><button type="button" class="pill qz-p" hidden>Back</button><button type="submit" class="qz-x"><span>Next step</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>'
 # request form (immersive/src/request.js): two fields, one question about the service, one about timing
 ASK = {"fde": ("What should we work on with your team?", ["Questions about our documents", "AI agents for repeated tasks", "Connecting AI to our tools", "Training the team"]),

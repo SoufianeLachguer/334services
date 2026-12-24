@@ -66,7 +66,7 @@ html[lang=ar] .s-r{font-family:"Noto Kufi Arabic","Mona Sans",system-ui,sans-ser
 /* 8 3D */
 .s-site,.s-saas-3d{background:#0c1014}.s-no3d{margin:auto!important;color:#fff}.s-b canvas{display:block}
 /* 9 a whole website in the window (soda.js) */
-.s-r[data-kind=soda] .s-win{height:clamp(560px,88svh,780px)}.s-soda{background:#fde047}.s-soda iframe{width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .4s}.s-soda.ok iframe{opacity:1}.so-veil{position:absolute;inset:0;z-index:2}.so-veil[hidden],.so-out[hidden]{display:none!important}.so-wait{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:600}.so-out{background:#172a39!important;color:#fff!important}a.s-tb{text-decoration:none}
+.s-r[data-kind=soda] .s-win{height:clamp(560px,88svh,780px)}.s-soda{background:#fde047}.s-soda iframe{width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .4s}.s-soda.ok iframe{opacity:1}.so-veil{position:absolute;inset:0;z-index:2}.so-veil[hidden],.so-out[hidden]{display:none!important}.so-wait{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:600}.so-out{background:#172a39!important;color:#fff!important}a.s-tb{text-decoration:none}.s-tb.so-out{white-space:nowrap}
 /* phones: the product keeps its shape, side columns step aside */
 @container (max-width:1020px){.as-side,.rp-n,.pl-side,.iv-q{display:none}.pl-c{grid-template-columns:minmax(0,1fr)}.pl-map{display:none}.s-tb span{display:none}}
 @container (max-width:760px){

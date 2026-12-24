@@ -1,12 +1,13 @@
+/* Modified by 334 Services: logo of the demonstration brand. */
 import React from "react";
-import { FizziLogo } from "@/components/FizziLogo";
+import { DrinkLogo } from "@/components/DrinkLogo";
 
 type Props = object;
 
 export default function Header({}: Props) {
   return (
     <header className="-mb-28 flex justify-center py-4">
-      <FizziLogo className="z-10 h-20 cursor-pointer text-sky-800" />
+      <DrinkLogo className="z-10 h-20 cursor-pointer text-sky-800" />
     </header>
   );
 }
