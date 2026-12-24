@@ -1,0 +1,10 @@
+@font-face{font-family:"Mona Sans";font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(../../fonts/mona-latin.woff2) format("woff2")}
+@font-face{font-family:Kufi;font-weight:400;font-display:swap;src:url(../../fonts/kufi-400.woff2) format("woff2");unicode-range:U+600-6FF,U+FB50-FEFF}
+@font-face{font-family:Kufi;font-weight:700;font-display:swap;src:url(../../fonts/kufi-700.woff2) format("woff2");unicode-range:U+600-6FF,U+FB50-FEFF}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{font:400 16px/1.45 "Mona Sans",Kufi,system-ui,sans-serif;color:var(--k);background:var(--bg);overflow:hidden;-webkit-tap-highlight-color:transparent}html[lang=ar] body{line-height:1.7}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:start}a{color:inherit}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}ul{list-style:none}
+.top{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:18px 24px;pointer-events:none}.top>*{pointer-events:auto}.br{display:inline-flex;align-items:center;gap:.45em;font-weight:750;font-size:20px;letter-spacing:-.02em;font-stretch:112%}.mk{height:.78em;width:auto;display:block}
+.bk{font-weight:600;font-size:15px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:22px;background:#fff;color:#172a39}.bk:hover{text-decoration:underline;text-underline-offset:.25em}
+canvas{display:block;touch-action:none}
+.dg{margin:auto;border:0;border-radius:18px;padding:34px;width:min(92vw,410px);color:#172a39;background:#fff;text-align:center;box-shadow:0 40px 90px -20px rgba(0,0,0,.5)}.dg::backdrop{background:rgba(12,18,24,.6)}.dg-x{position:absolute;inset-block-start:8px;inset-inline-end:8px;width:44px;height:44px;text-align:center;font-size:26px;line-height:1}.dg h2{font-size:21px;line-height:1.3;margin:20px 0 8px;letter-spacing:-.01em}.dg p{font-size:15.5px;color:#44525e}
+.no3d{position:fixed;inset:auto 20px 20px;z-index:9;background:#fff;color:#172a39;padding:16px 20px;border-radius:12px}

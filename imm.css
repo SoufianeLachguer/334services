@@ -699,3 +699,6 @@ dialog.pj{background:var(--pn)}dialog.pj::backdrop{background:rgba(23,42,57,.6)}
 .rv-n{display:flex;align-items:center;gap:.7rem;margin:0 0 .7rem}.rv-c .rv-s i{width:1.5rem;height:1.5rem}.rv-n b{font-variant-numeric:tabular-nums;direction:ltr}.rv-c>span{color:var(--gr);font-size:.95rem}@media(min-width:1000px){.rv-l{grid-template-columns:repeat(4,1fr)}}
 .rv-c .rv-n .rv-s{display:flex;gap:.2rem}
 .rv-w{display:flex;align-items:center;gap:.9rem;min-height:1.9rem;margin:0}.rv-w img{height:1.7rem;width:auto}
+/* eight trades side by side: closed titles use the narrow width of the text font, so that no word is cut */
+.td:not(.on) h3{font-family:var(--t);font-weight:680;font-stretch:80%;letter-spacing:-.01em}
+@media(min-width:801px){.td:not(.on) h3{font-size:clamp(.95rem,1.2vw,1.2rem);overflow-wrap:normal}.td:not(.on) .td-t{padding:1rem .75rem}}

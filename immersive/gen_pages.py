@@ -269,14 +269,17 @@ TRY = f'''<section id="try" class="blk">
   <p class="tiny">Simulated data. The company name you type stays in your browser.</p>
 </section>
 '''
-TRADES = [("factory", "predict", "Industry and energy", "A part is missing and the whole line stops. The forecast warns you weeks earlier and suggests how much to order.", "See the stock forecast"),
+# the first two cards open original demonstrations of their own (immersive/demos), the others the product switcher above
+TRADES = [("dish", "demos/restaurant/index.html?l=en", "Restaurants", "Your guests scan the code on the table, turn the dish with a finger, then see it in front of them at its real size.", "Open the 3D menu"),
+          ("stadium", "demos/stadium/index.html?l=en", "Sport and ticketing", "Your supporters choose a block, sit in their seat and see the pitch from there, before they pay.", "Choose a seat in the stadium"),
+          ("factory", "predict", "Industry and energy", "A part is missing and the whole line stops. The forecast warns you weeks earlier and suggests how much to order.", "See the stock forecast"),
           ("truck", "software", "Transport and logistics", "A driver is off sick at 8 a.m. The day is reorganised in one click and customers get their new time.", "See the planning tool"),
           ("jewel", "site", "Luxury and retail", "Your product turns, opens and changes colour under your customer’s eyes, before they even visit the shop.", "See the 3D website"),
           ("town", "automation", "Construction and property", "Hundreds of supplier invoices a month, each one checked against its order before anyone pays.", "See the invoice check"),
           ("office", "fde", "Finance, law and consulting", "The right clause, in the right contract, with the page to prove it. Your confidential files stay under your access rules.", "See the company assistant"),
-          ("hotel", "responder", "Hotels, restaurants and leisure", "Guests write at 11 p.m. They get a real answer, and your team takes over when it matters.", "See the customer service")]
-def TD(n, k, sim, t, x, a): return f'<li class="td im-s{"" if n else " on"}"><img src="img/sim/{k}.webp" alt="" width="1024" height="683" loading="lazy"><div class="td-t"><h3><button type="button" aria-expanded="{"false" if n else "true"}">{t}</button></h3><div class="td-x"><p>{x}</p><a class="td-a" href="#try" data-sim="{sim}">{a}</a></div></div></li>'
-TRD = f'<section id="trades" class="blk"><h2>Made for your trade</h2><p class="wk-sub">Every field has its own daily headache. Here are six of them, and what we build for each.</p><ul class="tds">{"".join(TD(n, *x) for n, x in enumerate(TRADES))}</ul></section>\n'
+          ("hotel", "responder", "Hotels and leisure", "Guests write at 11 p.m. They get a real answer, and your team takes over when it matters.", "See the customer service")]
+def TD(n, k, sim, t, x, a): return f'<li class="td im-s{"" if n else " on"}"><img src="img/sim/{k}.webp" alt="" width="1024" height="683" loading="lazy"><div class="td-t"><h3><button type="button" aria-expanded="{"false" if n else "true"}">{t}</button></h3><div class="td-x"><p>{x}</p><a class="td-a" {f'href="{sim}"' if "/" in sim else f'href="#try" data-sim="{sim}"'}>{a}</a></div></div></li>'
+TRD = f'<section id="trades" class="blk"><h2>Made for your trade</h2><p class="wk-sub">Every field has its own daily headache. Here are eight of them, and what we build for each.</p><ul class="tds">{"".join(TD(n, *x) for n, x in enumerate(TRADES))}</ul></section>\n'
 # reviews: immersive/reviews.json holds [{"stars": 5, "text": "...", "name": "...", "company": "..."}], only real ones, published with the client's agreement
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800l2.900 5.900 6.500.900-4.700 4.600 1.100 6.500L12 17.600l-5.800 3.100 1.100-6.500L2.600 9.600l6.500-.900z"/></svg>'
 # a mark may end in a half: the star is then filled on half its width
@@ -352,7 +355,7 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
   <p class="ab-p">334 Services is a startup specialised in AI. We bring together eight fields of expertise, and you keep one direct contact from the first exchange to the day it goes live.</p>
   <div class="ab3-c"><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195" loading="lazy">
     <p><b>Soufiane LACHGUER</b><span class="ab2-r">Founder and CEO of 334 Services</span><span>Data and AI engineer, forward deployed engineer</span></p><a class="pill" href="about.html">Full profile</a></div>
-  {FOOT}{IMN([x[0] for x in TRADES])}
+  {FOOT}{IMN([x[0] for x in TRADES if x[0] in W])}
 </div></section>
 </main>
 {BAR("Let us talk about your project")}
