@@ -1587,7 +1587,7 @@
   "fizzi-soda-brand": "fizzi-soda-brand",
   "Open the 3D menu": "Ouvrir la carte en 3D",
   "Sport and ticketing": "Sport et billetterie",
-  "Your supporters look round the stadium, choose a stand and see the pitch from there, before they pay.": "Vos supporters font le tour du stade, choisissent une tribune et découvrent la vue sur le terrain, avant de payer.",
+  "Your supporters pick a block, sit down and turn their head: they see the pitch as they will on match day, before they pay. Shown with the Adrar stadium in Agadir.": "Vos supporters choisissent un bloc, s’assoient et tournent la tête : ils voient le terrain comme le jour du match, avant de payer. Exemple avec le stade Adrar d’Agadir.",
   "Choose a seat in the stadium": "Choisir une place dans le stade",
   "Hotels and leisure": "Hôtels et loisirs",
   "AI and automation": "IA et automatisation",
@@ -1617,9 +1617,9 @@
   "Customers get an answer at once, and your team keeps the cases that need a person.": "Les clients ont une réponse tout de suite, et votre équipe garde les cas qui demandent un humain.",
   "The team stays with the patients in the chair while every call is answered.": "L’équipe reste auprès des patients pendant que chaque appel reçoit une réponse.",
   "Real estate": "Immobilier",
-  "Your buyers visit from their sofa, room by room. They only travel for the homes they already like.": "Vos acheteurs visitent depuis leur canapé, pièce par pièce. Ils ne se déplacent que pour les biens qui leur plaisent déjà.",
-  "Your guests turn the dish with a finger, then see it on their table at its real size. At the door, your host knows which tables are free without walking the room.": "Vos clients font tourner le plat du doigt, puis le voient sur leur table, à sa taille réelle. À l’accueil, vous savez quelles tables sont libres sans faire le tour de la salle.",
-  "See the free tables": "Voir les tables libres",
+  "Your buyers start in the garden, open the door and visit room by room, from their sofa. They only travel for the homes they already like.": "Vos acheteurs partent du jardin, ouvrent la porte et visitent pièce par pièce, depuis leur canapé. Ils ne se déplacent que pour les biens qui leur plaisent déjà.",
+  "Your guests turn the dish with a finger, then see it on their table at its real size. Your waiters get an alert when a table waits too long or needs cleaning.": "Vos clients tournent le plat du doigt, puis le voient sur leur table en taille réelle. Vos serveurs reçoivent une alerte quand une table attend trop longtemps ou doit être nettoyée.",
+  "See the waiters’ alerts": "Voir les alertes des serveurs",
   "Every field has its own daily headache. Open yours and try the tool for yourself.": "Chaque métier a son casse-tête quotidien. Ouvrez le vôtre et essayez l’outil vous-même."
  },
  "js": {

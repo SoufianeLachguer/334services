@@ -1575,7 +1575,7 @@
   "fizzi-soda-brand": "fizzi-soda-brand",
   "Open the 3D menu": "افتحوا القائمة ثلاثية الأبعاد",
   "Sport and ticketing": "الرياضة والتذاكر",
-  "Your supporters look round the stadium, choose a stand and see the pitch from there, before they pay.": "يتجوّل مشجّعوكم بنظرهم في الملعب، ويختارون المدرّج، ويرون أرض الملعب منه قبل الدفع.",
+  "Your supporters pick a block, sit down and turn their head: they see the pitch as they will on match day, before they pay. Shown with the Adrar stadium in Agadir.": "يختار مشجعوكم قطاعاً ويجلسون ويديرون رؤوسهم، فيرون أرض الملعب كما في يوم المباراة قبل الدفع. مثال على ملعب أدرار في أكادير.",
   "Choose a seat in the stadium": "اختاروا مقعداً في الملعب",
   "Hotels and leisure": "الفنادق والترفيه",
   "AI and automation": "الذكاء الاصطناعي والأتمتة",
@@ -1605,9 +1605,9 @@
   "Customers get an answer at once, and your team keeps the cases that need a person.": "يحصل العملاء على إجابة فورية، ويتفرغ فريقكم للحالات التي تحتاج إلى إنسان.",
   "The team stays with the patients in the chair while every call is answered.": "يبقى الفريق مع المرضى بينما يُرَدّ على كل اتصال.",
   "Real estate": "العقارات",
-  "Your buyers visit from their sofa, room by room. They only travel for the homes they already like.": "يزور المشترون العقار من بيوتهم، غرفة بعد غرفة، ولا ينتقلون إلا لما أعجبهم مسبقاً.",
-  "Your guests turn the dish with a finger, then see it on their table at its real size. At the door, your host knows which tables are free without walking the room.": "يدير زبائنكم الطبق بإصبعهم ثم يرونه على طاولتهم بحجمه الحقيقي. وعند الاستقبال تعرفون الطاولات الشاغرة من دون جولة في القاعة.",
-  "See the free tables": "شاهدوا الطاولات الشاغرة",
+  "Your buyers start in the garden, open the door and visit room by room, from their sofa. They only travel for the homes they already like.": "ينطلق المشترون من الحديقة ويفتحون الباب ويزورون المنزل غرفة بعد غرفة وهم على أريكتهم. ولا يتنقلون إلا من أجل المنازل التي أعجبتهم.",
+  "Your guests turn the dish with a finger, then see it on their table at its real size. Your waiters get an alert when a table waits too long or needs cleaning.": "يدير زبائنكم الطبق بالإصبع ثم يرونه على طاولتهم بحجمه الحقيقي. ويتلقى النُدُل تنبيهاً عندما تنتظر طاولة طويلاً أو تحتاج إلى تنظيف.",
+  "See the waiters’ alerts": "شاهدوا تنبيهات النُدُل",
   "Every field has its own daily headache. Open yours and try the tool for yourself.": "لكل مهنة صداعها اليومي. افتحوا مهنتكم وجرّبوا الأداة بأنفسكم."
  },
  "js": {
