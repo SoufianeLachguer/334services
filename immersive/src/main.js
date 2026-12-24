@@ -294,7 +294,7 @@ function init() {
   prevB && prevB.addEventListener("click", () => select(cur - 1, true)); nextB && nextB.addEventListener("click", () => select(cur + 1, true));
   let sx = null; const band = $(".sv-band"), svH = $(".sv-h");
   band.addEventListener("pointerdown", (e) => { sx = e.clientX }); band.addEventListener("pointerup", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) select(cur + (e.clientX < sx ? 1 : -1) * SG, true); sx = null });
-  addEventListener("keydown", (e) => { if (U.uSv.value < 0.5 || document.querySelector("dialog[open]") || /input|textarea|select/i.test(e.target.tagName)) return; if (e.key === "ArrowRight") select(cur + SG, true); if (e.key === "ArrowLeft") select(cur - SG, true); });
+  addEventListener("keydown", (e) => { if (e.defaultPrevented || U.uSv.value < 0.5 || document.querySelector("dialog[open]") || /input|textarea|select/i.test(e.target.tagName)) return; if (e.key === "ArrowRight") select(cur + SG, true); if (e.key === "ArrowLeft") select(cur - SG, true); });
   addEventListener("pagehide", () => { run = false });
   loop();
   window.__imm = { scene, renderer, get cur() { return cur } };

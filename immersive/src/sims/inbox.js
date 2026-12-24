@@ -1,5 +1,5 @@
 /* Customer service: messages from every channel, the assistant answers with the order in hand, and passes on what needs a person. */
-import { h, ic, av, s, rich, pop, fill } from "./core.js";
+import { h, ic, av, rich, pop, fill } from "./core.js";
 const CH = { wa: ["chat", "#1f9d55"], em: ["mail", "#b4532a"], web: ["web", "#2563eb"] };
 export default function ({ t, U, body, co, st, user }) {
   const L = h("aside", "ib-l"), M = h("section", "ib-m"), X = h("aside", "ib-x"); body.append(L, M, X);
@@ -10,7 +10,7 @@ export default function ({ t, U, body, co, st, user }) {
   const down = () => (log.scrollTop = log.scrollHeight);
   const head = (i, tag, c) => { pick(i); const r = t.list[i]; hd.replaceChildren(av(r[0], ["#7a4b9d", "#9f1239", "#0f766e", "#1d4ed8", "#b45309"][i]), h("p", "", h("b", "", r[0]), h("small", "", t.via[r[3]])), h("span", "s-tag " + c, tag)); };
   const msg = (who, x, time) => { const e = h("div", "ib-b " + who, rich("", fill(x, { c: co() })), time && h("small", "", time)); log.append(e); down(); return e; };
-  const door = () => { const v = s("svg", { viewBox: "0 0 150 110", class: "ib-ph", role: "img", "aria-label": t.photo }); v.append(s("rect", { width: 150, height: 110, fill: "#cdbfae" }), s("path", { d: "M0 84h150v26H0z", fill: "#a99680" }), s("path", { d: "M38 8h70v88H38z", fill: "#b98a57", stroke: "#8a623a", "stroke-width": 1.500 }), s("path", { d: "M48 18h50v68H48z", fill: "#c79a66", stroke: "#8a623a" }), ...[24, 34, 47, 58, 70, 78].map((y, i) => s("path", { d: `M49 ${y}q14 ${i % 2 ? 4 : -4} 26 0t22 1`, stroke: "#a97a48", "stroke-width": 0.8, fill: "none" })), s("path", { d: "M108 22L92 34l4 7-15 10 5 8-16 11", stroke: "#3b2612", "stroke-width": 2.4, fill: "none", "stroke-linejoin": "round" }), s("path", { d: "M92 34l-7-3M81 51l-9-1M96 41l6 4", stroke: "#3b2612", "stroke-width": 1.300, fill: "none" })); return v; };
+  const door = () => { const v = h("img", "ib-ph"); v.src = (document.querySelector("[data-js]")?.dataset.js || "sims.js").replace(/sims\.js.*$/, "") + "img/sim/s-door.webp"; v.width = 640; v.height = 480; v.alt = t.photo; return v; };
   const dots = () => { const e = h("div", "ib-b bot dots", h("i"), h("i"), h("i")); log.append(e); down(); return e; };
   const ctx = (n) => { const c = t.ctx; X.replaceChildren(h("h4", "", c.cust), h("dl", "", c.f.map(([a, b]) => h("div", "s-fd", h("dt", "", a), h("dd", "", b)))), h("h4", "", c.found), ...c.k.slice(0, n).map(([i, a, b]) => h("div", "ib-k", ic(i), h("p", "", h("b", "", a), h("span", "", b))))); };
   const ho = () => { const c = t.ho, ok = h("button", "s-btn", c.btn); ok.onclick = () => { user(); ok.replaceWith(h("p", "s-ok", ic("check"), c.ok)); msg("bot hum", c.msg, "23:12"); }; X.replaceChildren(h("h4", "", c.t), h("div", "ib-to", av((t.ag || "Samir Haddad"), "#0f766e"), h("p", "", h("b", "", (t.ag || "Samir Haddad")), h("span", "", c.role))), h("h4", "", c.sum), h("ul", "ib-s", c.l.map((x) => h("li", "", x))), h("h4", "", c.prop), h("p", "ib-p", c.p), ok); };

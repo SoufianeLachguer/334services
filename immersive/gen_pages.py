@@ -96,7 +96,11 @@ W = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", "im
 SMT = "They show neither our clients nor our premises, and their authors do not endorse us."
 BY2 = ("CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/")
 # photos of the trades: author, page, licence
-CRED = {"t-dish": ("思弦 張", "https://www.flickr.com/photos/small_0323/5736643534", *BY2), "t-stadium": ("Cltjames", "https://commons.wikimedia.org/wiki/File:Adrar_Stadium_Agadir,_FIFA_CWC_2013.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
+FL = "https://www.flickr.com/photos/"
+CRED = {"t-clinic": ("Micah Sittig", FL + "msittig/5389243125", *BY2), "t-sign": ("European Southern Observatory", FL + "esoastronomy/5375781378", *BY2), "t-hotel": ("Simon_sees", FL + "39551170@N02/11267201646", *BY2),
+        "s-message": ("WEB.DE", FL + "webde/20708707595", *BY2), "s-papers": ("Mike Mozart", FL + "jeepersmedia/12896181524", *BY2), "s-team": ("Seth Sawyers", FL + "sidewalk_flying/2211175132", *BY2), "s-invoices": ("Keith Williamson", FL + "elwillo/5101091597", *BY2),
+        "s-repair": ("Keith Williamson", FL + "elwillo/5306295850", *BY2), "s-coffee": ("GoToVan", FL + "gotovan/10378228883", *BY2), "s-search": ("Thomas Rydberg", FL + "trydberg/7398054862", *BY2),
+        "t-dish": ("思弦 張", "https://www.flickr.com/photos/small_0323/5736643534", *BY2), "t-stadium": ("Cltjames", "https://commons.wikimedia.org/wiki/File:Adrar_Stadium_Agadir,_FIFA_CWC_2013.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
         "health": ("CMRF Crumlin", "https://www.flickr.com/photos/cmrf_crumlin/4837513697", *BY2), "t-truck": ("Toni Carvajal", "https://www.flickr.com/photos/toni_carvajal/6865334991", *BY2), "t-jewel": ("The Met", "https://www.metmuseum.org/art/collection/search/106575", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"),
         **{k: (*W[k]["by"][:2], *BY2) for k in ("office", "hotel")}}
 def IMN(ks=()):
@@ -196,13 +200,13 @@ BL.insert(1, f'<div class="bk-p bk-b">{DT}{VID}<h3>{DH}</h3><p class="bk-g">{DK}
 BR.insert(1, f'<div class="bk-p bk-f"><div class="bk-m">{DT}{VID}<h3>{DH}</h3></div>{V1('<h4>The problem</h4><p class="bk-w">Answer every call, spot the emergencies and book appointments without interrupting a treatment.</p>')}<div class="bk-2"><h4>The solution</h4><ul><li>A voice assistant that picks up, asks for the reason and has the patient rate the pain</li><li>Two slots offered from the calendar, then the appointment confirmed and the patient’s details noted</li><li>An honest answer when the caller asks whether it is an AI</li></ul></div>{GAINH("The team stays with the patients in the chair while every call is answered.")}{RESH([("1 min 18", "for the whole call"), ("2", "slots offered to the patient"), ("1", "appointment confirmed, no human involved")], "Measured on the call in the video.", True)}{TECHH(["Voice AI", "Speech recognition", "Speech synthesis", "LLM", "Online calendar", "Urgency rules"])}{MORE}<p class="bk-g"><a class="bk-a" href="service-responder.html#call">See the related service</a> <span class="bk-m">{DK.replace("hc8", "hd8")}</span></p></div>')
 BT.insert(1, DH)
 # ticketing of the Adrar stadium with Sonarges (its name and logo: agreement confirmed by Soufix on 2026-12-24). A demonstration, not in service: always say so
-AT, AH = '<p class="bk-c"><img src="img/client-sonarges.webp" alt="Sonarges" width="900" height="212"><span>Project of 334 with Sonarges, at the demonstration stage</span></p>', "The Adrar stadium, seen from your seat"
-AP = '<figure class="im-s"><img data-src="img/book-adrar.webp" alt="The stands and the pitch of the Adrar stadium in Agadir" width="1344" height="756"></figure>'
+AT, AH = '<p class="bk-c"><img src="img/client-sonarges.webp" alt="Sonarges" width="900" height="212"><span>Project of 334 with Sonarges, at the demonstration stage</span></p>', "The Adrar stadium in Agadir, seen from your seat"
+AP = '<div class="bk-x" data-embed="Choose your seat in the Adrar stadium"><figure class="im-s"><img data-src="img/book-adrar.webp" alt="The stands and the pitch of the Adrar stadium in Agadir" width="1344" height="756"></figure></div>'  # book.js puts the real demonstration there when the page is open
 AK = DK.replace('data-like="8"', 'data-like="9"').replace("hc8", "hc9")
 BL.append(f'<div class="bk-p bk-b">{AT}{AP}<h3>{AH}</h3><p class="bk-g">{AK}</p></div>')
-BR.append(f'''<div class="bk-p bk-f"><div class="bk-m">{AT}{AP}<h3>{AH}</h3></div>{V1('<h4>The problem</h4><p class="bk-w">Supporters pay for a seat without knowing what they will see from it.</p>')}<div class="bk-2"><h4>The solution</h4><ul><li>A plan of the stadium where you pick a block and a free seat</li><li>The view from that seat, to turn in every direction before paying</li><li>A ticket summary, ready to be connected to a ticket office</li></ul></div>{V1('<h4>Where the project stands</h4><p class="bk-w">This is a demonstration. It is not in service yet, because the stadium is being renovated.</p>')}{V2('<h4>In the demonstration</h4><dl class="bk-r"><div><dt>blocks to choose from</dt><dd>28</dd></div><div><dt>to look around from the seat</dt><dd>360°</dd></div><div><dt>languages</dt><dd>4</dd></div></dl><p class="bk-x">Seats, prices and views are estimates, to be replaced with the official plan. Photo: <a href="https://commons.wikimedia.org/wiki/File:Adrar_Stadium_Agadir,_FIFA_CWC_2013.jpg" target="_blank" rel="noopener">Cltjames</a>, CC BY-SA 4.0, advertising blurred.</p>')}{TECHH(["3D modelling", "WebGL", "JavaScript", "OpenStreetMap"])}{MORE}<p class="bk-g"><a class="bk-a" href="demos/stadium/index.html?l=en">Try the demonstration</a> <span class="bk-m">{AK.replace("hc9", "hd9")}</span></p></div>''')
+BR.append(f'''<div class="bk-p bk-f"><div class="bk-m">{AT}{AP}<h3>{AH}</h3></div>{V1('<h4>The problem</h4><p class="bk-w">Supporters pay for a seat without knowing what they will see from it.</p>')}<div class="bk-2"><h4>The solution</h4><ul><li>A plan of the stadium where you pick a block and a free seat</li><li>The view from that seat, to turn in every direction before paying</li><li>A ticket summary, ready to be connected to a ticket office</li></ul></div>{V1('<h4>Where the project stands</h4><p class="bk-w">The stadium, in Agadir, is being renovated for the 2030 World Cup. This tool is a demonstration and is not in service yet.</p>')}{V2('<h4>In the demonstration</h4><dl class="bk-r"><div><dt>blocks to choose from</dt><dd>28</dd></div><div><dt>to look around from the seat</dt><dd>360°</dd></div><div><dt>languages</dt><dd>4</dd></div></dl><p class="bk-x">Seats, prices and views are estimates, to be replaced with the official plan. Photo: <a href="https://commons.wikimedia.org/wiki/File:Adrar_Stadium_Agadir,_FIFA_CWC_2013.jpg" target="_blank" rel="noopener">Cltjames</a>, CC BY-SA 4.0, advertising blurred.</p>')}{TECHH(["3D modelling", "WebGL", "JavaScript", "OpenStreetMap"])}{MORE}<p class="bk-g"><a class="bk-a" href="demos/stadium/index.html?l=en">Open it full screen</a> <span class="bk-m">{AK.replace("hc9", "hd9")}</span></p></div>''')
 BT.append(AH)
-ORD = [0, 4, 1, 9, 2, 3, 5, 6, 7, 8]  # his order: TER, Transilien, dental practice, stadium, AI agents, forecast, then personal projects
+ORD = [9, 0, 4, 1, 2, 3, 5, 6, 7, 8]  # his order: stadium, TER, Transilien, dental practice, AI agents, forecast, then personal projects
 BL, BR, BT = ([x[k] for k in ORD] for x in (BL, BR, BT))
 CALLV = f'''<section class="blk simb" id="call"><h2>Listen to it take a call</h2>
   <p class="ab-p">A dental practice in Paris, a patient in pain. The assistant rates the urgency, finds a slot and books the appointment. Turn the sound on: the call is in French, with subtitles.</p>
@@ -292,13 +296,28 @@ def REQ(d):
     {NEXT}
   </form></section>'''
 # home page: the simulations side by side, then six fields that each open the simulation closest to their problem
-PICK = [("responder", "responder"), ("fde", "fde"), ("report", "automation"), ("automation", "automation"), ("software", "software"), ("predict", "predict"), ("site", "site"), ("saas-3d", "saas-3d"), ("seo", "seo")]
+# kind, service page, photograph (img/sim, real people and places, faces blurred), then the moment of the day the tool is made for: a scene, never a testimonial
+PICK = [('soda', 'site', None, 'Your site is the first handshake', 'This one sells a soda. Scroll inside it: the can follows your finger from the first screen to the last. Yours will tell your own story.'),
+        ('responder', 'responder', 's-message', '11:04 p.m., a customer writes', 'Her kitchen door arrived cracked, and the fitter comes on Friday. Your team is asleep. She still gets a real answer, tonight.'),
+        ('fde', 'fde', 's-papers', '“Where did we put that contract?”', 'Everyone has searched these shelves at least once. Here, you ask the question the way you would ask a colleague, and the page opens.'),
+        ('report', 'automation', 's-team', 'Monday morning, everyone has a different figure', 'One says the month is good, the other says it isn’t. The group’s figures, on one page, end the argument before the coffee gets cold.'),
+        ('automation', 'automation', 's-invoices', 'The pile nobody wants to start', 'Invoices read one by one, on a corner of the table, on a Sunday. The tool reads them, checks them against the order and only shows you the odd ones.'),
+        ('software', 'software', 's-repair', '7:40 a.m., a technician calls in sick', 'Four customers were counting on him today. The schedule finds who can go, without you making twenty phone calls.'),
+        ('predict', 'predict', 's-coffee', 'The day the coffee runs out', 'A regular walks in, and there is none left. The tool sees it coming weeks ahead and tells you how much to order, and when.'),
+        ('saas-3d', 'saas-3d', None, 'Fifteen seconds to be understood', 'A short film that explains your product to someone who has never heard of it. Press play, then imagine yours.'),
+        ('seo', 'seo', 's-search', 'She doesn’t open Google any more, she asks', 'A future customer puts her question to an AI, from a park bench. Either your name is in the answer, or someone else’s is.')]
+SIMN["en"]["soda"] = SIMN["en"]["site"]
+def STY(k, f, h, t):
+    im = f'<div class="im-s"><img data-src="img/sim/{f}.webp" alt="" width="960" height="640"></div>' if f else ""
+    return f'<div class="sty{"" if f else " sty-n"}" data-for="{k}"{"" if k == PICK[0][0] else " hidden"}>{im}<div><h3>{h}</h3><p>{t}</p></div></div>'
+
 TRY = f'''<section id="try" class="blk">
   <h2>See it with your own company</h2>
-  <p class="wk-sub">Nine products, ready to try. Write your company name at the top of the window and it becomes yours.</p>
-  <div class="pick"><div class="pick-t" role="group" aria-label="Choose a simulation">{"".join(f'<button type="button" data-kind="{k}" data-href="service-{p}.html{"#reporting" if k == "report" else ""}" aria-pressed="false">{SIMN["en"][k]}</button>' for k, p in PICK)}</div>
+  <p class="wk-sub">Nine moments that happen in every company, and the tool that takes care of each one. Write your company name at the top of the window and it becomes yours.</p>
+  <div class="pick"><div class="pick-t" role="group" aria-label="Choose a simulation">{"".join(f'<button type="button" data-kind="{k}" data-href="service-{p}.html{"#reporting" if k == "report" else ""}" aria-pressed="false">{SIMN["en"][k]}</button>' for k, p, *_ in PICK)}</div>
+    {"".join(STY(k, f, h, t) for k, _, f, h, t in PICK)}
     <div class="pick-v"{JS3}></div>
-    <p class="h-cta pick-c"><a class="pill solid pick-m" href="service-responder.html">See this service</a> <a class="pill" href="#contact">Describe another need</a></p></div>
+    <p class="h-cta pick-c"><a class="pill solid pick-m" href="service-site.html">See this service</a> <a class="pill" href="#contact">Describe another need</a></p></div>
   <p class="tiny">Simulated data. The company name you type stays in your browser.</p>
 </section>
 '''
@@ -306,11 +325,11 @@ TRY = f'''<section id="try" class="blk">
 TRADES = [("t-dish", "demos/restaurant/index.html?l=en", "Restaurants", "Your guests turn the dish with a finger, then see it on their table at its real size. Your waiters get an alert when a table waits too long or needs cleaning.", "Open the 3D menu", ("demos/tables/index.html?l=en", "See the waiters’ alerts")),
           ("t-stadium", "demos/stadium/index.html?l=en", "Sport and ticketing", "Your supporters pick a block, sit down and turn their head: they see the pitch as they will on match day, before they pay. Shown with the Adrar stadium in Agadir.", "Choose a seat in the stadium"),
           ("estate", "demos/estate/index.html?l=en", "Real estate", "Your buyers start in the garden, open the door and visit room by room, from their sofa. They only travel for the homes they already like.", "Visit the house"),
-          ("health", "demos/care/index.html?l=en", "Health and care", "Your patients take a number, see how long they will wait and get a message when it is their turn. The front desk calls the right person first.", "Open the waiting room"),
-          ("t-truck", "demos/load/index.html?l=en", "Transport and logistics", "How many parcels fit in this container? The tool loads it box by box, in 3D, and tells you how much space and weight is left.", "Load a container"),
+          ("t-clinic", "demos/care/index.html?l=en", "Health and care", "“Is it busy right now?” Your patients ask on WhatsApp, get an honest waiting time and a message when it calms down. They wait at home, not on a chair.", "Read the conversation"),
+          ("t-truck", "demos/route/index.html?l=en", "Transport and logistics", "The strait closes because of the wind, and eleven trucks are on the road. See which customers are affected, compare the ways round and send the instructions.", "Take the control room", ("demos/load/index.html?l=en", "Load a container in 3D")),
           ("t-jewel", "demos/atelier/index.html?l=en", "Luxury and retail", "Your customers pass a finger over a piece and it turns to show its back. They see the cut and the fabric before they visit the shop.", "Enter the collection"),
-          ("office", "fde", "Finance, law and consulting", "The right clause, in the right contract, with the page to prove it. Your confidential files stay under your access rules.", "See the company assistant"),
-          ("hotel", "responder", "Hotels and leisure", "Guests write at 11 p.m. They get a real answer, and your team takes over when it matters.", "See the customer service")]
+          ("t-sign", "demos/clause/index.html?l=en", "Consulting, law and finance", "A contract to sign before tonight. The tool points to the risky clauses, explains them in plain words and prepares the report for your client.", "Analyse a contract"),
+          ("t-hotel", "demos/stay/index.html?l=en", "Hotels and leisure", "Your guests walk through the room, the terrace and the pool before they book. They arrive knowing they chose well.", "Visit the hotel")]
 def TD(n, k, sim, t, x, a, more=None): return f'<li class="td im-s{"" if n else " on"}"><img src="img/sim/{k}.webp" alt="" width="1024" height="683" loading="lazy"><div class="td-t"><h3><button type="button" aria-expanded="{"false" if n else "true"}">{t}</button></h3><div class="td-x"><p>{x}</p><a class="td-a" {f'href="{sim}"' if "/" in sim else f'href="#try" data-sim="{sim}"'}>{a}</a>{f'<a class="td-a" href="{more[0]}">{more[1]}</a>' if more else ""}</div></div></li>'
 TRD = f'<section id="trades" class="blk"><h2>Made for your trade</h2><p class="wk-sub">Every field has its own daily headache. Open yours and try the tool for yourself.</p><ul class="tds">{"".join(TD(n, *x) for n, x in enumerate(TRADES))}</ul></section>\n'
 # reviews: immersive/reviews.json holds [{"stars": 5, "text": "...", "name": "...", "company": "..."}], only real ones, published with the client's agreement
@@ -400,7 +419,7 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
   <p class="ab-p">334 Services is a startup specialised in AI. We bring together eight fields of expertise, and you keep one direct contact from the first exchange to the day it goes live.</p>
   <div class="ab3-c"><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195" loading="lazy">
     <p><b>Soufiane LACHGUER</b><span class="ab2-r">Founder and CEO of 334 Services</span><span>Data and AI engineer, forward deployed engineer</span></p><a class="pill" href="about.html">Full profile</a></div>
-  {FOOT}{IMN([x[0] for x in TRADES if x[0] in CRED])}
+  {FOOT}{IMN([x[0] for x in TRADES if x[0] in CRED] + [x[2] for x in PICK if x[2]])}
 </div></section>
 </main>
 {BAR("Let us talk about your project")}

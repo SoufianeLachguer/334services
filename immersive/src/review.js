@@ -1,5 +1,5 @@
 /* "Leave a review": a mark from half a star to five, a name, a company. It is sent by e-mail and shown at once among the reviews of the visitor's own browser; everyone sees it once it is added to immersive/reviews.json. */
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], KEY = "334review", dec = (n) => String(n).replace(".", /^(fr|es)/.test(document.documentElement.lang) ? "," : ".") + "/5";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], KEY = "334review2", dec = (n) => String(n).replace(".", /^(fr|es)/.test(document.documentElement.lang) ? "," : ".") + "/5";
 const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.name && v.stars > 0 && v.stars <= 5 ? v : null; } catch (_) { return null; } };
 export function initReview() {
   const d = $(".rvd"), open = $("[data-review]"), f = $(".rvf"), list = $(".rv-l"); if (!d || !open || !d.showModal) return;
