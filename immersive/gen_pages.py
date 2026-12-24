@@ -25,6 +25,12 @@ for i, (sid, x) in enumerate(svcs):
     d["dl"] = inner("ul", "dl", x2); d["steps"] = inner("ol", "steps", x2)
     d["links"] = re.findall(r'<a class="(?:btn|lnk)" href="([^"]*)"[^>]*>(.*?)</a>', inner("p", "go", x2), re.S)
     SV.append(d)
+# three families; "i" stays the number of the screens (screens.js), only the order of the page changes
+FAM = [("AI and automation", ["fde", "responder", "automation"]), ("Software and data", ["software", "predict"]), ("Digital experiences", ["site", "saas-3d", "seo"])]
+for n, (_, l) in enumerate(FAM):
+    for d in SV:
+        if d["slug"] in l: d["f"] = n
+SV.sort(key=lambda d: (d["f"], FAM[d["f"]][1].index(d["slug"])))
 
 projs = re.findall(r'<article class="case proj"><figure class="pv".*?<img src="([^"]*)"[^>]*alt="([^"]*)".*?<div class="ptxt">(.*?)</div></article>', src, re.S)
 assert len(projs) == 8
@@ -66,7 +72,7 @@ def head(title, desc, extra="", og=True):
 
 def MENU(home):
     p = "" if home else "./"
-    return '<details class="mn"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 8h16M4 16h16"/><path class="m2" d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="Menu">' + "".join(f'<a href="{p}#{k}">{t}</a>' for k, t in [("svc", "Services"), ("try", "Try a simulation"), ("work", "Projects"), ("reviews", "Client reviews"), ("faq", "Frequent questions"), ("contact", "Contact"), ("about", "About")]) + BOOK(True) + "</nav></details>"
+    return '<details class="mn"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 8h16M4 16h16"/><path class="m2" d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="Menu">' + "".join(f'<a href="{p}#{k}">{t}</a>' for k, t in [("trades", "Made for your trade"), ("svc", "Services"), ("try", "Try a demo"), ("work", "Projects"), ("reviews", "Client reviews"), ("faq", "Frequent questions"), ("contact", "Contact"), ("about", "About")]) + BOOK(True) + "</nav></details>"
 
 def BAR(t): return f'<div class="bbar"><b>{t}</b>{BOOK(True)}</div>'
 
@@ -125,7 +131,8 @@ TOOLI = {"Python": LOGO("python", "#3776AB"), "n8n": LOGO("n8n", "#EA4B71"), "Sc
 S, BL, BR, BT = [], [], [], []
 # who each project was made for: a logo with the division, or one line
 CF = "Client whose name is kept confidential"
-WHO = [("SNCF Voyageurs, TER", "img/client-ter.webp", 640, 164, "TER division"), (CF, "img/client-confidential-agents.webp", 560, 234, ""), (CF, "img/client-confidential-forecast.webp", 560, 364, ""), ("SNCF Voyageurs, Transilien", "img/client-transilien.webp", 800, 186, "Transilien division")] + [("Personal project",)] * 4
+KC = "Client project, name kept confidential"
+WHO = [("SNCF Voyageurs, TER", "img/client-ter.webp", 640, 164, "TER division, an assignment led by our founder"), (CF, "img/client-confidential-agents.webp", 560, 234, KC), (CF, "img/client-confidential-forecast.webp", 560, 364, KC), ("SNCF Voyageurs, Transilien", "img/client-transilien.webp", 800, 186, "Transilien division, an assignment led by our founder")] + [("Personal project and interactive demo",)] + [("Personal project",)] * 3
 # technologies: only what the text or the screen of the project shows
 TECH = [["Python", "SQL", "Scala", "LightGBM", "LLM", "RAG", "Power BI", "Power Apps", "Power Automate", "Météo-France data"],
         ["n8n", "Python", "LLM", "RAG", "Vector database", "Webhooks", "HubSpot", "Jira", "ERP", "Human validation"],
@@ -146,10 +153,20 @@ RES = [[("+42%", "traffic announced for the next day"), ("+18 min", "delay expec
        [("98%", "confidence on the intent detected"), ("4", "readings per message: intent, entities, sentiment, context"), ("1", "switch to hand over to a person")]]
 NOTE = "Example figures from the demonstration, not results measured at a client."
 NOTES = {4: "Calculated by the demo on simulated orders.", 5: "Example figures from the demonstration.", 6: "Example figures from the demonstration.", 7: "Example figures from the demonstration."}
-def RESH(rows, note): return '<h4>Results</h4><dl class="bk-r">' + "".join(f"<div><dt>{b}</dt><dd>{a}</dd></div>" for a, b in rows) + f'</dl><p class="bk-x">{note}</p>'
+# what the work makes possible: never a measured result
+GAIN = ["Operations teams know what to expect tomorrow, and why, before the day starts.",
+        "Each request reaches the right team without being read one by one, and every answer can be checked.",
+        "The method is chosen on evidence, and anyone can redo the comparison.",
+        "Inconsistencies show up by themselves instead of being hunted down line by line.",
+        "You know how far to trust the forecast before placing an order.",
+        "The same principle suggests the right product in an online shop.",
+        "The same method can sort product photos or spot a defect.",
+        "Customers get an answer at once, and your team keeps the cases that need a person."]
+def GAINH(t): return f'<h4>What it changes</h4><p class="bk-w">{t}</p>'
+def RESH(rows, note, real=False): return f'<h4>{"Results" if real else "Example figures"}</h4><dl class="bk-r">' + "".join(f"<div><dt>{b}</dt><dd>{a}</dd></div>" for a, b in rows) + f'</dl><p class="bk-x">{note}</p>'
 def TECHH(l): return '<h4>Technologies</h4><p class="bk-t">' + "".join(f'<span>{TOOLI.get(x, "")}{x}</span>' for x in l) + "</p>"
 for d in SV:
-    S.append(f'<article class="sv-item" data-i="{d["i"]}" id="{d["sid"]}"><p class="sv-n">{d["name"]}</p><h3>{d["h3"]}</h3><p class="sv-pb">{d["pb"]}</p><p class="sv-go"><a class="pill" href="{d["page"]}">Learn more</a></p></article>')
+    S.append(f'<article class="sv-item" data-i="{d["i"]}" data-f="{d["f"]}" id="{d["sid"]}"><p class="sv-n">{d["name"]}</p><h3>{d["h3"]}</h3><p class="sv-pb">{d["pb"]}</p><p class="sv-go"><a class="pill" href="{d["page"]}">Learn more</a></p></article>')
 for i, (img, alt, t) in enumerate(projs):
     h3 = re.search(r"<h3>(.*?)</h3>", t, re.S).group(1); need = re.search(r'<p class="need">(.*?)</p>', t, re.S).group(1)
     tm = re.search(r'<ul class="tools">(.*?)</ul>', t, re.S); tools = re.findall(r"<li>(.*?)</li>", tm.group(1), re.S) if tm else ["Python", "Forecast"]
@@ -161,13 +178,13 @@ for i, (img, alt, t) in enumerate(projs):
     PIC = f'<figure class="im-s"><img data-src="{bim}" alt="{alt}" width="1344" height="756"></figure>'
     q = (re.search(r"\?s=([a-z]+)", go2.group(1)) if go2 else None); rel = {"auto": "automation"}.get(q.group(1), q.group(1)) if q else "predict"
     BL.append(f'<div class="bk-p bk-b">{TAG}{PIC}<h3>{h3}</h3><p class="bk-g">{HRT}</p></div>')
-    BR.append(f'<div class="bk-p bk-f"><div class="bk-m">{TAG}{PIC}<h3>{h3}</h3></div><h4>The need</h4><p class="bk-w">{need}</p><h4>What was done</h4><ul>{"".join("<li>" + x + "</li>" for x in dl)}</ul>{RESH(RES[i], NOTES.get(i, NOTE))}{TECHH(TECH[i])}<p class="bk-g"><a class="bk-a" href="{"forecast.html" if i == 4 else f"service-{rel}.html"}">{"Open the forecast" if i == 4 else "See the related service"}</a> <span class="bk-m">{HRT.replace(f'hc{i}', f'hd{i}')}</span></p></div>'); BT.append(plain(h3))
+    BR.append(f'<div class="bk-p bk-f"><div class="bk-m">{TAG}{PIC}<h3>{h3}</h3></div><h4>The problem</h4><p class="bk-w">{need}</p><h4>The solution</h4><ul>{"".join("<li>" + x + "</li>" for x in dl)}</ul>{GAINH(GAIN[i])}{RESH(RES[i], NOTES.get(i, NOTE))}{TECHH(TECH[i])}<p class="bk-g"><a class="bk-a" href="{"forecast.html" if i == 4 else f"service-{rel}.html"}">{"Open the forecast" if i == 4 else "See the related service"}</a> <span class="bk-m">{HRT.replace(f'hc{i}', f'hd{i}')}</span></p></div>'); BT.append(plain(h3))
 # phone assistant of a dental practice (Paris, name kept confidential): one film per language with its subtitles drawn in, made by immersive/video (build.py picks the language)
 VID = '<div class="vd-w"><video class="vd" controls playsinline preload="none" poster="video/call-en.webp" width="1920" height="1080" aria-label="Video with sound: the AI assistant takes a call for a dental practice"><source src="video/call-en-m.mp4" type="video/mp4" media="(max-width:800px)"><source src="video/call-en.mp4" type="video/mp4"></video><button type="button" class="vd-s" hidden>Turn the sound on</button></div>'
-DT, DH = '<p class="bk-c"><img src="img/client-confidential-dental.webp" alt="Client whose name is kept confidential" width="560" height="498"><span>Dental practice, Paris</span></p>', "The dental receptionist is an AI"
+DT, DH = '<p class="bk-c"><img src="img/client-confidential-dental.webp" alt="Client whose name is kept confidential" width="560" height="498"><span>Client project, dental practice in Paris</span></p>', "The dental receptionist is an AI"
 DK = re.search(r'<button type="button" class="hrt".*?</button>', BL[0], re.S).group(0).replace('data-like="0"', 'data-like="8"').replace("hc0", "hc8")
 BL.insert(1, f'<div class="bk-p bk-b">{DT}{VID}<h3>{DH}</h3><p class="bk-g">{DK}</p></div>')
-BR.insert(1, f'<div class="bk-p bk-f"><div class="bk-m">{DT}{VID}<h3>{DH}</h3></div><h4>The need</h4><p class="bk-w">Answer every call, spot the emergencies and book appointments without interrupting a treatment.</p><h4>What was done</h4><ul><li>A voice assistant that picks up, asks for the reason and has the patient rate the pain</li><li>Two slots offered from the calendar, then the appointment confirmed and the patient’s details noted</li><li>An honest answer when the caller asks whether it is an AI</li></ul>{RESH([("1 min 18", "for the whole call"), ("2", "slots offered to the patient"), ("1", "appointment confirmed, no human involved")], "Measured on the call in the video.")}{TECHH(["Voice AI", "Speech recognition", "Speech synthesis", "LLM", "Online calendar", "Urgency rules"])}<p class="bk-g"><a class="bk-a" href="service-responder.html#call">See the related service</a> <span class="bk-m">{DK.replace("hc8", "hd8")}</span></p></div>')
+BR.insert(1, f'<div class="bk-p bk-f"><div class="bk-m">{DT}{VID}<h3>{DH}</h3></div><h4>The problem</h4><p class="bk-w">Answer every call, spot the emergencies and book appointments without interrupting a treatment.</p><h4>The solution</h4><ul><li>A voice assistant that picks up, asks for the reason and has the patient rate the pain</li><li>Two slots offered from the calendar, then the appointment confirmed and the patient’s details noted</li><li>An honest answer when the caller asks whether it is an AI</li></ul>{GAINH("The team stays with the patients in the chair while every call is answered.")}{RESH([("1 min 18", "for the whole call"), ("2", "slots offered to the patient"), ("1", "appointment confirmed, no human involved")], "Measured on the call in the video.", True)}{TECHH(["Voice AI", "Speech recognition", "Speech synthesis", "LLM", "Online calendar", "Urgency rules"])}<p class="bk-g"><a class="bk-a" href="service-responder.html#call">See the related service</a> <span class="bk-m">{DK.replace("hc8", "hd8")}</span></p></div>')
 BT.insert(1, DH)
 ORD = [0, 4, 1, 2, 3, 5, 6, 7, 8]  # his order: TER, Transilien, dental practice, AI agents, forecast, then personal projects
 BL, BR, BT = ([x[k] for k in ORD] for x in (BL, BR, BT))
@@ -270,16 +287,16 @@ TRY = f'''<section id="try" class="blk">
 </section>
 '''
 # the first two cards open original demonstrations of their own (immersive/demos), the others the product switcher above
-TRADES = [("dish", "demos/restaurant/index.html?l=en", "Restaurants", "Your guests scan the code on the table, turn the dish with a finger, then see it in front of them at its real size.", "Open the 3D menu"),
+TRADES = [("dish", "demos/restaurant/index.html?l=en", "Restaurants", "Your guests turn the dish with a finger, then see it on their table at its real size. At the door, your host knows which tables are free without walking the room.", "Open the 3D menu", ("demos/tables/index.html?l=en", "See the free tables")),
           ("stadium", "demos/stadium/index.html?l=en", "Sport and ticketing", "Your supporters choose a block, sit in their seat and see the pitch from there, before they pay.", "Choose a seat in the stadium"),
+          ("estate", "demos/estate/index.html?l=en", "Real estate", "Your buyers visit from their sofa, room by room. They only travel for the homes they already like.", "Visit the flat"),
           ("factory", "predict", "Industry and energy", "A part is missing and the whole line stops. The forecast warns you weeks earlier and suggests how much to order.", "See the stock forecast"),
           ("truck", "software", "Transport and logistics", "A driver is off sick at 8 a.m. The day is reorganised in one click and customers get their new time.", "See the planning tool"),
           ("jewel", "site", "Luxury and retail", "Your product turns, opens and changes colour under your customer’s eyes, before they even visit the shop.", "See the 3D website"),
-          ("town", "automation", "Construction and property", "Hundreds of supplier invoices a month, each one checked against its order before anyone pays.", "See the invoice check"),
           ("office", "fde", "Finance, law and consulting", "The right clause, in the right contract, with the page to prove it. Your confidential files stay under your access rules.", "See the company assistant"),
           ("hotel", "responder", "Hotels and leisure", "Guests write at 11 p.m. They get a real answer, and your team takes over when it matters.", "See the customer service")]
-def TD(n, k, sim, t, x, a): return f'<li class="td im-s{"" if n else " on"}"><img src="img/sim/{k}.webp" alt="" width="1024" height="683" loading="lazy"><div class="td-t"><h3><button type="button" aria-expanded="{"false" if n else "true"}">{t}</button></h3><div class="td-x"><p>{x}</p><a class="td-a" {f'href="{sim}"' if "/" in sim else f'href="#try" data-sim="{sim}"'}>{a}</a></div></div></li>'
-TRD = f'<section id="trades" class="blk"><h2>Made for your trade</h2><p class="wk-sub">Every field has its own daily headache. Here are eight of them, and what we build for each.</p><ul class="tds">{"".join(TD(n, *x) for n, x in enumerate(TRADES))}</ul></section>\n'
+def TD(n, k, sim, t, x, a, more=None): return f'<li class="td im-s{"" if n else " on"}"><img src="img/sim/{k}.webp" alt="" width="1024" height="683" loading="lazy"><div class="td-t"><h3><button type="button" aria-expanded="{"false" if n else "true"}">{t}</button></h3><div class="td-x"><p>{x}</p><a class="td-a" {f'href="{sim}"' if "/" in sim else f'href="#try" data-sim="{sim}"'}>{a}</a>{f'<a class="td-a" href="{more[0]}">{more[1]}</a>' if more else ""}</div></div></li>'
+TRD = f'<section id="trades" class="blk"><h2>Made for your trade</h2><p class="wk-sub">Every field has its own daily headache. Open yours and try the tool for yourself.</p><ul class="tds">{"".join(TD(n, *x) for n, x in enumerate(TRADES))}</ul></section>\n'
 # reviews: immersive/reviews.json holds [{"stars": 5, "text": "...", "name": "...", "company": "..."}], only real ones, published with the client's agreement
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800l2.900 5.900 6.500.900-4.700 4.600 1.100 6.500L12 17.600l-5.800 3.100 1.100-6.500L2.600 9.600l6.500-.900z"/></svg>'
 # a mark may end in a half: the star is then filled on half its width
@@ -324,19 +341,19 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
   <canvas class="hy-gl" aria-hidden="true"></canvas>
   <div class="hy-top">
     <h1><span class="ln"><span>You command.</span></span><span class="ln"><span>The machine obeys.</span></span></h1>
-    <div class="hy-r"><p>334 Services is an AI agency. You say what you need done, we build the machine that does it.</p>
-      <p class="h-cta"><a class="pill solid" href="#svc">Join the adventure</a> <a class="pill" href="#try">Try a simulation</a> {RDV}</p></div>
+    <div class="hy-r"><p>334 Services is the AI agency for small businesses, shops and professional firms. We build the agents, software and websites that do the work for you.</p>
+      <p class="h-cta"><a class="pill solid" href="#try">Try a demo</a> <a class="pill" href="#svc">See our services</a> {RDV}</p></div>
   </div>
   <div class="hy-s"><button type="button" class="hy-pp" aria-label="Pause the animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M6 4h3v12H6zM11 4h3v12h-3z" fill="currentColor"/><path class="pg" d="M6 3.500l10 6.500-10 6.500z" fill="currentColor"/></svg></button></div>
 </section>
-<section id="svc">
+{TRD}<section id="svc">
   <div class="sv-stick">
-    <div class="sv-h"><h2>Our services</h2><p>Eight ways we can help you. Use the arrows to see them all.</p></div>
+    <div class="sv-h"><h2>Our services</h2><p>Eight services in three families. Pick yours.</p><div class="sv-f" role="group" aria-label="Families of services">{"".join(f'<button type="button" data-f="{n}" aria-pressed="false">{t}</button>' for n, (t, _) in enumerate(FAM))}</div></div>
     <div class="sv-band"><div class="sv-list">{"".join(S)}</div><div class="nav2 sv-nav"><button type="button" class="sv-prev" aria-label="Previous service">{LEFT}</button><button type="button" class="sv-next" aria-label="Next service">{RIGHT}</button></div></div>
     <p class="sv-note">Demo screens use simulated data</p>
   </div>
 </section>
-{TRD}{TRY}<section id="work" class="dk"><div class="blk">
+{TRY}<section id="work" class="dk"><div class="blk">
   <h2>Work delivered</h2>
   <p class="wk-sub">Open the book and turn the pages, one project at a time.</p>
   <div class="bk" role="group" aria-label="Book of projects">{BOOKL}<div class="bk-end bk-p"><img src="logo-h.svg" alt="" width="163" height="26"><h3>The next page could be yours</h3><p>Tell us what your team would like to stop doing by hand.</p><a class="pill solid" href="#contact">Tell us about your project</a></div></div>
@@ -381,7 +398,7 @@ about = head("Soufiane Lachguer, your contact", "Data and AI engineer and forwar
       <ul class="ab-ul">{uls[0]}</ul>
       <h2 class="h3like">Tools and languages</h2>
       <ul class="ab-ul">{uls[1]}</ul>
-      <p class="h-cta">{BOOK(True)} <a class="pill" href="service-responder.html#simulation">Try a simulation</a></p>
+      <p class="h-cta">{BOOK(True)} <a class="pill" href="service-responder.html#simulation">Try a demo</a></p>
     </div>
   </div>
 </section>
@@ -402,7 +419,7 @@ for d in SV:
     PAGE_SVC = True
     links = d["links"]
     others = [l for l in links[1:] if "quote" not in l[0]]  # the first link of the data source is the old quote page
-    btns = '<a class="pill solid" href="#request">Request this service</a> ' + ('<a class="pill" href="#simulation">Try the simulation</a> ' if d["slug"] in SIM else "") + "".join(f'<a class="pill" href="{h}">{t}</a> ' for h, t in others) + BOOK()
+    btns = '<a class="pill solid" href="#request">Request this service</a> ' + ('<a class="pill" href="#simulation">Try the demo</a> ' if d["slug"] in SIM else "") + "".join(f'<a class="pill" href="{h}">{t}</a> ' for h, t in others) + BOOK()
     proto = (SODA if d["slug"] == "site" else SIMU(d["slug"])) + (SIMU("report", "Your reporting, ready before the meeting", "The whole group on one page: click a region, see what caused the gap, and get the committee report.", "reporting") if d["slug"] == "automation" else CALLV if d["slug"] == "responder" else "")
     more = "".join(f'<a class="oc" href="{o["page"]}"><span>{o["name"]}</span><b>{o["h3"]}</b></a>' for o in SV if o["i"] != d["i"])
     title = plain(d["h3"])

@@ -37,26 +37,32 @@ const br = $(".brand"), short = () => br.classList.toggle("mini", scrollY > inne
 navL.forEach((a) => a.addEventListener("click", () => { navL.forEach((b) => b.classList.toggle("on", b === a)); }));
 initUX(); initHero(); initContact(); initLive(); initMicro(); initBook();
 /* ---------- WebGL ---------- */
+/* The services scene is only built when the visitor comes near it, and only drawn while it is on screen. */
 let renderer;
-try {
+const glOK = () => { try {
   const test = document.createElement("canvas");
   if (!(test.getContext("webgl2") || test.getContext("webgl"))) throw 0;
   renderer = new THREE.WebGLRenderer({ canvas: $("#gl"), antialias: true, alpha: true, powerPreference: "high-performance" });
-} catch (e) { renderer = null }
+} catch (e) { renderer = null } return renderer; };
 
-const items = $$(".sv-item");
+const items = $$(".sv-item"), fams = $$(".sv-f button");
 let cur = -1;
 const prevB = $(".sv-prev"), nextB = $(".sv-next");
 function setItem(i) {
   if (i === cur) return; cur = i;
   items.forEach((el, k) => { el.classList.toggle("on", k === i); el.classList.toggle("nx", Math.abs(k - i) === 1); el.classList.toggle("fx", Math.abs(k - i) === 2); el.style.setProperty("--o", Math.max(-2, Math.min(2, k - i))); el.style.setProperty("--ao", Math.min(2, Math.abs(k - i))); });
+  fams.forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === items[i].dataset.f));
   if (prevB) prevB.disabled = i <= 0; if (nextB) nextB.disabled = i >= items.length - 1;
 }
 
-if (!renderer) {
-  root.classList.add("st"); items.forEach((el) => el.classList.add("on"));
-  addEventListener("scroll", updProg, { passive: true }); updProg();
-} else init();
+addEventListener("scroll", updProg, { passive: true }); updProg(); setItem(0);
+/* smooth scrolling, independent from the 3D */
+if (!RM) { const lenis = new Lenis({ lerp: 0.09, smoothWheel: true }); const raf = (n) => { lenis.raf(n); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+/* three families of services: a press shows the first service of the family */
+let pick = setItem;
+fams.forEach((b) => b.addEventListener("click", () => pick(items.findIndex((e) => e.dataset.f === b.dataset.f), true)));
+const start = () => { if (glOK()) init(); else { root.classList.add("st"); items.forEach((el) => el.classList.add("on")); } };
+{ const sv = $("#svc"); if (!("IntersectionObserver" in window)) start(); else { const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "90% 0px" }); io.observe(sv); } }
 
 function init() {
   const mobile = () => innerWidth < 800;
@@ -206,12 +212,10 @@ function init() {
   addEventListener("load", () => { measure(); needs = true });
   new ResizeObserver(() => { measure(); needs = true }).observe(document.body);
 
-  let lenis = null;
-  if (!RM) { lenis = new Lenis({ lerp: 0.09, smoothWheel: true }); lenis.on("scroll", () => { needs = true }) }
   addEventListener("scroll", () => { needs = true }, { passive: true });
 
-  let warm = 0, kick = 0, needs = true, tScr = 0, lastDraw = 0, last = performance.now(), run = true, tt = 0, hidden = false;
-  document.addEventListener("visibilitychange", () => { hidden = document.hidden; if (!hidden) { last = performance.now(); loop() } });
+  let kick = 0, needs = true, tScr = RM ? 12 : 0, lastDraw = 0, last = performance.now(), run = true, tt = 0, hidden = false;
+  document.addEventListener("visibilitychange", () => { hidden = document.hidden; if (!hidden) { last = performance.now(); if (!raf) loop() } });
   resize(); measure();
 
   function frame(now) {
@@ -223,11 +227,10 @@ function init() {
     const m = sstep(T1 - vh * 0.9, T1, yy) + sstep(T2 - vh * 0.9, T2, yy) + sstep(T3 - vh * 1.0, T3 - vh * 0.1, yy);
     U.uM.value = RM ? Math.round(m) : m; U.uT.value = tt;
     /* dots only behind the services, the other sections stay calm */
-    const pa = sstep(T1 - vh * 0.9, T1 - vh * 0.3, y) * (1 - sstep(T1 + vh * 0.1, T1 + vh * 0.7, y)); U.uA.value = pa * 0.75; pts.visible = pa > 0.01;
+    const pa = sstep(T1 - vh * 0.6, T1 - vh * 0.15, y) * (1 - sstep(T1 + vh * 0.1, T1 + vh * 0.7, y)); U.uA.value = pa * 0.75; pts.visible = pa > 0.01;
     const inSvc = Math.abs(y - T1) < vh * 0.65;
     U.uSv.value += ((inSvc ? 1 : 0) - U.uSv.value) * 0.12;
-    if (cur < 0) { setItem(0); tScr = RM ? 12 : 0; }
-    const idx = Math.max(0, cur);
+    const idx = +items[Math.max(0, cur)].dataset.i, nxt = items[cur + 1];
     if (!RM) tScr += dt;
     kick *= Math.exp(-dt * 2.6); U.uB.value = kick * 0.55; pl.intensity = 90 + kick * 520; cam.position.z = 9 - kick * 0.5;
     /* mouse */
@@ -262,24 +265,31 @@ function init() {
     ph.rotation.y = -0.2 + mouseS.x * 0.2 + (RM ? 0 : (1 - pin) * 6.28 + kick * kick * 6.28); ph.rotation.x = 0.05 + mouseS.y * -0.05;
     ph.scale.setScalar(mb ? 0.85 : 1);
     /* screens: redraw at 30fps when visible */
-    if (dev.visible && (now - lastDraw > 33 || needs)) { if (sc.draw(Math.max(0, idx), tScr)) { tl.needsUpdate = true; tp.needsUpdate = true; } lastDraw = now }
-    updProg();
-    /* the full-screen hero covers this scene: draw it only once the page has moved */
-    if (y > 2 || warm < 4) { warm++; renderer.render(scene, cam); }
+    if (dev.visible && (now - lastDraw > 33 || needs)) { if (sc.draw(idx, tScr, nxt ? +nxt.dataset.i : -1)) { tl.needsUpdate = true; tp.needsUpdate = true; } lastDraw = now }
+    renderer.render(scene, cam);
   }
-  const ease3 = (x) => 1 - Math.pow(1 - x, 3);
+    /* on a weak device: fewer pixels first, then a still scene that only moves with the visitor */
+  const gl = renderer.domElement; let on = null, slow = RM, nf = 0, sum = 0, prev = 0, raf = 0;
+  const near = () => scrollY > T1 - H && scrollY < T1 + H;
+  function pace(now) {
+    const d = now - prev; prev = now; if (slow || d > 1000) return; sum += d; if (++nf < 24) return;
+    const avg = sum / nf; nf = sum = 0; const pr = renderer.getPixelRatio();
+    if (avg > 45 && pr > 0.8) { renderer.setPixelRatio(Math.max(0.75, pr * 0.65)); resize(); } else if (avg > 70) { slow = true; tScr = 0; }
+  }
   function loop(now = performance.now()) {
-    if (hidden) return;
-    lenis && lenis.raf(now);
-    if (!RM || needs) { frame(now); needs = false }
-    if (!RM) requestAnimationFrame(loop);
-    else requestAnimationFrame(() => { if (needs) loop() ; else setTimeout(loop, 120) });
+    raf = 0; if (hidden) return; const a = near();
+    if (a !== on) { on = a; gl.style.visibility = a ? "" : "hidden"; last = prev = now; nf = sum = 0; }
+    if (!a) return;
+    if (!slow || needs || kick > 0.02) { frame(now); needs = false; pace(now); }
+    if (!slow || kick > 0.02) raf = requestAnimationFrame(loop); else setTimeout(() => { if (!raf) raf = requestAnimationFrame(loop); }, 60);
   }
+  addEventListener("scroll", () => { if (!raf && !hidden && near() !== on) raf = requestAnimationFrame(loop); }, { passive: true });
   const select = (k, user) => {
     k = clamp(k, 0, items.length - 1); if (k === cur) return;
-    if (cur >= 0 && !RM) kick = 1;
+    if (cur >= 0 && !slow) kick = 1;
     setItem(k); tScr = RM ? 12 : 0; needs = true;
   };
+  pick = select;
   prevB && prevB.addEventListener("click", () => select(cur - 1, true)); nextB && nextB.addEventListener("click", () => select(cur + 1, true));
   let sx = null; const band = $(".sv-band"), svH = $(".sv-h");
   band.addEventListener("pointerdown", (e) => { sx = e.clientX }); band.addEventListener("pointerup", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) select(cur + (e.clientX < sx ? 1 : -1) * SG, true); sx = null });
