@@ -1,0 +1,9 @@
+Fizzi, demonstration site shown by 334 Services.
+
+Based on fizzi-soda-brand, https://github.com/digitalfairy/fizzi-soda-brand (Apache License 2.0, see LICENSE),
+itself adapted from a Prismic starter template. Copyright 2013-2022 Prismic (https://prismic.io).
+
+Changes made by 334 Services: Next.js and Prismic removed, texts rewritten in four languages, files served from this folder,
+drawing paused off screen, reduced motion respected, cloud picture from pmndrs/drei-assets hosted here.
+3D file reader in draco/: Google Draco (Apache License 2.0), as shipped with three.js.
+Fonts: Alpino (Indian Type Foundry, Fontshare licence), Noto Kufi Arabic (SIL Open Font License, see fonts/).

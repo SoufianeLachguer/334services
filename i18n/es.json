@@ -1576,7 +1576,13 @@
   "4/5": "4/5",
   "3.5/5": "3,5/5",
   "4.5/5": "4,5/5",
-  "3/5": "3/5"
+  "3/5": "3/5",
+  "Visit a site like yours could be": "Visite un sitio como podría ser el suyo",
+  "Move over the window and scroll: the product follows the reader from the first screen to the last. This one sells soda; yours will be about you.": "Sitúese sobre la ventana y desplácese: el producto acompaña al visitante de la primera pantalla a la última. Este vende refrescos; el suyo hablará de usted.",
+  "Demonstration for a fictional brand, adapted by 334 from": "Demostración para una marca ficticia, adaptada por 334 a partir de",
+  "by digitalfairy,": "de digitalfairy,",
+  "Apache 2.0 licence": "licencia Apache 2.0",
+  "fizzi-soda-brand": "fizzi-soda-brand"
  },
  "js": {
   "Please enter your name.": "Indique su nombre.",

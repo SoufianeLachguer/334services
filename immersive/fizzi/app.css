@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face{font-family:Alpino;src:url(fonts/Alpino-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Kufi";src:url(fonts/noto-kufi-arabic-arabic-500-normal.woff2) format("woff2");font-weight:100 600;font-display:swap;unicode-range:U+600-6FF,U+FB50-FEFF}
+@font-face{font-family:"Noto Kufi";src:url(fonts/noto-kufi-arabic-arabic-900-normal.woff2) format("woff2");font-weight:700 900;font-display:swap;unicode-range:U+600-6FF,U+FB50-FEFF}
+:root{--font-alpino:Alpino,"Noto Kufi"}
+
+/* first words: the size depends on the length of the words in each language */
+.hero-header{font-size:4.5rem;line-height:.8}
+.hero-header[data-lang=fr]{line-height:1}
+.hero-header[data-lang=ar]{font-size:3.6rem;line-height:1.4}
+@media(min-width:768px){.hero-header{font-size:9rem}.hero-header[data-lang=fr],.hero-header[data-lang=es]{font-size:7.5rem}.hero-header[data-lang=ar]{font-size:6rem}}
+@media(min-width:1024px){.hero-header{font-size:12rem}.hero-header[data-lang=fr],.hero-header[data-lang=es]{font-size:8.25rem}.hero-header[data-lang=ar]{font-size:6.75rem}}
+html{font-variant-numeric:lining-nums}
+:lang(ar) :is(h2,.hero-subheading){line-height:1.35}
+#root{overflow-x:clip}

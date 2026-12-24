@@ -219,10 +219,13 @@ SIM = {"fde": "An assistant that knows your contracts and procedures, answers wi
        "responder": "One inbox for WhatsApp, e-mail and your website. The assistant solves what it can and hands the rest to your team.", "automation": "Invoices read, checked against the order and posted, with a person deciding whenever something does not match.",
        "predict": "What you will sell, when you will run out, and how much to order. Move the sliders and the forecast follows.", "site": "A product site your visitors can turn, open and customise. This one is for a watch: yours will be about you.",
        "seo": "Why AI assistants quote others instead of you, what to change on the page, and how we follow the result.", "saas-3d": "A complete 15-second film drawn in 3D, in the three formats your campaigns need."}
-def SIMU(k, h="Try it with your company", x=None, i="simulation"): return f'''<section class="blk simb" id="{i}"><h2>{h}</h2>
+def SIMU(k, h="Try it with your company", x=None, i="simulation", n="Simulated data. The company name you type stays in your browser."): return f'''<section class="blk simb" id="{i}"><h2>{h}</h2>
   <p class="ab-p">{x or SIM[k]}</p>
   <div class="simx" data-simx="{k}"{JS3}></div>
-  <p class="tiny">Simulated data. The company name you type stays in your browser.</p></section>'''
+  <p class="tiny">{n}</p></section>'''
+# website service: a whole site to scroll inside the window (source in immersive/fizzi, Apache 2.0: keep the credit and the licence link)
+SODA = SIMU("soda", "Visit a site like yours could be", "Move over the window and scroll: the product follows the reader from the first screen to the last. This one sells soda; yours will be about you.",
+            n='Demonstration for a fictional brand, adapted by 334 from <a href="https://github.com/digitalfairy/fizzi-soda-brand" target="_blank" rel="noopener">fizzi-soda-brand</a> by digitalfairy, <a href="demos/fizzi/LICENSE" target="_blank" rel="noopener">Apache 2.0 licence</a>.')
 NEXT = '<p class="qz-nv"><button type="button" class="pill qz-p" hidden>Back</button><button type="submit" class="qz-x"><span>Next step</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>'
 # request form (immersive/src/request.js): two fields, one question about the service, one about timing
 ASK = {"fde": ("What should we work on with your team?", ["Questions about our documents", "AI agents for repeated tasks", "Connecting AI to our tools", "Training the team"]),
@@ -397,7 +400,7 @@ for d in SV:
     links = d["links"]
     others = [l for l in links[1:] if "quote" not in l[0]]  # the first link of the data source is the old quote page
     btns = '<a class="pill solid" href="#request">Request this service</a> ' + ('<a class="pill" href="#simulation">Try the simulation</a> ' if d["slug"] in SIM else "") + "".join(f'<a class="pill" href="{h}">{t}</a> ' for h, t in others) + BOOK()
-    proto = SIMU(d["slug"]) + (SIMU("report", "Your reporting, ready before the meeting", "The whole group on one page: click a region, see what caused the gap, and get the committee report.", "reporting") if d["slug"] == "automation" else CALLV if d["slug"] == "responder" else "")
+    proto = (SODA if d["slug"] == "site" else SIMU(d["slug"])) + (SIMU("report", "Your reporting, ready before the meeting", "The whole group on one page: click a region, see what caused the gap, and get the committee report.", "reporting") if d["slug"] == "automation" else CALLV if d["slug"] == "responder" else "")
     more = "".join(f'<a class="oc" href="{o["page"]}"><span>{o["name"]}</span><b>{o["h3"]}</b></a>' for o in SV if o["i"] != d["i"])
     title = plain(d["h3"])
     page = head(title, plain(d["pb"]), GCS) + header(False) + PROG + '<main id="main" class="sp">\n' + f'''<section class="blk sp-h">

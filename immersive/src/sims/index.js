@@ -8,11 +8,13 @@ import invoice from "./invoice.js";
 import report from "./report.js";
 import stock from "./stock.js";
 import search from "./search.js";
+import { soda } from "./soda.js";
 const ALL = { fde: assistant, software: planner, responder: inbox, automation: invoice, report, predict: stock, seo: search };
 const T = TEXT[LANG] || TEXT.en;
 let s3; const three = (src) => (window.Sim3D ? Promise.resolve() : (s3 ||= new Promise((ok, no) => { const e = document.createElement("script"); e.src = src; e.onload = ok; e.onerror = no; document.head.append(e); })));
 const KEY = "334co", read = () => { try { return sessionStorage.getItem(KEY) || ""; } catch (_) { return ""; } }, save = (v) => { try { sessionStorage.setItem(KEY, v); } catch (_) {} };
 export function mount(box, kind, o = {}) {
+  if (kind === "soda") return soda(box);
   const t = T[kind], U = T.ui, st = stage(), body = h("div", "s-b s-" + kind), cap = h("p", "s-cap"), name = h("input", "s-co"), W = h("div", "s-win"), nav = h("ol", "s-steps"); let api, cur = -1, auto = !RM && !o.still, seen = false, dead = false, busy = 0;
   name.type = "text"; name.maxLength = 28; name.value = read(); name.placeholder = U.co; name.setAttribute("aria-label", U.coL);
   const co = () => name.value.trim() || U.co0, ctx = { t, U, st, co, body, next: () => go(cur + 1, true), user: () => { auto = false; } };
