@@ -1,0 +1,330 @@
+{
+"en": [
+[
+0,
+"Purpose",
+"The Provider hosts, maintains and supports the Client’s order management software, seven days a week, under the conditions described in Annex 1.",
+"They look after your order software every day. What exactly they do is in Annex 1.",
+"Check that Annex 1 is attached: without it, “support” can mean anything.",
+""
+],
+[
+2,
+"Term and renewal",
+"The contract runs for 36 months from 1 April 2027. It is renewed automatically for 24 months unless terminated by registered letter at least 180 days before it ends.",
+"Three years, then two more if you forget to write six months ahead.",
+"The date to remember is 2 October 2029. Miss it by a day and you owe 24 more months.",
+"The contract runs for 36 months from 1 April 2027. It is then renewed for periods of 12 months, unless terminated in writing 60 days before each end. The Provider reminds the Client of this date 90 days before."
+],
+[
+2,
+"Price and price changes",
+"The monthly fee is €14,500 before tax. The Provider may change it at any time by informing the Client 15 days in advance.",
+"They can raise the price whenever they like, by as much as they like.",
+"No ceiling, no index, and no right to leave if you refuse.",
+"The monthly fee is €14,500 before tax. It may be revised once a year, on the contract’s anniversary, by no more than 3%. If the Client refuses, it may leave at no cost."
+],
+[
+0,
+"Payment",
+"Invoices are paid by transfer within 30 days of the invoice date. Any dispute is raised in writing within 15 days.",
+"You have 30 days to pay and 15 days to say that something is wrong.",
+"Usual conditions. Put the 15 days in your accounts team’s process.",
+""
+],
+[
+2,
+"Liability",
+"The Provider’s total liability, whatever the cause, including loss of data, is limited to one month’s fee.",
+"If they lose your orders, they pay you back €14,500 at most.",
+"One lost week of orders can cost far more. The cap also covers their own serious mistakes.",
+"The Provider’s liability is limited, per contract year, to twelve months’ fees. This limit does not apply to serious misconduct, loss of data or breach of confidentiality."
+],
+[
+1,
+"Confidentiality",
+"Each party keeps the other’s information confidential for the length of the contract and one year afterwards.",
+"One year after the end, they may talk about your prices and your customers.",
+"One year is short for commercial data. Three to five years is a common request.",
+"Each party keeps the other’s information confidential for the length of the contract and five years afterwards. Trade secrets stay protected for as long as they are secret."
+],
+[
+2,
+"Personal data",
+"The Provider may entrust all or part of the processing to subcontractors of its choice, in any country, without informing the Client.",
+"Your customers’ data can go anywhere, and nobody has to tell you.",
+"In Europe, article 28 of the GDPR requires your written authorisation before another processor is brought in.",
+"The Provider uses only the subcontractors listed in Annex 2. It tells the Client 30 days before any change, and the Client may object. Data stays in the European Economic Area."
+],
+[
+2,
+"Termination",
+"If the Client leaves before the end of the term, for any reason, all remaining monthly fees become payable immediately.",
+"Leaving early costs the same as staying until the end.",
+"Even if the service fails, you pay for every remaining month.",
+"Either party may end the contract after 30 days if the other does not correct a serious breach. In any other case, the Client may leave with 3 months’ notice. The Provider hands back all data within 15 days."
+],
+[
+1,
+"Ownership of developments",
+"Developments made for the Client, including those invoiced separately, remain the property of the Provider.",
+"You pay for custom features, and they stay theirs.",
+"If you change provider, you will have to pay for them again.",
+"Developments invoiced separately belong to the Client once paid for. For the others, the Client keeps a right of use with no time limit."
+],
+[
+0,
+"Law and courts",
+"The contract is governed by French law. The parties look for an amicable solution for 30 days before going to the Paris courts.",
+"French law, and one month of discussion before any lawsuit.",
+"Balanced clause. Nothing to change if your company is based in France.",
+""
+]
+],
+"fr": [
+[
+0,
+"Objet",
+"Le Prestataire héberge, maintient et assiste le logiciel de gestion des commandes du Client, sept jours sur sept, dans les conditions décrites en Annexe 1.",
+"Ils s’occupent de votre logiciel de commandes tous les jours. Le détail est dans l’Annexe 1.",
+"Vérifiez que l’Annexe 1 est bien jointe : sans elle, « assistance » peut tout vouloir dire.",
+""
+],
+[
+2,
+"Durée et reconduction",
+"Le contrat est conclu pour 36 mois à compter du 1er avril 2027. Il est reconduit automatiquement pour 24 mois, sauf dénonciation par lettre recommandée au moins 180 jours avant son terme.",
+"Trois ans, puis deux de plus si vous oubliez d’écrire six mois avant.",
+"La date à retenir est le 2 octobre 2029. Un jour de retard, et vous devez 24 mois de plus.",
+"Le contrat est conclu pour 36 mois à compter du 1er avril 2027. Il est ensuite reconduit par périodes de 12 mois, sauf dénonciation écrite 60 jours avant chaque échéance. Le Prestataire rappelle cette date au Client 90 jours avant."
+],
+[
+2,
+"Prix et révision",
+"La redevance mensuelle est de 14 500 € hors taxes. Le Prestataire peut la modifier à tout moment en informant le Client 15 jours à l’avance.",
+"Ils peuvent augmenter le prix quand ils veulent, et d’autant qu’ils veulent.",
+"Ni plafond, ni indice, ni droit de partir si vous refusez.",
+"La redevance mensuelle est de 14 500 € hors taxes. Elle peut être révisée une fois par an, à la date anniversaire, dans la limite de 3 %. En cas de refus, le Client peut partir sans frais."
+],
+[
+0,
+"Paiement",
+"Les factures sont payées par virement à 30 jours, date de facture. Toute contestation est adressée par écrit sous 15 jours.",
+"Vous avez 30 jours pour payer et 15 jours pour dire que quelque chose cloche.",
+"Conditions habituelles. Faites connaître les 15 jours à votre comptabilité.",
+""
+],
+[
+2,
+"Responsabilité",
+"La responsabilité totale du Prestataire, quelle qu’en soit la cause, perte de données comprise, est limitée à un mois de redevance.",
+"S’ils perdent vos commandes, ils vous remboursent 14 500 € au maximum.",
+"Une semaine de commandes perdue peut coûter bien plus. Le plafond couvre aussi leurs fautes graves.",
+"La responsabilité du Prestataire est limitée, par année de contrat, à douze mois de redevance. Cette limite ne s’applique ni à la faute lourde, ni à la perte de données, ni au manquement à la confidentialité."
+],
+[
+1,
+"Confidentialité",
+"Chaque partie garde confidentielles les informations de l’autre pendant la durée du contrat et un an après son terme.",
+"Un an après la fin, ils peuvent parler de vos prix et de vos clients.",
+"Un an, c’est court pour des données commerciales. On demande souvent trois à cinq ans.",
+"Chaque partie garde confidentielles les informations de l’autre pendant la durée du contrat et cinq ans après son terme. Le secret des affaires reste protégé aussi longtemps qu’il existe."
+],
+[
+2,
+"Données personnelles",
+"Le Prestataire peut confier tout ou partie du traitement à des sous-traitants de son choix, dans tout pays, sans en informer le Client.",
+"Les données de vos clients peuvent partir n’importe où, sans que personne vous prévienne.",
+"En Europe, l’article 28 du RGPD exige votre autorisation écrite avant de recourir à un autre sous-traitant.",
+"Le Prestataire ne fait appel qu’aux sous-traitants listés en Annexe 2. Il prévient le Client 30 jours avant tout changement et celui-ci peut s’y opposer. Les données restent dans l’Espace économique européen."
+],
+[
+2,
+"Résiliation",
+"Si le Client part avant le terme, quel qu’en soit le motif, toutes les redevances restantes deviennent immédiatement exigibles.",
+"Partir plus tôt coûte aussi cher que rester jusqu’au bout.",
+"Même si le service ne marche pas, vous payez chaque mois restant.",
+"Chaque partie peut mettre fin au contrat après 30 jours si l’autre ne corrige pas un manquement grave. Dans les autres cas, le Client peut partir avec 3 mois de préavis. Le Prestataire restitue toutes les données sous 15 jours."
+],
+[
+1,
+"Propriété des développements",
+"Les développements réalisés pour le Client, y compris ceux facturés à part, restent la propriété du Prestataire.",
+"Vous payez des fonctions sur mesure, et elles leur appartiennent.",
+"Si vous changez de prestataire, il faudra les payer une seconde fois.",
+"Les développements facturés à part appartiennent au Client dès leur paiement. Pour les autres, le Client garde un droit d’usage sans limite de durée."
+],
+[
+0,
+"Droit et tribunaux",
+"Le contrat est soumis au droit français. Les parties cherchent une solution amiable pendant 30 jours avant de saisir les tribunaux de Paris.",
+"Droit français, et un mois de discussion avant tout procès.",
+"Clause équilibrée. Rien à changer si votre société est en France.",
+""
+]
+],
+"es": [
+[
+0,
+"Objeto",
+"El Proveedor aloja, mantiene y da soporte al programa de gestión de pedidos del Cliente, los siete días de la semana, en las condiciones descritas en el Anexo 1.",
+"Se ocupan de su programa de pedidos todos los días. El detalle está en el Anexo 1.",
+"Compruebe que el Anexo 1 está adjunto: sin él, «soporte» puede significar cualquier cosa.",
+""
+],
+[
+2,
+"Duración y renovación",
+"El contrato tiene una duración de 36 meses a partir del 1 de abril de 2027. Se renueva automáticamente por 24 meses, salvo denuncia por carta certificada al menos 180 días antes de su término.",
+"Tres años, y dos más si olvida escribir seis meses antes.",
+"La fecha que hay que recordar es el 2 de octubre de 2029. Un día tarde y deberá 24 meses más.",
+"El contrato tiene una duración de 36 meses a partir del 1 de abril de 2027. Después se renueva por períodos de 12 meses, salvo denuncia por escrito 60 días antes de cada término. El Proveedor recuerda esta fecha al Cliente 90 días antes."
+],
+[
+2,
+"Precio y revisión",
+"La cuota mensual es de 14.500 € sin impuestos. El Proveedor puede modificarla en cualquier momento avisando al Cliente con 15 días de antelación.",
+"Pueden subir el precio cuando quieran y cuanto quieran.",
+"Sin tope, sin índice y sin derecho a irse si usted se niega.",
+"La cuota mensual es de 14.500 € sin impuestos. Puede revisarse una vez al año, en la fecha de aniversario, con un máximo del 3 %. Si el Cliente se niega, puede irse sin coste."
+],
+[
+0,
+"Pago",
+"Las facturas se pagan por transferencia a 30 días de la fecha de factura. Toda reclamación se envía por escrito en un plazo de 15 días.",
+"Tiene 30 días para pagar y 15 para decir que algo no cuadra.",
+"Condiciones habituales. Informe a su contabilidad del plazo de 15 días.",
+""
+],
+[
+2,
+"Responsabilidad",
+"La responsabilidad total del Proveedor, sea cual sea la causa, incluida la pérdida de datos, se limita a un mes de cuota.",
+"Si pierden sus pedidos, le devuelven como máximo 14.500 €.",
+"Una semana de pedidos perdida puede costar mucho más. El límite cubre también sus faltas graves.",
+"La responsabilidad del Proveedor se limita, por año de contrato, a doce meses de cuota. Este límite no se aplica a la negligencia grave, a la pérdida de datos ni al incumplimiento de la confidencialidad."
+],
+[
+1,
+"Confidencialidad",
+"Cada parte mantiene confidencial la información de la otra durante el contrato y un año después de su término.",
+"Un año después del final, pueden hablar de sus precios y de sus clientes.",
+"Un año es poco para datos comerciales. Suele pedirse entre tres y cinco.",
+"Cada parte mantiene confidencial la información de la otra durante el contrato y cinco años después de su término. Los secretos comerciales siguen protegidos mientras lo sean."
+],
+[
+2,
+"Datos personales",
+"El Proveedor puede confiar todo o parte del tratamiento a los subencargados que elija, en cualquier país, sin informar al Cliente.",
+"Los datos de sus clientes pueden acabar en cualquier parte sin que nadie le avise.",
+"En Europa, el artículo 28 del RGPD exige su autorización por escrito antes de recurrir a otro encargado.",
+"El Proveedor solo recurre a los subencargados del Anexo 2. Avisa al Cliente 30 días antes de cualquier cambio y este puede oponerse. Los datos permanecen en el Espacio Económico Europeo."
+],
+[
+2,
+"Resolución",
+"Si el Cliente se va antes del término, por cualquier motivo, todas las cuotas restantes son exigibles de inmediato.",
+"Irse antes cuesta lo mismo que quedarse hasta el final.",
+"Aunque el servicio falle, usted paga cada mes restante.",
+"Cada parte puede poner fin al contrato a los 30 días si la otra no corrige un incumplimiento grave. En los demás casos, el Cliente puede irse con 3 meses de preaviso. El Proveedor devuelve todos los datos en 15 días."
+],
+[
+1,
+"Propiedad de los desarrollos",
+"Los desarrollos realizados para el Cliente, incluidos los facturados aparte, siguen siendo propiedad del Proveedor.",
+"Usted paga funciones a medida y siguen siendo de ellos.",
+"Si cambia de proveedor, tendrá que pagarlas otra vez.",
+"Los desarrollos facturados aparte pertenecen al Cliente una vez pagados. Para los demás, el Cliente conserva un derecho de uso sin límite de tiempo."
+],
+[
+0,
+"Ley y tribunales",
+"El contrato se rige por el derecho francés. Las partes buscan una solución amistosa durante 30 días antes de acudir a los tribunales de París.",
+"Derecho francés y un mes de diálogo antes de cualquier juicio.",
+"Cláusula equilibrada. Nada que cambiar si su empresa está en Francia.",
+""
+]
+],
+"ar": [
+[
+0,
+"الموضوع",
+"يستضيف المزوّد برنامج إدارة الطلبات الخاص بالعميل ويصونه ويدعمه طوال أيام الأسبوع، وفق الشروط الواردة في الملحق 1.",
+"يتكفلون ببرنامج طلباتكم كل يوم. التفاصيل في الملحق 1.",
+"تأكدوا من إرفاق الملحق 1، فمن دونه قد تعني كلمة «الدعم» أي شيء.",
+""
+],
+[
+2,
+"المدة والتجديد",
+"مدة العقد 36 شهراً ابتداءً من 1 أبريل 2027. ويُجدَّد تلقائياً لمدة 24 شهراً ما لم يُنهَ برسالة مضمونة قبل 180 يوماً على الأقل من انتهائه.",
+"ثلاث سنوات، ثم سنتان إضافيتان إن نسيتم المراسلة قبل ستة أشهر.",
+"التاريخ الواجب تذكره هو 2 أكتوبر 2029. تأخر يوم واحد يعني 24 شهراً إضافياً.",
+"مدة العقد 36 شهراً ابتداءً من 1 أبريل 2027. ويُجدَّد بعدها لفترات من 12 شهراً ما لم يُنهَ كتابةً قبل 60 يوماً من كل أجل. ويذكّر المزوّد العميل بهذا التاريخ قبل 90 يوماً."
+],
+[
+2,
+"السعر ومراجعته",
+"الرسم الشهري 14.500 € دون الضرائب. ويجوز للمزوّد تعديله في أي وقت بإخطار العميل قبل 15 يوماً.",
+"يمكنهم رفع السعر متى شاؤوا وبالقدر الذي يشاؤون.",
+"لا سقف ولا مؤشر ولا حق في المغادرة عند الرفض.",
+"الرسم الشهري 14.500 € دون الضرائب. ويمكن مراجعته مرة في السنة في ذكرى العقد بحد أقصى 3%. وإذا رفض العميل جاز له المغادرة دون تكلفة."
+],
+[
+0,
+"الأداء",
+"تُؤدى الفواتير بتحويل بنكي خلال 30 يوماً من تاريخ الفاتورة. ويُرسل كل اعتراض كتابةً خلال 15 يوماً.",
+"لديكم 30 يوماً للدفع و15 يوماً للاعتراض.",
+"شروط معتادة. أبلغوا قسم المحاسبة بأجل 15 يوماً.",
+""
+],
+[
+2,
+"المسؤولية",
+"تقتصر المسؤولية الإجمالية للمزوّد، أياً كان السبب بما فيه فقدان البيانات، على رسم شهر واحد.",
+"إن فقدوا طلباتكم فلن يعوضوكم بأكثر من 14.500 €.",
+"ضياع أسبوع من الطلبات قد يكلّف أكثر بكثير. والسقف يشمل أيضاً أخطاءهم الجسيمة.",
+"تقتصر مسؤولية المزوّد في كل سنة تعاقدية على رسوم اثني عشر شهراً. ولا يسري هذا الحد على الخطأ الجسيم أو فقدان البيانات أو الإخلال بالسرية."
+],
+[
+1,
+"السرية",
+"يحافظ كل طرف على سرية معلومات الطرف الآخر طوال مدة العقد وسنة واحدة بعد انتهائه.",
+"بعد سنة من النهاية يمكنهم الحديث عن أسعاركم وزبائنكم.",
+"سنة واحدة قصيرة بالنسبة إلى البيانات التجارية. يُطلب غالباً ما بين ثلاث وخمس سنوات.",
+"يحافظ كل طرف على سرية معلومات الطرف الآخر طوال مدة العقد وخمس سنوات بعد انتهائه. وتبقى الأسرار التجارية محمية ما دامت سرية."
+],
+[
+2,
+"البيانات الشخصية",
+"يجوز للمزوّد إسناد المعالجة كلياً أو جزئياً إلى متعاقدين من اختياره في أي بلد دون إخطار العميل.",
+"قد تنتقل بيانات زبائنكم إلى أي مكان دون أن يخبركم أحد.",
+"في أوروبا تشترط المادة 28 من اللائحة العامة لحماية البيانات إذنكم الكتابي قبل الاستعانة بمعالج آخر.",
+"لا يستعين المزوّد إلا بالمتعاقدين المذكورين في الملحق 2. ويخطر العميل قبل 30 يوماً من أي تغيير، وللعميل حق الاعتراض. وتبقى البيانات داخل المنطقة الاقتصادية الأوروبية."
+],
+[
+2,
+"الفسخ",
+"إذا غادر العميل قبل انتهاء المدة لأي سبب كان، تصبح جميع الرسوم المتبقية مستحقة فوراً.",
+"المغادرة المبكرة تكلّف مثل البقاء حتى النهاية.",
+"حتى لو تعطلت الخدمة، ستدفعون كل شهر متبقٍ.",
+"يجوز لكل طرف إنهاء العقد بعد 30 يوماً إذا لم يصحح الآخر إخلالاً جسيماً. وفي الحالات الأخرى يمكن للعميل المغادرة بإشعار مدته 3 أشهر. ويعيد المزوّد جميع البيانات خلال 15 يوماً."
+],
+[
+1,
+"ملكية التطويرات",
+"تبقى التطويرات المنجزة لفائدة العميل، بما فيها المفوترة على حدة، ملكاً للمزوّد.",
+"تدفعون ثمن وظائف مصممة لكم وتبقى ملكاً لهم.",
+"إن غيّرتم المزوّد فستدفعون ثمنها مرة ثانية.",
+"تعود التطويرات المفوترة على حدة إلى العميل فور أدائها. أما غيرها فيحتفظ العميل بحق استعمالها دون حد زمني."
+],
+[
+0,
+"القانون والمحاكم",
+"يخضع العقد للقانون الفرنسي. ويسعى الطرفان إلى حل ودي خلال 30 يوماً قبل اللجوء إلى محاكم باريس.",
+"القانون الفرنسي، وشهر من الحوار قبل أي دعوى.",
+"بند متوازن. لا شيء يستدعي التغيير إذا كانت شركتكم في فرنسا.",
+""
+]
+]
+}
