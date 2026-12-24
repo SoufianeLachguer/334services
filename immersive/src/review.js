@@ -22,19 +22,22 @@ export function initReview() {
     n.className = "rv-n"; fill([...s.children], v.stars); b.textContent = dec(v.stars); n.append(s, b); w.className = "rv-w"; bd.textContent = v.name; nb.append(bd); w.append(nb); li.append(n, w);
     if (v.company) { const c = document.createElement("span"); c.textContent = v.company; li.append(c); } list.append(li); return li;
   };
-  const mine = read(); if (mine) card(mine);
+  const title = (v) => `Avis ${v.stars}/5 : ${v.name}`;
+  const send = async (v) => {
+    if (!f.dataset.endpoint) return false; const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 30000);
+    try { const x = await fetch(f.dataset.endpoint, { method: "POST", keepalive: true, signal: ac.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: title(v), _template: "table", _captcha: "false", stars: v.stars, name: v.name, company: v.company }) }); return x.ok && String((await x.json()).success) === "true"; } catch (_) { return false; } finally { clearTimeout(tm); }
+  };
+  const failed = (li, v) => { if (!li) return; const p = $(".rvf-no", f).cloneNode(true); p.className = "rv-no"; p.hidden = false; p.setAttribute("role", "status"); $("a", p).href = `mailto:${f.dataset.to}?subject=${encodeURIComponent(title(v))}&body=${encodeURIComponent(`${v.name}\r\n${v.company}\r\n${v.stars}/5`)}`; li.append(p); };
+  const mine = read(); if (mine) { const li = card(mine); if (mine.late) failed(li, mine); }
   const state = (s) => { bt.dataset.s = s; busy = !!s; bt.setAttribute("aria-disabled", busy); };
   open.addEventListener("click", () => { d.showModal(); show(mark()); }); $(".rvd-x", d).addEventListener("click", () => d.close()); d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
-  f.addEventListener("submit", async (e) => {
+  f.addEventListener("submit", (e) => {
     e.preventDefault(); if (busy) return; const n = mark(), no = $(".rvf-no", f); err("stars", !n); err("name", !named()); if (!n) return radios[0].focus(); if (!named()) return E.name.focus();
-    const v = { stars: n, name: E.name.value.trim(), company: E.company.value.trim() }, sub = `Avis ${n}/5 : ${v.name}`, t0 = Date.now(); let ok = false; no.hidden = true; state("go");
-    if (!E._honey.value && f.dataset.endpoint) {
-      const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000);
-      try { const x = await fetch(f.dataset.endpoint, { method: "POST", signal: ac.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: sub, _template: "table", _captcha: "false", ...v }) }); ok = x.ok && String((await x.json()).success) === "true"; } catch (_) {} clearTimeout(tm);
-    }
-    await new Promise((z) => setTimeout(z, Math.max(0, 900 - (Date.now() - t0))));
-    if (!ok) { state(""); no.hidden = false; $("a", no).href = `mailto:${f.dataset.to}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(`${v.name}\r\n${v.company}\r\n${n}/5`)}`; $("a", no).focus(); return; }
-    state("ok"); const say = $(".rvf-w", f); say.hidden = false; $(".rvf-s", f).textContent = say.textContent; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (_) {} const li = card(v, true);
-    setTimeout(() => { if (d.open) d.close(); if (li) li.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }, 3200);
+    const v = { stars: n, name: E.name.value.trim(), company: E.company.value.trim() }, bot = !!E._honey.value; no.hidden = true;
+    const keep = (x) => { try { localStorage.setItem(KEY, JSON.stringify(x)); } catch (_) {} };
+    /* the review shows at once; the e-mail leaves in the background, and the card says so if it could not */
+    keep(v); const li = card(v, true); state("go"); if (!bot) send(v).then((ok) => { if (!ok) { keep({ ...v, late: true }); failed(li, v); } });
+    setTimeout(() => { state("ok"); const say = $(".rvf-w", f); say.hidden = false; $(".rvf-s", f).textContent = say.textContent; }, 260);
+    setTimeout(() => { if (d.open) d.close(); state(""); f.reset(); show(0); $(".rvf-w", f).hidden = true; if (li) li.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }, 1700);
   });
 }
