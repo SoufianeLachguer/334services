@@ -59,7 +59,7 @@ def head(title, desc, extra="", og=True):
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/funnel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/imm.css">
 <link rel="stylesheet" href="imm.css">
 <link rel="stylesheet" href="sims.css">
@@ -94,9 +94,14 @@ VOICE = {"I audit and clean your history.": "We audit and clean your history.", 
 SECS = json.load(open(R + "immersive/src/sectors.json", encoding="utf-8"))  # [name, look, family of examples]
 W = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", "import(process.argv[1]).then(m=>console.log(JSON.stringify(m.WORLD)))", "file://" + os.path.abspath(R + "immersive/src/simworld.js")]))
 SMT = "They show neither our clients nor our premises, and their authors do not endorse us."
+BY2 = ("CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/")
+# photos of the trades: author, page, licence
+CRED = {"t-dish": ("思弦 張", "https://www.flickr.com/photos/small_0323/5736643534", *BY2), "t-stadium": ("Cltjames", "https://commons.wikimedia.org/wiki/File:Adrar_Stadium_Agadir,_FIFA_CWC_2013.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
+        "health": ("CMRF Crumlin", "https://www.flickr.com/photos/cmrf_crumlin/4837513697", *BY2), "t-truck": ("Toni Carvajal", "https://www.flickr.com/photos/toni_carvajal/6865334991", *BY2), "t-jewel": ("The Met", "https://www.metmuseum.org/art/collection/search/106575", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"),
+        **{k: (*W[k]["by"][:2], *BY2) for k in ("office", "hotel")}}
 def IMN(ks=()):
-    cr = ", ".join(f'<a href="{W[k]["by"][1]}" target="_blank" rel="noopener">{W[k]["by"][0]}</a>' for k in ks)
-    ph = f'<span>Photos of the six fields: Flickr,</span> {cr} <span>(</span><a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a><span>, resized).</span> <span>{SMT}</span> <span>The SNCF Voyageurs and Transilien logos show where our founder worked on two projects. They belong to SNCF, which does not endorse this site.</span> ' if ks else ""
+    cr = ", ".join(f'<a href="{c[1]}" target="_blank" rel="noopener">{c[0]}</a> <a href="{c[3]}" target="_blank" rel="noopener">{c[2]}</a>' for c in (CRED[k] for k in ks))
+    ph = f'<span>Photos of the trades, resized or cropped:</span> {cr}. <span>{SMT}</span> <span>The SNCF Voyageurs and Transilien logos show where our founder worked on two projects. They belong to SNCF, which does not endorse this site.</span> ' if ks else ""
     return f'<p class="im-n" id="images"><b aria-hidden="true">*</b> <span>Illustration images.</span> {ph}<span>The simulations use invented companies, people and figures. Product names belong to their owners.</span></p>'
 
 def voice(h):
@@ -162,9 +167,13 @@ GAIN = ["Operations teams know what to expect tomorrow, and why, before the day 
         "The same principle suggests the right product in an online shop.",
         "The same method can sort product photos or spot a defect.",
         "Customers get an answer at once, and your team keeps the cases that need a person."]
-def GAINH(t): return f'<h4>What it changes</h4><p class="bk-w">{t}</p>'
-def RESH(rows, note, real=False): return f'<h4>{"Results" if real else "Example figures"}</h4><dl class="bk-r">' + "".join(f"<div><dt>{b}</dt><dd>{a}</dd></div>" for a, b in rows) + f'</dl><p class="bk-x">{note}</p>'
-def TECHH(l): return '<h4>Technologies</h4><p class="bk-t">' + "".join(f'<span>{TOOLI.get(x, "")}{x}</span>' for x in l) + "</p>"
+# on a phone a page has two views: the project (bk-1), then the solution and the figures (bk-2); a computer shows both at once
+def V1(x): return f'<div class="bk-1">{x}</div>'
+def V2(x): return f'<div class="bk-2">{x}</div>'
+MORE = '<button type="button" class="bk-more" aria-expanded="false"><span class="m0">See the solution</span><span class="m1">Back to the project</span></button>'
+def GAINH(t): return V1(f'<h4>What it changes</h4><p class="bk-w">{t}</p>')
+def RESH(rows, note, real=False): return V2(f'<h4>{"Results" if real else "Example figures"}</h4><dl class="bk-r">' + "".join(f"<div><dt>{b}</dt><dd>{a}</dd></div>" for a, b in rows) + f'</dl><p class="bk-x">{note}</p>')
+def TECHH(l): return V2('<h4>Technologies</h4><p class="bk-t">' + "".join(f'<span>{TOOLI.get(x, "")}{x}</span>' for x in l) + "</p>")
 for d in SV:
     S.append(f'<article class="sv-item" data-i="{d["i"]}" data-f="{d["f"]}" id="{d["sid"]}"><p class="sv-n">{d["name"]}</p><h3>{d["h3"]}</h3><p class="sv-pb">{d["pb"]}</p><p class="sv-go"><a class="pill" href="{d["page"]}">Learn more</a></p></article>')
 for i, (img, alt, t) in enumerate(projs):
@@ -178,22 +187,29 @@ for i, (img, alt, t) in enumerate(projs):
     PIC = f'<figure class="im-s"><img data-src="{bim}" alt="{alt}" width="1344" height="756"></figure>'
     q = (re.search(r"\?s=([a-z]+)", go2.group(1)) if go2 else None); rel = {"auto": "automation"}.get(q.group(1), q.group(1)) if q else "predict"
     BL.append(f'<div class="bk-p bk-b">{TAG}{PIC}<h3>{h3}</h3><p class="bk-g">{HRT}</p></div>')
-    BR.append(f'<div class="bk-p bk-f"><div class="bk-m">{TAG}{PIC}<h3>{h3}</h3></div><h4>The problem</h4><p class="bk-w">{need}</p><h4>The solution</h4><ul>{"".join("<li>" + x + "</li>" for x in dl)}</ul>{GAINH(GAIN[i])}{RESH(RES[i], NOTES.get(i, NOTE))}{TECHH(TECH[i])}<p class="bk-g"><a class="bk-a" href="{"forecast.html" if i == 4 else f"service-{rel}.html"}">{"Open the forecast" if i == 4 else "See the related service"}</a> <span class="bk-m">{HRT.replace(f'hc{i}', f'hd{i}')}</span></p></div>'); BT.append(plain(h3))
+    BR.append(f'<div class="bk-p bk-f"><div class="bk-m">{TAG}{PIC}<h3>{h3}</h3></div>{V1(f'<h4>The problem</h4><p class="bk-w">{need}</p>')}{V2("<h4>The solution</h4><ul>" + "".join("<li>" + x + "</li>" for x in dl) + "</ul>")}{GAINH(GAIN[i])}{RESH(RES[i], NOTES.get(i, NOTE))}{TECHH(TECH[i])}{MORE}<p class="bk-g"><a class="bk-a" href="{"forecast.html" if i == 4 else f"service-{rel}.html"}">{"Open the forecast" if i == 4 else "See the related service"}</a> <span class="bk-m">{HRT.replace(f'hc{i}', f'hd{i}')}</span></p></div>'); BT.append(plain(h3))
 # phone assistant of a dental practice (Paris, name kept confidential): one film per language with its subtitles drawn in, made by immersive/video (build.py picks the language)
 VID = '<div class="vd-w"><video class="vd" controls playsinline preload="none" poster="video/call-en.webp" width="1920" height="1080" aria-label="Video with sound: the AI assistant takes a call for a dental practice"><source src="video/call-en-m.mp4" type="video/mp4" media="(max-width:800px)"><source src="video/call-en.mp4" type="video/mp4"></video><button type="button" class="vd-s" hidden>Turn the sound on</button></div>'
 DT, DH = '<p class="bk-c"><img src="img/client-confidential-dental.webp" alt="Client whose name is kept confidential" width="560" height="498"><span>Client project, dental practice in Paris</span></p>', "The dental receptionist is an AI"
 DK = re.search(r'<button type="button" class="hrt".*?</button>', BL[0], re.S).group(0).replace('data-like="0"', 'data-like="8"').replace("hc0", "hc8")
 BL.insert(1, f'<div class="bk-p bk-b">{DT}{VID}<h3>{DH}</h3><p class="bk-g">{DK}</p></div>')
-BR.insert(1, f'<div class="bk-p bk-f"><div class="bk-m">{DT}{VID}<h3>{DH}</h3></div><h4>The problem</h4><p class="bk-w">Answer every call, spot the emergencies and book appointments without interrupting a treatment.</p><h4>The solution</h4><ul><li>A voice assistant that picks up, asks for the reason and has the patient rate the pain</li><li>Two slots offered from the calendar, then the appointment confirmed and the patient’s details noted</li><li>An honest answer when the caller asks whether it is an AI</li></ul>{GAINH("The team stays with the patients in the chair while every call is answered.")}{RESH([("1 min 18", "for the whole call"), ("2", "slots offered to the patient"), ("1", "appointment confirmed, no human involved")], "Measured on the call in the video.", True)}{TECHH(["Voice AI", "Speech recognition", "Speech synthesis", "LLM", "Online calendar", "Urgency rules"])}<p class="bk-g"><a class="bk-a" href="service-responder.html#call">See the related service</a> <span class="bk-m">{DK.replace("hc8", "hd8")}</span></p></div>')
+BR.insert(1, f'<div class="bk-p bk-f"><div class="bk-m">{DT}{VID}<h3>{DH}</h3></div>{V1('<h4>The problem</h4><p class="bk-w">Answer every call, spot the emergencies and book appointments without interrupting a treatment.</p>')}<div class="bk-2"><h4>The solution</h4><ul><li>A voice assistant that picks up, asks for the reason and has the patient rate the pain</li><li>Two slots offered from the calendar, then the appointment confirmed and the patient’s details noted</li><li>An honest answer when the caller asks whether it is an AI</li></ul></div>{GAINH("The team stays with the patients in the chair while every call is answered.")}{RESH([("1 min 18", "for the whole call"), ("2", "slots offered to the patient"), ("1", "appointment confirmed, no human involved")], "Measured on the call in the video.", True)}{TECHH(["Voice AI", "Speech recognition", "Speech synthesis", "LLM", "Online calendar", "Urgency rules"])}{MORE}<p class="bk-g"><a class="bk-a" href="service-responder.html#call">See the related service</a> <span class="bk-m">{DK.replace("hc8", "hd8")}</span></p></div>')
 BT.insert(1, DH)
-ORD = [0, 4, 1, 2, 3, 5, 6, 7, 8]  # his order: TER, Transilien, dental practice, AI agents, forecast, then personal projects
+# ticketing of the Adrar stadium with Sonarges (its name and logo: agreement confirmed by Soufix on 2026-12-24). A demonstration, not in service: always say so
+AT, AH = '<p class="bk-c"><img src="img/client-sonarges.webp" alt="Sonarges" width="900" height="212"><span>Project of 334 with Sonarges, at the demonstration stage</span></p>', "The Adrar stadium, seen from your seat"
+AP = '<figure class="im-s"><img data-src="img/book-adrar.webp" alt="The stands and the pitch of the Adrar stadium in Agadir" width="1344" height="756"></figure>'
+AK = DK.replace('data-like="8"', 'data-like="9"').replace("hc8", "hc9")
+BL.append(f'<div class="bk-p bk-b">{AT}{AP}<h3>{AH}</h3><p class="bk-g">{AK}</p></div>')
+BR.append(f'''<div class="bk-p bk-f"><div class="bk-m">{AT}{AP}<h3>{AH}</h3></div>{V1('<h4>The problem</h4><p class="bk-w">Supporters pay for a seat without knowing what they will see from it.</p>')}<div class="bk-2"><h4>The solution</h4><ul><li>A plan of the stadium where you pick a block and a free seat</li><li>The view from that seat, to turn in every direction before paying</li><li>A ticket summary, ready to be connected to a ticket office</li></ul></div>{V1('<h4>Where the project stands</h4><p class="bk-w">This is a demonstration. It is not in service yet, because the stadium is being renovated.</p>')}{V2('<h4>In the demonstration</h4><dl class="bk-r"><div><dt>blocks to choose from</dt><dd>28</dd></div><div><dt>to look around from the seat</dt><dd>360°</dd></div><div><dt>languages</dt><dd>4</dd></div></dl><p class="bk-x">Seats, prices and views are estimates, to be replaced with the official plan. Photo: <a href="https://commons.wikimedia.org/wiki/File:Adrar_Stadium_Agadir,_FIFA_CWC_2013.jpg" target="_blank" rel="noopener">Cltjames</a>, CC BY-SA 4.0, advertising blurred.</p>')}{TECHH(["3D modelling", "WebGL", "JavaScript", "OpenStreetMap"])}{MORE}<p class="bk-g"><a class="bk-a" href="demos/stadium/index.html?l=en">Try the demonstration</a> <span class="bk-m">{AK.replace("hc9", "hd9")}</span></p></div>''')
+BT.append(AH)
+ORD = [0, 4, 1, 9, 2, 3, 5, 6, 7, 8]  # his order: TER, Transilien, dental practice, stadium, AI agents, forecast, then personal projects
 BL, BR, BT = ([x[k] for k in ORD] for x in (BL, BR, BT))
 CALLV = f'''<section class="blk simb" id="call"><h2>Listen to it take a call</h2>
   <p class="ab-p">A dental practice in Paris, a patient in pain. The assistant rates the urgency, finds a slot and books the appointment. Turn the sound on: the call is in French, with subtitles.</p>
   {VID}
   <p class="tiny">The name of the practice is kept confidential.</p></section>'''
 # leaves of the book: the cover, then the text of a project on the front and the picture of the next one on the back
-CVR = '<div class="bk-p bk-f bk-cv"><img src="logo-h.svg" alt="334 Services" width="163" height="26"><p class="bk-ti">Work delivered</p><p class="bk-op">Open the book</p></div>'
+CVR = '<div class="bk-p bk-f bk-cv"><div class="bk-lb"><img src="logo-h.svg" alt="334 Services" width="163" height="26"><p class="bk-ti">Work delivered</p></div><p class="bk-op">Open the book</p></div>'
 FR, BK = [CVR] + BR, BL + ['<div class="bk-p bk-b bk-pl"><img src="logo.svg" alt="" width="160" height="160"></div>']
 BOOKL = "".join(f'<div class="bk-l" data-i="{i}" data-t="{([""] + BT)[i]}">{a}{b}</div>' for i, (a, b) in enumerate(zip(FR, BK)))
 CK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -287,12 +303,12 @@ TRY = f'''<section id="try" class="blk">
 </section>
 '''
 # the first two cards open original demonstrations of their own (immersive/demos), the others the product switcher above
-TRADES = [("dish", "demos/restaurant/index.html?l=en", "Restaurants", "Your guests turn the dish with a finger, then see it on their table at its real size. Your waiters get an alert when a table waits too long or needs cleaning.", "Open the 3D menu", ("demos/tables/index.html?l=en", "See the waiters’ alerts")),
-          ("stadium", "demos/stadium/index.html?l=en", "Sport and ticketing", "Your supporters pick a block, sit down and turn their head: they see the pitch as they will on match day, before they pay. Shown with the Adrar stadium in Agadir.", "Choose a seat in the stadium"),
+TRADES = [("t-dish", "demos/restaurant/index.html?l=en", "Restaurants", "Your guests turn the dish with a finger, then see it on their table at its real size. Your waiters get an alert when a table waits too long or needs cleaning.", "Open the 3D menu", ("demos/tables/index.html?l=en", "See the waiters’ alerts")),
+          ("t-stadium", "demos/stadium/index.html?l=en", "Sport and ticketing", "Your supporters pick a block, sit down and turn their head: they see the pitch as they will on match day, before they pay. Shown with the Adrar stadium in Agadir.", "Choose a seat in the stadium"),
           ("estate", "demos/estate/index.html?l=en", "Real estate", "Your buyers start in the garden, open the door and visit room by room, from their sofa. They only travel for the homes they already like.", "Visit the house"),
-          ("factory", "predict", "Industry and energy", "A part is missing and the whole line stops. The forecast warns you weeks earlier and suggests how much to order.", "See the stock forecast"),
-          ("truck", "software", "Transport and logistics", "A driver is off sick at 8 a.m. The day is reorganised in one click and customers get their new time.", "See the planning tool"),
-          ("jewel", "site", "Luxury and retail", "Your product turns, opens and changes colour under your customer’s eyes, before they even visit the shop.", "See the 3D website"),
+          ("health", "demos/care/index.html?l=en", "Health and care", "Your patients take a number, see how long they will wait and get a message when it is their turn. The front desk calls the right person first.", "Open the waiting room"),
+          ("t-truck", "demos/load/index.html?l=en", "Transport and logistics", "How many parcels fit in this container? The tool loads it box by box, in 3D, and tells you how much space and weight is left.", "Load a container"),
+          ("t-jewel", "demos/atelier/index.html?l=en", "Luxury and retail", "Your customers pass a finger over a piece and it turns to show its back. They see the cut and the fabric before they visit the shop.", "Enter the collection"),
           ("office", "fde", "Finance, law and consulting", "The right clause, in the right contract, with the page to prove it. Your confidential files stay under your access rules.", "See the company assistant"),
           ("hotel", "responder", "Hotels and leisure", "Guests write at 11 p.m. They get a real answer, and your team takes over when it matters.", "See the customer service")]
 def TD(n, k, sim, t, x, a, more=None): return f'<li class="td im-s{"" if n else " on"}"><img src="img/sim/{k}.webp" alt="" width="1024" height="683" loading="lazy"><div class="td-t"><h3><button type="button" aria-expanded="{"false" if n else "true"}">{t}</button></h3><div class="td-x"><p>{x}</p><a class="td-a" {f'href="{sim}"' if "/" in sim else f'href="#try" data-sim="{sim}"'}>{a}</a>{f'<a class="td-a" href="{more[0]}">{more[1]}</a>' if more else ""}</div></div></li>'
@@ -310,7 +326,19 @@ def REVIEW(v):
 RVC = "".join(map(REVIEW, RV))
 RVS = f'''<section id="reviews" class="blk"><div class="rvs"><div><h2>Client reviews</h2><p class="wk-sub">{"What our clients say, with their agreement." if RV else "The first reviews are on their way. Each one will come from a real client, with their agreement."}</p></div>
   {f'<ul class="rv-l">{RVC}</ul>' if RV else f'<p class="rv-s" aria-hidden="true">{STARS(0)}</p>'}
-  <a class="pill" href="mailto:334service@gmail.com">Leave a review</a></div></section>
+  <button type="button" class="pill" data-review>Leave a review</button></div></section>
+<dialog class="rvd" aria-labelledby="rvd-t"><button type="button" class="rvd-x" aria-label="Close">×</button>
+  <form class="rvf" novalidate data-to="334service@gmail.com" data-endpoint="__FORM_ENDPOINT__">
+    <h2 id="rvd-t">Your review</h2>
+    <fieldset class="rvk"><legend>Your mark</legend><div class="rvk-s"><span class="rv-s" aria-hidden="true">{STARS(0)}</span>{"".join(f'<input type="radio" name="stars" value="{n / 2:g}" aria-label="{n / 2:g}/5">' for n in range(1, 11))}</div><output class="rvk-o" aria-live="polite"></output></fieldset><p class="qz-e" data-e="stars" hidden>Choose your stars.</p>
+    <label class="qz-f"><span>First and last name</span><input type="text" name="name" autocomplete="name" maxlength="80" required></label><p class="qz-e" data-e="name" hidden>Enter your first and last name.</p>
+    <label class="qz-f"><span>Company name (optional)</span><input type="text" name="company" autocomplete="organization" maxlength="80"></label>
+    <p class="rq-h" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></p>
+    <p class="rvf-n">By sending it, you agree that your name, your company and your mark appear on this site.</p>
+    <button type="submit" class="rq-b"><span class="rl">Send my review</span><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="rg" cx="28" cy="28" r="20" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/><path class="rk" d="M18 29l7 7 14-15" fill="none" stroke="currentColor" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rd" aria-hidden="true">Review sent</span></button>
+    <p class="rvf-s" role="status"></p><p class="rvf-no" hidden>The review could not be sent. <a href="mailto:334service@gmail.com">Send it by e-mail</a></p>
+    <p class="rvf-w" hidden>Thank you. Your review is on your screen. Everyone will see it once we have checked it.</p>
+  </form></dialog>
 '''
 FAQ_JS = 'import(process.argv[1]).then(m=>console.log(JSON.stringify(Object.fromEntries(Object.entries(m.FAQ).map(([l,d])=>[l,[20,7,3,8,25,22].map(i=>d.qa[i].slice(0,2))])))))'
 FQ = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", FAQ_JS, "file://" + os.path.abspath(R + "immersive/src/faq.js")]))
@@ -372,7 +400,7 @@ home = head(re.search(r"<title>(.*?)</title>", src).group(1), re.search(r'<meta 
   <p class="ab-p">334 Services is a startup specialised in AI. We bring together eight fields of expertise, and you keep one direct contact from the first exchange to the day it goes live.</p>
   <div class="ab3-c"><img src="photo.jpg" alt="{PROFILE_ALT}" width="896" height="1195" loading="lazy">
     <p><b>Soufiane LACHGUER</b><span class="ab2-r">Founder and CEO of 334 Services</span><span>Data and AI engineer, forward deployed engineer</span></p><a class="pill" href="about.html">Full profile</a></div>
-  {FOOT}{IMN([x[0] for x in TRADES if x[0] in W])}
+  {FOOT}{IMN([x[0] for x in TRADES if x[0] in CRED])}
 </div></section>
 </main>
 {BAR("Let us talk about your project")}

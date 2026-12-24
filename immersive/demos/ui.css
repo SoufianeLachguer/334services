@@ -1,3 +1,4 @@
+@font-face{font-family:Funnel;font-weight:300 800;font-display:swap;src:url(../../fonts/funnel-latin.woff2) format("woff2")}
 @font-face{font-family:"Mona Sans";font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(../../fonts/mona-latin.woff2) format("woff2")}
 @font-face{font-family:Kufi;font-weight:400;font-display:swap;src:url(../../fonts/kufi-400.woff2) format("woff2");unicode-range:U+600-6FF,U+FB50-FEFF}
 @font-face{font-family:Kufi;font-weight:700;font-display:swap;src:url(../../fonts/kufi-700.woff2) format("woff2");unicode-range:U+600-6FF,U+FB50-FEFF}
@@ -9,3 +10,5 @@ canvas{display:block;touch-action:none}
 .dg{margin:auto;border:0;border-radius:18px;padding:34px;width:min(92vw,410px);color:#172a39;background:#fff;text-align:center;box-shadow:0 40px 90px -20px rgba(0,0,0,.5)}.dg::backdrop{background:rgba(12,18,24,.6)}.dg-x{position:absolute;inset-block-start:8px;inset-inline-end:8px;width:44px;height:44px;text-align:center;font-size:26px;line-height:1}.dg h2{font-size:21px;line-height:1.3;margin:20px 0 8px;letter-spacing:-.01em}.dg p{font-size:15.5px;color:#44525e}
 .no3d{position:fixed;inset:auto 20px 20px;z-index:9;background:#fff;color:#172a39;padding:16px 20px;border-radius:12px}
 .want{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:650;font-size:16px;text-underline-offset:.3em;text-decoration-thickness:1.5px;text-align:center;flex:none}
+
+h1{font-family:Funnel,Kufi,system-ui,sans-serif}
