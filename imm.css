@@ -702,3 +702,44 @@ dialog.pj{background:var(--pn)}dialog.pj::backdrop{background:rgba(23,42,57,.6)}
 /* eight trades side by side: closed titles use the narrow width of the text font, so that no word is cut */
 .td:not(.on) h3{font-family:var(--t);font-weight:680;font-stretch:80%;letter-spacing:-.01em}
 @media(min-width:801px){.td:not(.on) h3{font-size:clamp(.95rem,1.2vw,1.2rem);overflow-wrap:normal}.td:not(.on) .td-t{padding:1rem .75rem}}
+
+/* Type scale, 2026-12-24. Unbounded speaks only in the big moments (hero, section titles, figures);
+   Mona Sans, bold and tight, titles the cards; reading text starts at 17px. */
+:root{--s-hero:clamp(2.05rem,4.75vw,5.2rem);--s-h1:clamp(1.95rem,4vw,4rem);--s-h2:clamp(1.8rem,4vw,3.9rem);--s-h2s:clamp(1.55rem,2.7vw,2.5rem);--s-h3:clamp(1.35rem,1.75vw,1.75rem);--s-lead:clamp(1.15rem,1.45vw,1.4rem);--s-txt:clamp(1.06rem,1.2vw,1.15rem);--s-sm:.95rem;--s-nt:.82rem}
+.hy h1{font-size:var(--s-hero);line-height:1.06;letter-spacing:-.045em}
+.hy-r p{font-size:var(--s-lead);line-height:1.45}
+.sp-h h1,.ab-page h1{font-size:var(--s-h1);line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
+.blk>h2,.blk h2,.dk .blk h2,.blk.ba-s h2,.blk#contact h2,.dk .xr-g h2,.sp .blk h2,.sv-h h2,.bk-ti{font-size:var(--s-h2);line-height:1.08;letter-spacing:-.04em;text-wrap:balance}
+.two h2,.sp .two h2,.sp .blk.two h2,.blk .rvs h2,#faq.blk>h2,.dk .blk.ab3 h2{font-size:var(--s-h2s);line-height:1.12;letter-spacing:-.035em}
+.wk-sub,.pl-s,.c-p,.sv-h p,.lead,.sp .lead{font-size:var(--s-lead);line-height:1.5}
+.ab-p,.ab2 .ab-p,.ab3 .ab-p{font-size:var(--s-lead);line-height:1.55}
+.sv-item h3,.oc b,.bk-p h3,.pl h3,.cap h3,.qz h3,.td.on h3{font-family:var(--t);font-weight:720;font-size:var(--s-h3);line-height:1.16;letter-spacing:-.022em;text-wrap:balance}
+.oc b{font-size:clamp(1.15rem,1.4vw,1.35rem);line-height:1.2}
+.td.on h3{font-size:clamp(1.6rem,2.2vw,2.2rem)}
+.sv-n,.oc span{font-size:var(--s-sm);font-weight:600;letter-spacing:0}
+.sv-pb,.td p,.two li,.sp li{font-size:var(--s-txt);line-height:1.5}
+.faq summary{font-size:clamp(1.1rem,1.3vw,1.25rem);font-weight:650;letter-spacing:-.01em;padding:1.05rem 0}
+.faq p{font-size:var(--s-txt);line-height:1.55}
+.ab3-c b{font-family:var(--t);font-weight:720;font-size:1.3rem;letter-spacing:-.015em}
+.tiny,.sv-note,.hy-p,.sv-note2.tiny,.im-n{font-size:var(--s-nt)!important;line-height:1.5}
+.pill{font-size:1.02rem}
+.bk-r dd{font-size:clamp(1.35rem,1.95vw,1.85rem)}
+.bk-x{font-size:var(--s-nt)}
+[dir=rtl] :is(.hy h1,.sp-h h1,.ab-page h1,.blk h2,.sv-h h2,.bk-ti){letter-spacing:0;line-height:1.4}
+[dir=rtl] :is(.sv-item h3,.oc b,.bk-p h3,.pl h3,.cap h3,.td h3,.ab3-c b,.faq summary){letter-spacing:0;line-height:1.5}
+[dir=rtl] :is(.wk-sub,.c-p,.sv-h p,.lead,.ab-p,.hy-r p){line-height:1.8}
+.hy-r p,.wk-sub,.lead,.ab-p,.sv-h p,.c-p,.pl-s{text-wrap:pretty}
+.sv-h h2{max-width:none}
+@media(min-width:1251px){.hy-top{grid-template-columns:minmax(0,1fr) auto}.hy-r{min-width:0;width:min-content;max-width:none}.hy-r p{min-width:26rem;max-width:none}.hy-r .h-cta{width:max-content;flex-wrap:nowrap}}
+@media(min-width:801px) and (max-width:1250px){.hy-r .h-cta{flex-wrap:wrap}.hy-r p{font-size:1.1rem}}
+@media(max-width:800px){.hy h1{font-size:clamp(1.55rem,7.4vw,3.2rem)}[dir=rtl] .hy h1{font-size:clamp(1.8rem,9vw,3.4rem)}}
+@media(min-width:1251px){.hy h1{font-size:clamp(3rem,calc(7.5vw - 2.75rem),5.2rem)}}
+@media(min-width:801px) and (max-width:1250px){.td:not(.on) h3{font-size:.86rem}.td:not(.on) .td-t{padding-inline:.55rem}}
+@media(min-width:801px){[dir=rtl] .td:not(.on) h3{font-size:clamp(.8rem,.98vw,1.05rem);line-height:1.6}}
+@media(min-width:801px){[dir=rtl] .td:not(.on) .td-t{padding-inline:.6rem}}
+.ac-t b{font-family:var(--t)!important;font-weight:720;font-size:clamp(1.15rem,1.45vw,1.5rem)!important;letter-spacing:-.02em}
+@media(min-width:801px){.bk-f h3{font-size:clamp(1.4rem,2.1vw,2rem)}}
+@media(max-width:800px){.bk-p h3{font-size:1.3rem;margin-bottom:.6rem}}
+[dir=rtl] .ac-t b{letter-spacing:0;line-height:1.5}
+@media(max-width:800px){.bk{--h:77rem!important}}
+@media(min-width:801px) and (max-width:1250px){.ac-t b{font-size:1.02rem!important}}
